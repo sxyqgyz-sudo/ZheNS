@@ -864,6 +864,7 @@ static napi_value initialize(napi_env env, napi_value exports) {
         {.utf8name = "listSaves", .method = gui_harmony_list_saves},
         {.utf8name = "packNcaFiles", .method = gui_harmony_pack_nca_files},
         {.utf8name = "runDeviceDiagnostics", .method = gui_harmony_run_device_diagnostics},
+        {.utf8name = "checkRenderAdmission", .method = gui_harmony_check_render_admission},
         {.utf8name = "setGameTvMode", .method = set_game_tv_mode},
         {.utf8name = "getGameTvMode", .method = get_game_tv_mode},
         {.utf8name = "requestGameScreenshot", .method = request_game_screenshot},

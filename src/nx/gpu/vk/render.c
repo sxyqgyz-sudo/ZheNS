@@ -75,9 +75,9 @@ static struct {
     int clears; /* a load op clears: the pass is begun even with nothing drawn */
 #if defined(__OHOS__)
     VkRecPass begin;
-    u32 untouched; /* color slots and VK_REC_DEPTH_PAIR still provably read-only since BeginRendering */
+    u32 untouched; /* color slots still provably read-only since BeginRendering */
     u32 unused; /* colors left VK_FORMAT_UNDEFINED by every pipeline of the pass */
-    u32 extra; /* slots the earlier conservative stencil/clear rules would have stored */
+    u32 extra; /* color slots the earlier conservative clear rules would have stored */
 #endif
     VkRenderingAttachmentInfo ca[8], za, zs;
     u32 layers;
@@ -92,7 +92,7 @@ u64 g_vk_passes, g_vk_clear_cmds, g_vk_clear_loads, g_vk_dontcare_loads;
 
 #if defined(__OHOS__)
 static struct {
-    u64 passes, published, colors, depth, pixels, extra, extra_pixels, unbound, unbound_pixels, clear_slots;
+    u64 passes, published, colors, pixels, extra, extra_pixels, unbound, unbound_pixels, clear_slots;
     u64 fb_depth, fb_nonfs, fb_color_masked, fb_color_write;
 } g_no_store;
 /* Consecutive single-color passes may draw six independent faces from the same sampled cube.
@@ -189,10 +189,9 @@ static u32 rp_store_candidates(void) {
     if (g_rp.fb || g_rp.rate) return 0;
     u32 slots = 0;
     const Surf* z = g_rp.zt;
-    if (z) {
-        if (z->host || z->hosted) return 0;
-        if (rp_preserves(&g_rp.za) && (!z->f.stencil || rp_preserves(&g_rp.zs))) slots |= VK_REC_DEPTH_PAIR;
-    }
+    /* Only trim colors. Later passes reload depth for occlusion, even across a color-only clear.
+       Keep the original depth/stencil bindings and store ops independent of recorder publication. */
+    if (z && (z->host || z->hosted)) return 0;
     for (u32 i = 0; i < g_rp.n; i++) {
         const Surf* s = g_rp.rt[i];
         if (!s) continue;
@@ -204,7 +203,7 @@ static u32 rp_store_candidates(void) {
     }
     return slots;
 }
-static void rp_note_draw(const PipeKey* k, const DsDynamic* d, int special) {
+static void rp_note_draw(const PipeKey* k, int special) {
     if (special || k->ncolor != g_rp.n || k->coverage_to_color || k->advanced.operation) {
         g_rp.untouched = 0;
         return;
@@ -213,32 +212,18 @@ static void rp_note_draw(const PipeKey* k, const DsDynamic* d, int special) {
        the format and blending from every pipeline before dropping the attachment itself. */
     if (k->samples != 1 || k->coverage.raster_samples || k->logic_op || k->alpha_to_coverage || k->alpha_to_one)
         g_rp.unused = 0;
-    for (u32 slots = g_rp.untouched & 255u; slots; slots &= slots - 1) {
+    for (u32 slots = g_rp.untouched; slots; slots &= slots - 1) {
         u32 i = snx_ctz32(slots);
         if (k->blend[i].mask) g_rp.untouched &= ~(1u << i);
         else if (k->color[i] != VK_FORMAT_UNDEFINED || k->blend[i].en) g_rp.unused &= ~(1u << i);
     }
-    if (!(g_rp.untouched & VK_REC_DEPTH_PAIR)) return;
-    if (d->depth_write && d->depth_test) {
-        g_rp.untouched &= ~VK_REC_DEPTH_PAIR;
-        return;
-    }
-    if (d->stencil_test && g_rp.zt->f.stencil) {
-        for (int i = 0; i < 2; i++) {
-            if ((d->face[i].wmask & 255) && (d->face[i].fail || d->face[i].pass || d->face[i].zfail)) {
-                g_rp.untouched &= ~VK_REC_DEPTH_PAIR;
-                return;
-            }
-        }
-    }
-    if (d->depth_write || d->stencil_test) g_rp.extra |= VK_REC_DEPTH_PAIR;
 }
 static void rp_finish_stores(int clear_only) {
     u32 slots = g_rp.untouched;
     if (!slots) return;
     g_rp.untouched = 0;
-    /* A load-op-only clear needs no pipeline. Its uncleared attachments (depth and stencil
-       together) can be absent too. For draws keep at least one real attachment for samples. */
+    /* A load-op-only clear needs no pipeline. Its uncleared colors can be absent too.
+       For draws keep at least one real attachment for samples. */
     u32 unbound = clear_only ? slots : slots & g_rp.unused;
     if (unbound && !clear_only && !g_rp.zt) {
         u32 i = 0;
@@ -249,12 +234,11 @@ static void rp_finish_stores(int clear_only) {
         g_no_store.published++;
         return;
     }
-    const u32 colors = snx_popcount64(slots & 255u), depth = !!(slots & VK_REC_DEPTH_PAIR);
+    const u32 colors = snx_popcount64(slots);
     g_no_store.passes++;
     g_no_store.colors += colors;
-    g_no_store.depth += depth;
     const u64 pixels = (u64)g_rp.ext.width * g_rp.ext.height * g_rp.layers;
-    g_no_store.pixels += pixels * (colors + depth);
+    g_no_store.pixels += pixels * colors;
     u32 extra = snx_popcount64(slots & g_rp.extra);
     g_no_store.extra += extra;
     g_no_store.extra_pixels += pixels * extra;
@@ -292,7 +276,7 @@ static void rp_record(void) {
     g_rp.begin = vk_rec_begin_pass(cb, &ri);
     g_rp.untouched = g_rp.begin.packet ? rp_store_candidates() : 0;
     g_rp.unused = g_vk.has_unused_attachments && !g_vk.has_shader_objects && !g_vk.dyn_blend
-                      ? g_rp.untouched & 255u : 0;
+                      ? g_rp.untouched : 0;
     g_rp.extra = 0;
 #else
     rec_CmdBeginRendering(cb, &ri);
@@ -309,15 +293,14 @@ static void rp_record(void) {
 
 /* Masked clears use plain_state and a pipeline writing just the selected slot. Multiple color slots
    without independent blend are already ineligible. Count predicated clears as writes too. */
-static void rp_record_clear(u32 colors, int depth_stencil) {
+static void rp_record_clear(u32 colors) {
     rp_record();
 #if defined(__OHOS__)
-    g_rp.untouched &= ~(colors | (depth_stencil ? VK_REC_DEPTH_PAIR : 0));
+    g_rp.untouched &= ~colors;
     g_rp.unused = 0; /* masked clear pipelines declare the pass's original formats */
     g_rp.extra = g_rp.untouched;
 #else
     (void)colors;
-    (void)depth_stencil;
 #endif
 }
 
@@ -343,12 +326,12 @@ static void pass_end_count(const char* file, int line) {
 }
 void vk_pass_ends_log(void) {
 #if defined(__OHOS__)
-    LOG("vulkan: attachment-store end=%u trimmed_passes=%llu colors=%llu depth_pairs=%llu "
+    LOG("vulkan: attachment-store end=%u trimmed_passes=%llu colors=%llu depth_store=original "
         "render_Mpix=%.2f already_published=%llu extra_slots=%llu extra_Mpix=%.2f "
         "unbound=%llu unbound_Mpix=%.2f clear_only_unbound=%llu "
         "fb_depth=%llu fb_nonfs=%llu fb_color_masked=%llu fb_color_write=%llu\n",
         g_vk_present, (unsigned long long)g_no_store.passes,
-        (unsigned long long)g_no_store.colors, (unsigned long long)g_no_store.depth,
+        (unsigned long long)g_no_store.colors,
         (double)g_no_store.pixels / 1e6, (unsigned long long)g_no_store.published,
         (unsigned long long)g_no_store.extra, (double)g_no_store.extra_pixels / 1e6,
         (unsigned long long)g_no_store.unbound, (double)g_no_store.unbound_pixels / 1e6,
@@ -1036,7 +1019,7 @@ static struct {
 /* a clear of some color components only: a full-screen triangle with that write mask, whose fragment shader writes
    the cleared slot alone, in the target's number type, run on pred */
 static int clear_masked(u32 slot, u32 mask, const float* cc, VkRect2D rect, u32 layer, u32 pred) {
-    rp_record_clear(1u << slot, 0);
+    rp_record_clear(1u << slot);
     const VkFmt* f = &g_rp.rt[slot]->f;
     int num = f->is_int ? (f->sint ? 2 : 1) : 0;
     if (!g_clear.vs) g_clear.vs = vk_module_spv(snx_clear_vs_spv, snx_clear_vs_spv_size / sizeof *snx_clear_vs_spv);
@@ -1083,7 +1066,7 @@ static int clear_masked(u32 slot, u32 mask, const float* cc, VkRect2D rect, u32 
 /* Preserve unselected stencil bits with fixed-function REPLACE and a write mask. The triangle has no fragment
    output, color writes or depth writes. It covers only the requested rectangle and layer, under the GPU predicate. */
 static int clear_stencil_masked(u32 mask, u32 value, VkRect2D rect, u32 layer, u32 pred) {
-    rp_record_clear(0, 1);
+    rp_record_clear(0);
     if (!g_clear.vs) g_clear.vs = vk_module_spv(snx_clear_vs_spv, snx_clear_vs_spv_size / sizeof *snx_clear_vs_spv);
     if (!g_clear.vs) return 0;
     PipeKey k;
@@ -1223,7 +1206,7 @@ static void clear_targets(const DsState* ds, const DrawClear* c, const DrawOwner
         }
         g_rp.clears = 1;
     } else {
-        rp_record_clear(written, za != 0);
+        rp_record_clear(written);
         VkClearAttachment at[2];
         u32 na = 0;
         if (color_clear) {
@@ -8716,7 +8699,7 @@ retry:
                                                      (zt->f.stencil ? VK_IMAGE_ASPECT_STENCIL_BIT : 0)};
                 a.clearValue.depthStencil = (VkClearDepthStencilValue){1.0f, 0};
                 VkClearRect cr = {{{0, 0}, g_rp.ext}, 0, 1};
-                rp_record_clear(0, 1);
+                rp_record_clear(0);
                 rec_CmdClearAttachments(vk_cmd(), 1, &a, 1, &cr);
                 g_vk_clear_cmds++;
                 target_written(zt);
@@ -9551,8 +9534,7 @@ retry:
 #if defined(__OHOS__)
     /* The draw can close the pass itself, e.g. at transform feedback end. Mark before recording it. */
     if (g_rp.untouched)
-        rp_note_draw(k, &ds->dyn,
-                     !own || saves || programmable_blend || late_depth || xfb_on || mesh || images.n);
+        rp_note_draw(k, !own || saves || programmable_blend || late_depth || xfb_on || mesh || images.n);
 #endif
     VkCommandBuffer cb = vk_cmd();
     /* only what differs from the previous draw's in this command buffer (g_dyn) */

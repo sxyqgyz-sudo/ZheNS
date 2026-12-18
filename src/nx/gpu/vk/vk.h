@@ -1230,8 +1230,8 @@ typedef struct {
     u64 published;
     void* packet;
 } VkRecPass;
-#define VK_REC_DEPTH_PAIR (1u << 8) /* after color slots 0..7, depth and stencil kept together */
 VkRecPass vk_rec_begin_pass(VkCommandBuffer cb, const VkRenderingInfo* ri);
+/* Both masks name only color slots. Depth/stencil must match the original begin packet. */
 int vk_rec_pass_no_store(VkRecPass pass, u32 untouched, u32 unbound);
 int vk_rec_six_prepare(VkCommandBuffer cb);
 int vk_rec_six_merge(VkCommandBuffer cb, u64 submit, const VkRecPass pass[6], const VkImage image[6],

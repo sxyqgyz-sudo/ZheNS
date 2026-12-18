@@ -168,4 +168,5 @@ bool hf_is_heavy_3d_game(const char* title_id, uint64_t size_bytes);
 
 /* Read-only hardware & platform capability diagnostics (implemented in harmony_diagnostics.c). */
 napi_value gui_harmony_run_device_diagnostics(napi_env env, napi_callback_info info);
+napi_value gui_harmony_check_render_admission(napi_env env, napi_callback_info info);
 #endif

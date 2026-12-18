@@ -11,6 +11,7 @@ import { ensureNativeRuntimeInitialized } from '../entryability/EntryAbility';
 import { WelcomePage } from '../features/welcome/WelcomePage';
 import { FRONTEND_EVENTS } from '../native/FrontendEvents';
 import {
+  checkRenderAdmission,
   exportDiagnosticLogs,
   ExportLogsResult,
   GameEntry,
@@ -19,6 +20,7 @@ import {
   PrepareLaunchResult,
   prepareLegacyLauncher,
   PrepareLegacyUiResult,
+  RenderAdmissionResult,
   sendNativeBackKey
 } from '../native/NativeBridge';
 import {
@@ -38,7 +40,8 @@ import {
   saveFirstRunDone,
   saveHeavy3dInterpNoticeDismissed,
   savePendingHandover,
-  savePrivacyAccepted
+  savePrivacyAccepted,
+  saveRenderNoticeDismissed
 } from '../services/PreferencesStore';
 import { enterImmersiveLandscape } from '../services/WindowService';
 import { fallbackGlassBlurStyle, LIQUID_GLASS_FLOATING_TABS, LIQUID_GLASS_HIDDEN_TABS } from '../theme/LiquidGlass';
@@ -79,6 +82,8 @@ struct Index {
 
   private readonly tabsController: TabsController = new TabsController();
   private alive: boolean = false;
+  private renderNoticeDismissed: boolean = false;
+  private renderAdmissionChecked: boolean = false;
   private restartingToLibrary: boolean = false;
   private restartFallbackTimer: number | undefined = undefined;
   private unsubscribeEvents: (() => void) | undefined = undefined;
@@ -202,6 +207,7 @@ struct Index {
       this.privacyAccepted = prefs.privacyAccepted;
       this.exitHintShown = prefs.exitHintShown;
       this.heavy3dInterpNoticeDismissed = prefs.heavy3dInterpNoticeDismissed;
+      this.renderNoticeDismissed = prefs.renderNoticeDismissed;
       if (prefs.privacyAccepted) {
         const initErr: string = ensureNativeRuntimeInitialized();
         if (initErr.length > 0) {
@@ -227,7 +233,56 @@ struct Index {
       };
       const targetTitle: string = pendingHandover.title.length > 0 ? pendingHandover.title : '正在切换子程序';
       void this.executeGameLaunch(pendingHandover.path, targetTitle, handoverOpts);
+    } else if (this.alive && this.appMode === 'home') {
+      this.scheduleRenderAdmissionCheck();
     }
+  }
+
+  /** First-run / cold-start compatibility notice: tells unsupported devices why before keys or games are imported. */
+  private scheduleRenderAdmissionCheck(): void {
+    if (this.renderAdmissionChecked || this.renderNoticeDismissed) {
+      return;
+    }
+    this.renderAdmissionChecked = true;
+    setTimeout((): void => {
+      if (!this.alive || this.appMode !== 'home') {
+        return;
+      }
+      const result: RenderAdmissionResult = checkRenderAdmission();
+      if (!result.checked || result.renderReady) {
+        return;
+      }
+      const reason: string = result.message.length > 0
+        ? result.message
+        : '当前设备图形驱动未满足 Vulkan 1.3（或 1.2 全套 1.3 扩展）要求。';
+      const buttons: DialogButtonSpec[] = [
+        {
+          value: '查看设备诊断',
+          accent: true,
+          action: (): void => {
+            this.routeToSettings('diagnostics');
+          }
+        },
+        {
+          value: '知道了',
+          action: (): void => {}
+        },
+        {
+          value: '不再提醒',
+          action: (): void => {
+            this.renderNoticeDismissed = true;
+            const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+            void saveRenderNoticeDismissed(context, true);
+          }
+        }
+      ];
+      showActionDialog(
+        this.getUIContext(),
+        '当前设备暂不支持运行游戏',
+        `${reason}\n\n纯软件解释器只替代 CPU 执行，图形渲染仍需以上 Vulkan 能力，建议暂勿导入大型游戏文件。系统或驱动升级后可在「设置 → 设备全面诊断」重新检测。`,
+        buttons
+      );
+    }, 400);
   }
 
   private async handleAcceptPrivacyConsent(): Promise<void> {
@@ -282,6 +337,7 @@ struct Index {
       this.activeTabIndex = 0;
       this.libraryRefreshSerial++;
     }
+    this.scheduleRenderAdmissionCheck();
   }
 
   private checkHeavy3dAndLaunch(path: string, title: string, options?: PrepareLaunchOptions): void {
@@ -342,10 +398,10 @@ struct Index {
     this.checkHeavy3dAndLaunch(path, title, options);
   }
 
-  private routeToKeysSettings(): void {
+  private routeToSettings(target: SettingsDetailPage): void {
     this.perGameSettingsTarget = undefined;
     this.activeTabIndex = 1;
-    this.settingsExternalRouteTarget = 'keys';
+    this.settingsExternalRouteTarget = target;
     this.settingsExternalRouteSerial++;
     setTimeout((): void => {
       if (this.alive) {
@@ -376,10 +432,22 @@ struct Index {
             detail,
             '前往导入密钥',
             (): void => {
-              this.routeToKeysSettings();
+              this.routeToSettings('keys');
             },
             false,
             '稍后'
+          );
+        } else if (result.reason === 'vulkanUnsupported') {
+          showConfirmDialog(
+            this.getUIContext(),
+            '当前设备暂不支持运行游戏',
+            detail,
+            '查看设备诊断',
+            (): void => {
+              this.routeToSettings('diagnostics');
+            },
+            false,
+            '知道了'
           );
         } else {
           showInfoDialog(this.getUIContext(), '启动失败', detail);

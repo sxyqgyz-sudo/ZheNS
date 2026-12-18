@@ -8,6 +8,7 @@ const KEY_PRIVACY_ACCEPTED: string = 'privacyAccepted';
 const KEY_FIRST_RUN_DONE: string = 'firstRunDone';
 const KEY_EXIT_HINT_SHOWN: string = 'exitHintShown';
 const KEY_HEAVY_3D_INTERP_DISMISSED: string = 'heavy3dInterpNoticeDismissed';
+const KEY_RENDER_NOTICE_DISMISSED: string = 'renderAdmissionNoticeDismissed';
 const KEY_IN_GAME_EXPORT_LOG_BUTTON: string = 'inGameExportLogButton';
 const KEY_LIBRARY_VIEW_MODE: string = 'libraryViewMode';
 const KEY_LIBRARY_SORT_MODE: string = 'librarySortMode';
@@ -29,6 +30,7 @@ export interface FrontendPreferences {
   firstRunDone: boolean;
   exitHintShown: boolean;
   heavy3dInterpNoticeDismissed: boolean;
+  renderNoticeDismissed: boolean;
   inGameExportLogButton: boolean;
   libraryViewMode: LibraryViewMode;
   librarySortMode: LibrarySortMode;
@@ -96,6 +98,7 @@ export async function loadFrontendPreferences(context: common.UIAbilityContext):
     }
     const exitHintShown: boolean = (await store.get(KEY_EXIT_HINT_SHOWN, false)) as boolean;
     const heavy3dDismissed: boolean = (await store.get(KEY_HEAVY_3D_INTERP_DISMISSED, false)) as boolean;
+    const renderNoticeDismissed: boolean = (await store.get(KEY_RENDER_NOTICE_DISMISSED, false)) as boolean;
     const inGameExportLogButton: boolean = (await store.get(KEY_IN_GAME_EXPORT_LOG_BUTTON, false)) as boolean;
     const rawViewMode: preferences.ValueType = await store.get(KEY_LIBRARY_VIEW_MODE, 'shelf');
     const rawSortMode: preferences.ValueType = await store.get(KEY_LIBRARY_SORT_MODE, 'recent');
@@ -116,6 +119,7 @@ export async function loadFrontendPreferences(context: common.UIAbilityContext):
       firstRunDone: firstRunDone,
       exitHintShown: exitHintShown === true,
       heavy3dInterpNoticeDismissed: heavy3dDismissed === true,
+      renderNoticeDismissed: renderNoticeDismissed === true,
       inGameExportLogButton: normalizedExportBtn,
       libraryViewMode: libraryViewMode,
       librarySortMode: librarySortMode,
@@ -132,6 +136,7 @@ export async function loadFrontendPreferences(context: common.UIAbilityContext):
       firstRunDone: false,
       exitHintShown: false,
       heavy3dInterpNoticeDismissed: false,
+      renderNoticeDismissed: false,
       inGameExportLogButton: false,
       libraryViewMode: 'shelf',
       librarySortMode: 'recent',
@@ -184,6 +189,19 @@ export async function saveHeavy3dInterpNoticeDismissed(
   try {
     const store: preferences.Preferences = await openStore(context);
     await store.put(KEY_HEAVY_3D_INTERP_DISMISSED, dismissed);
+    await store.flush();
+  } catch (_error) {
+    // 忽略持久化失败
+  }
+}
+
+export async function saveRenderNoticeDismissed(
+  context: common.UIAbilityContext,
+  dismissed: boolean
+): Promise<void> {
+  try {
+    const store: preferences.Preferences = await openStore(context);
+    await store.put(KEY_RENDER_NOTICE_DISMISSED, dismissed);
     await store.flush();
   } catch (_error) {
     // 忽略持久化失败

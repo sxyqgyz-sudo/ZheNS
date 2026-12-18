@@ -98,6 +98,7 @@ export const packNcaFiles: (
   outputName: string
 ) => Promise<string>;
 export const runDeviceDiagnostics: () => string;
+export const checkRenderAdmission: () => string;
 
 // ZheSwitch Modern UI Parity & Pixel UI Purge runtime/control N-API bindings.
 export const setGameTvMode: (choice: number) => string;

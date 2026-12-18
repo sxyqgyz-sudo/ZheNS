@@ -2335,11 +2335,6 @@ int vk_rec_pass_no_store(VkRecPass pass, u32 untouched, u32 unbound) {
         if (untouched & (1u << i)) a[i].storeOp = VK_ATTACHMENT_STORE_OP_NONE;
         if (unbound & (1u << i)) a[i].imageView = VK_NULL_HANDLE;
     }
-    if (untouched & VK_REC_DEPTH_PAIR) {
-        a[x->n].storeOp = VK_ATTACHMENT_STORE_OP_NONE;
-        if (x->stencil) a[x->n + 1].storeOp = VK_ATTACHMENT_STORE_OP_NONE;
-        if (unbound & VK_REC_DEPTH_PAIR) x->depth = x->stencil = 0;
-    }
     return 1;
 }
 #endif

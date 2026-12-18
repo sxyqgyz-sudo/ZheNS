@@ -2,9 +2,9 @@
   "app": {
     "bundleName": "org.zhens.app",
     "vendor": "ScarletNX contributors",
-    "versionCode": 1000001,
+    "versionCode": 1000002,
     "versionName": "1.0.0",
-    "buildVersion": "161",
+    "buildVersion": "162",
     "icon": "$media:layered_image",
     "label": "$string:app_name",
     "alternateIcons": [

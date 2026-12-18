@@ -666,6 +666,9 @@ static void evaluate_vk_device(VkPhysicalDevice phys, const DiagVkInstDispatch* 
 
 static pthread_mutex_t g_vk_probe_mutex = PTHREAD_MUTEX_INITIALIZER;
 static bool g_vk_probe_cached_valid = false;
+/* A diagnostics-mode probe never keeps the launch VkInstance (pending_vk). A later launch admission must probe again
+   in launch mode so the startup compatibility check cannot cost the game its prepared GameAware instance. */
+static bool g_vk_probe_cached_for_launch = false;
 static DiagVulkanProbeResult g_vk_probe_cached;
 
 #if defined(SNX_GUI_VULKAN)
@@ -959,12 +962,44 @@ static void probe_vulkan_and_xengine_uncached(DiagVulkanProbeResult* res, bool d
 
 static void probe_vulkan_and_xengine(DiagVulkanProbeResult* res, bool diagnostics) {
     pthread_mutex_lock(&g_vk_probe_mutex);
-    if (!g_vk_probe_cached_valid) {
+    if (!g_vk_probe_cached_valid || (!diagnostics && !g_vk_probe_cached_for_launch)) {
         probe_vulkan_and_xengine_uncached(&g_vk_probe_cached, diagnostics);
         g_vk_probe_cached_valid = true;
+        g_vk_probe_cached_for_launch = !diagnostics;
     }
     *res = g_vk_probe_cached;
     pthread_mutex_unlock(&g_vk_probe_mutex);
+}
+
+static void format_render_block_message(const DiagVulkanProbeResult* probe, char* error_out, size_t error_size) {
+    char missing_buf[768];
+    missing_buf[0] = '\0';
+    size_t pos = 0;
+    for (size_t i = 0; i < probe->chosen.missing_count && pos + 1 < sizeof missing_buf; ++i) {
+        int w = snprintf(missing_buf + pos, sizeof missing_buf - pos, "%s%s",
+                         i > 0 ? ", " : "", probe->chosen.missing[i]);
+        if (w <= 0) break;
+        size_t adv = (size_t)w;
+        pos += (adv < sizeof missing_buf - pos) ? adv : (sizeof missing_buf - pos - 1);
+    }
+
+    if (probe->loader_available && probe->device_count > 0 && probe->chosen.device_name[0]) {
+        snprintf(error_out, error_size,
+                 "当前设备图形驱动未满足 ScarletNX 所需的 Vulkan 1.3（或 1.2 全套 1.3 扩展）要求，暂无法运行游戏。\n"
+                 "当前 GPU：%s（Vulkan %s，驱动 %s）\n"
+                 "缺失能力：%s",
+                 probe->chosen.device_name,
+                 probe->chosen.api_version_str[0] ? probe->chosen.api_version_str : "未知",
+                 probe->chosen.driver_version_str[0] ? probe->chosen.driver_version_str : "未知",
+                 missing_buf[0] ? missing_buf : "Vulkan 1.3 核心扩展与特性");
+    } else {
+        const char* reason = probe->error[0] ? probe->error : (missing_buf[0] ? missing_buf : "未检测到可用 Vulkan 驱动");
+        snprintf(error_out, error_size,
+                 "当前设备图形驱动未满足 ScarletNX 所需的 Vulkan 1.3（或 1.2 全套 1.3 扩展）要求，暂无法运行游戏。\n"
+                 "当前 GPU：未检测到可用 Vulkan 设备\n"
+                 "原因：%s",
+                 reason);
+    }
 }
 
 bool gui_harmony_probe_vulkan_render_ready(char* error_out, size_t error_size) {
@@ -975,40 +1010,47 @@ bool gui_harmony_probe_vulkan_render_ready(char* error_out, size_t error_size) {
     if (probe.chosen.render_ready) {
         return true;
     }
-
-    if (!error_out || error_size == 0) {
-        return false;
-    }
-
-    char missing_buf[768];
-    missing_buf[0] = '\0';
-    size_t pos = 0;
-    for (size_t i = 0; i < probe.chosen.missing_count && pos + 1 < sizeof missing_buf; ++i) {
-        int w = snprintf(missing_buf + pos, sizeof missing_buf - pos, "%s%s",
-                         i > 0 ? ", " : "", probe.chosen.missing[i]);
-        if (w <= 0) break;
-        size_t adv = (size_t)w;
-        pos += (adv < sizeof missing_buf - pos) ? adv : (sizeof missing_buf - pos - 1);
-    }
-
-    if (probe.loader_available && probe.device_count > 0 && probe.chosen.device_name[0]) {
-        snprintf(error_out, error_size,
-                 "当前设备图形驱动未满足 ScarletNX 所需的 Vulkan 1.3（或 1.2 全套 1.3 扩展）要求，暂无法运行游戏。\n"
-                 "当前 GPU：%s（Vulkan %s，驱动 %s）\n"
-                 "缺失能力：%s",
-                 probe.chosen.device_name,
-                 probe.chosen.api_version_str[0] ? probe.chosen.api_version_str : "未知",
-                 probe.chosen.driver_version_str[0] ? probe.chosen.driver_version_str : "未知",
-                 missing_buf[0] ? missing_buf : "Vulkan 1.3 核心扩展与特性");
-    } else {
-        const char* reason = probe.error[0] ? probe.error : (missing_buf[0] ? missing_buf : "未检测到可用 Vulkan 驱动");
-        snprintf(error_out, error_size,
-                 "当前设备图形驱动未满足 ScarletNX 所需的 Vulkan 1.3（或 1.2 全套 1.3 扩展）要求，暂无法运行游戏。\n"
-                 "当前 GPU：未检测到可用 Vulkan 设备\n"
-                 "原因：%s",
-                 reason);
-    }
+    if (error_out && error_size > 0) format_render_block_message(&probe, error_out, error_size);
     return false;
+}
+
+/* NAPI checkRenderAdmission(): lightweight, read-only Vulkan admission summary for the first-run compatibility
+   notice. Runs in diagnostics mode (no launch VkInstance kept), probes no frame generation or sensors. */
+napi_value gui_harmony_check_render_admission(napi_env env, napi_callback_info info) {
+    (void)info;
+    DiagVulkanProbeResult probe;
+    probe_vulkan_and_xengine(&probe, true);
+    const DiagVkDeviceEval* c = &probe.chosen;
+
+    yyjson_mut_doc* doc = yyjson_mut_doc_new(NULL);
+    if (!doc) {
+        char* err = hf_json_error("error", "创建兼容性检查结果失败：内存不足");
+        napi_value ret = hf_napi_json_string(env, err);
+        free(err);
+        return ret;
+    }
+    yyjson_mut_val* root = yyjson_mut_obj(doc);
+    yyjson_mut_doc_set_root(doc, root);
+    yyjson_mut_obj_add_bool(doc, root, "ok", true);
+    yyjson_mut_obj_add_bool(doc, root, "renderReady", c->render_ready);
+    yyjson_mut_obj_add_strcpy(doc, root, "deviceName", c->device_name);
+    yyjson_mut_obj_add_strcpy(doc, root, "apiVersion", c->api_version_str);
+    yyjson_mut_obj_add_strcpy(doc, root, "driverVersionText", c->driver_version_str);
+    yyjson_mut_val* missing_arr = yyjson_mut_obj_add_arr(doc, root, "missingRequirements");
+    if (missing_arr) {
+        for (size_t i = 0; i < c->missing_count; ++i) yyjson_mut_arr_add_strcpy(doc, missing_arr, c->missing[i]);
+    }
+    char message[1024];
+    message[0] = '\0';
+    if (!c->render_ready) format_render_block_message(&probe, message, sizeof message);
+    yyjson_mut_obj_add_strcpy(doc, root, "message", message);
+
+    char* json = yyjson_mut_write(doc, 0, NULL);
+    yyjson_mut_doc_free(doc);
+    if (!json) json = hf_json_error("error", "序列化兼容性检查结果失败");
+    napi_value ret = hf_napi_json_string(env, json);
+    free(json);
+    return ret;
 }
 
 static void add_vulkan_and_xengine_sections(yyjson_mut_doc* doc, yyjson_mut_val* root) {

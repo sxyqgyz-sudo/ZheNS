@@ -2732,6 +2732,57 @@ function collectCurrentDeviceInfo(): DiagDeviceInfo {
   };
 }
 
+export interface RenderAdmissionResult {
+  checked: boolean;
+  renderReady: boolean;
+  deviceName: string;
+  apiVersion: string;
+  missingRequirements: string[];
+  message: string;
+}
+
+interface RawRenderAdmissionJson {
+  ok?: boolean;
+  renderReady?: boolean;
+  deviceName?: string;
+  apiVersion?: string;
+  missingRequirements?: string[];
+  message?: string;
+}
+
+/** Read-only Vulkan 1.3 admission summary (no launch VkInstance kept). checked=false when the probe itself failed. */
+export function checkRenderAdmission(): RenderAdmissionResult {
+  try {
+    const parsed = JSON.parse(native.checkRenderAdmission()) as RawRenderAdmissionJson;
+    const missing: string[] = [];
+    if (Array.isArray(parsed.missingRequirements)) {
+      for (let i: number = 0; i < parsed.missingRequirements.length; i++) {
+        const req: string = asString(parsed.missingRequirements[i]);
+        if (req.length > 0) {
+          missing.push(req);
+        }
+      }
+    }
+    return {
+      checked: parsed.ok === true,
+      renderReady: parsed.renderReady === true,
+      deviceName: asString(parsed.deviceName),
+      apiVersion: asString(parsed.apiVersion),
+      missingRequirements: missing,
+      message: asString(parsed.message)
+    };
+  } catch (_error) {
+    return {
+      checked: false,
+      renderReady: false,
+      deviceName: '',
+      apiVersion: '',
+      missingRequirements: [],
+      message: ''
+    };
+  }
+}
+
 export function runDeviceDiagnostics(): DeviceDiagnosticsPayload {
   const dev: DiagDeviceInfo = collectCurrentDeviceInfo();
   try {
