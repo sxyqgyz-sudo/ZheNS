@@ -1,0 +1,59 @@
+{
+  "old_hap": "ScarletNX-Harmony-0.1.10-gpu-arm64-unsigned.hap",
+  "new_hap": "ScarletNX-Harmony-0.1.11-reconv-arm64-unsigned.hap",
+  "old_sha256": "373b9fd40dee2851dcb1cda9679917030366d28251bb745f818d0785af7a6e06",
+  "new_sha256": "e66a8b7f87b76cf11a3c1ee514b611d23e8c0ccdd823556c9a97697ba7579ba4",
+  "module_json_semantic_delta": [
+    {
+      "path": "/app/buildVersion",
+      "old": "12",
+      "new": "13"
+    },
+    {
+      "path": "/app/versionCode",
+      "old": 10011,
+      "new": 10012
+    },
+    {
+      "path": "/app/versionName",
+      "old": "0.1.10-gpu",
+      "new": "0.1.11-reconv"
+    }
+  ],
+  "pack_info_semantic_delta": [
+    {
+      "path": "/summary/app/version/build",
+      "old": "12",
+      "new": "13"
+    },
+    {
+      "path": "/summary/app/version/code",
+      "old": 10011,
+      "new": 10012
+    },
+    {
+      "path": "/summary/app/version/name",
+      "old": "0.1.10-gpu",
+      "new": "0.1.11-reconv"
+    }
+  ],
+  "abc_bytes": 36604,
+  "abc_sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+  "abc_identical": true,
+  "abc_origin_evidence": "dist/harmony/verification/acl-repack-0.1.8/acl-comparison.json identifies same bytes and SHA as original0.1.7",
+  "abc_execution_policy_markers": {
+    "collectExecutionPolicy": false,
+    "scarletExecutionPolicyAtStart": false,
+    "Execution policy at current process startup": false,
+    "executionPolicy=unknown": false
+  },
+  "delivered_packages_unsigned": true,
+  "device_installed_signature_or_profile_available": false,
+  "local_arkts_build_inputs": {
+    "tooling/command-line-tools": false,
+    "tooling/sdk/ets": false,
+    "hvigor_binary": false,
+    "ohpm_binary": false
+  },
+  "local_native_build_ready": true
+}

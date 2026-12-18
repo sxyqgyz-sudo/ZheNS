@@ -1,0 +1,47 @@
+[0/2] Re-checking globbed directories...
+[1/379] Performing build step for 'snx_areatexgen_host'
+ninja: no work to do.
+[2/376] Performing build step for 'snx_decodetree_host'
+ninja: no work to do.
+[3/341] Performing build step for 'snx_vkcmdgen_host'
+ninja: no work to do.
+[4/338] No install step for 'snx_vkcmdgen_host'
+[5/338] No install step for 'snx_decodetree_host'
+[6/338] No install step for 'snx_areatexgen_host'
+[7/338] Completed 'snx_areatexgen_host'
+[8/338] Completed 'snx_vkcmdgen_host'
+[9/338] Completed 'snx_decodetree_host'
+[10/338] Performing build step for 'snx_sailgen_host'
+ninja: no work to do.
+[11/300] Performing build step for 'snx_settingsgen_host'
+ninja: no work to do.
+[12/112] Performing build step for 'snx_hookgen_host'
+ninja: no work to do.
+[13/67] No install step for 'snx_sailgen_host'
+[14/67] No install step for 'snx_hookgen_host'
+[15/67] No install step for 'snx_settingsgen_host'
+[16/67] Completed 'snx_sailgen_host'
+[17/67] Performing build step for 'snx_glslc_kwgen_host'
+ninja: no work to do.
+[18/64] Completed 'snx_hookgen_host'
+[19/64] No install step for 'snx_glslc_kwgen_host'
+[20/64] Completed 'snx_settingsgen_host'
+[21/64] Completed 'snx_glslc_kwgen_host'
+[22/64] Performing build step for 'snx_uigen_host'
+ninja: no work to do.
+[23/60] cd /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony && /workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake -DSRC=/workspace/scratch/2bcebaed64a4/ScarletNX -DOUT=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/snx_commit.h -P /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/commit.cmake
+[24/60] Performing build step for 'snx_svcgen_host'
+ninja: no work to do.
+[25/58] Performing build step for 'snx_swipc_host'
+ninja: no work to do.
+[26/37] No install step for 'snx_uigen_host'
+[27/37] No install step for 'snx_svcgen_host'
+[28/37] No install step for 'snx_swipc_host'
+[29/37] Completed 'snx_uigen_host'
+[30/37] Completed 'snx_svcgen_host'
+[31/37] Completed 'snx_swipc_host'
+[32/37] Building C object CMakeFiles/snx_build_info.dir/src/common/utilities/build_info.c.o
+[33/37] Linking C static library libsnx_build_info.a
+[34/37] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_publish_ohos.c.o
+[35/37] Linking C static library host-tools/recompiler/libsnx_recompiler_core.a
+[36/37] Linking CXX shared library libmain.so

@@ -1,0 +1,344 @@
+{
+  "target_env": "vulkan1.3",
+  "validator": "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+  "source_blobs": "pid39192 only",
+  "results": [
+    {
+      "sha256": "01fdcfce02c610419705294232112c552335ab891311e408442a91af00110012",
+      "bytes": 8688,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "02ac380a96e53b7625093b5ae741579be169993a0fa805480e0a2db326620e24",
+      "bytes": 30572,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "0bd1c87013483830a8d26a3206c5edd2e588a41fa1138fc9d61156a12b5d82c5",
+      "bytes": 12964,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "195ede90980bc7a14ff006a26944b84013b999f38c8d66ab88671f9fb45f9ba1",
+      "bytes": 16364,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "1b8ede82e67bc3a67363e33179e9370a4f0ecaf15ffa7126cc4613c84a200287",
+      "bytes": 28348,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "1ba84e317094cd4eeccbe638af3e2f95d566c6d145f11851f4dea50e6e9ce266",
+      "bytes": 7924,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "20c7f3509009d4241fcff1139b3fbf39ad373d2c0eb4e07ed95d9ba2a1a40a11",
+      "bytes": 25524,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "264192c7285d970018d73ad792f59aa35e74dfac5819afc60ffd4061f39f9141",
+      "bytes": 8688,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "30d0226245d09faf0b283ddcf071924d5b4058f3f5d60a53f52084986684a90d",
+      "bytes": 47136,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "407f80e125de83deb7de2ae6bcb19ded2b2fc314d13f4b213a7056adb6e3289b",
+      "bytes": 10100,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "43b5f97182d612c8556c3dfee16354310a62ee7067db02a733ccbea19d645c50",
+      "bytes": 2424,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "4909af55951616d1959aa21f513292ae1cb2eda61a16c8d6b51a6c5707e5f878",
+      "bytes": 40696,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "4c6b184cd56e4870e40ac7bdbcc4d67776d3690db910408271d4f79062778f9b",
+      "bytes": 11520,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "5205d0fedf5c3622dc796c4297986f243654e6265cb6271acd8219da774beb06",
+      "bytes": 10724,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "529fc78c437d57cdae12d91ec2c5dcb1a7e8f18f9fdefd797cb90f1d23f5e6b5",
+      "bytes": 25528,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "530f8c3cb58273e2f986134ebf39d830a8fdd5b1cde33a0723df081dbf3912ed",
+      "bytes": 21832,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "578f3fb43bc721cbe05626dfb03d8c192423cbc70c3781aa0de0eb69b71c8624",
+      "bytes": 32304,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "587c790064e13b2202563d7e5aedc57fb7bf50b78e02d198daa6a312d4e5378a",
+      "bytes": 9268,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "609ef28b4d8d21431e2fc18f706431659b1b5be6a463744a1edc62c1a6b1b6ab",
+      "bytes": 7680,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "67d3f623bf223eaee7e777c293fed637bdaebcf9faed3e192686ee9794194a6c",
+      "bytes": 26344,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "692670d45736869e84fc034a35a36d1bcd6d2378c13f5c0cd633fb760d5b0127",
+      "bytes": 12228,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "78545154828c2ad11c4b547871b0c4473960ed7dcf865c6e9ea0cf6841269cbc",
+      "bytes": 31784,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "809cef9cf38880791a86c2360f65d371d71d304f41ea008994506877979984d9",
+      "bytes": 27000,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "93eaf441d92604588e6eb87e264be9e91ffc09af4e88f28d012f1b0ef40e580b",
+      "bytes": 13588,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "98fc225b56725cb328e8f8cd486d44fcbeba87012fbe36f6096a82db220b08a7",
+      "bytes": 44208,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "a31bb7c1b0d111929d42cde27775f936c8df559e5c24566326d1aad69d8182e3",
+      "bytes": 39600,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "a94783bf9cd0c20dc7e5bf657fe0da6ac57bd8b1306f667db751c324c7a9a20a",
+      "bytes": 9700,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "a98d633d018c6cd33d0c2c86aedb0e804879e2b2ceaa76dbb3eebf13f87b5ef1",
+      "bytes": 30488,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "af97812aa5ca6e4a0b368dc944fa2ad097eedc2de68be9cde1b84beeeeda6fbf",
+      "bytes": 32392,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "bb0f9102e19326e14c9b760272eb4c78b84d7e699c5e9a872d8c2289e15e73a8",
+      "bytes": 33232,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "c7793b58f55008deff2f49f28073e3587b6b8c186d14ea8cec01c98555a25638",
+      "bytes": 35624,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "d17acfc83642421836358a525ac5cec46ef6bede034af9925734636f151115b7",
+      "bytes": 25004,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "d2ca85af99c35252dc4eda280ca8da5d2fee9fcf508a0a594d61bdb8c368ba11",
+      "bytes": 13400,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "d4a008afe90c737db36648c0f5f5c3bec203701345edf72b28afc0d238a36aad",
+      "bytes": 10924,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "d56f772f641f1e06c54d8598fe672e6e8d82fc4a08be3097ddf18f07e6973e17",
+      "bytes": 38888,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "d5f9519dfc25b6ddc96566d35c06d76edf77040a783d30a2d4ec927979049d30",
+      "bytes": 24916,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "dc23f85da7d24eda2a561a51a58f9600731e78973a9f7267391b7f928c8aba50",
+      "bytes": 9268,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "df74c095454bb372845e3ab718e5eb3adddf00ea410e756ca23bfb99f0c73fdc",
+      "bytes": 32224,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "ecea4325601fc67583ef50d299fece9c54a7cf3c3e13b25412d6c34ab226d829",
+      "bytes": 9484,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "f7dfbd64ff21e5daa88ff9f1241f1ae1b362daabffd610328e92ccaa3b67570b",
+      "bytes": 10924,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    },
+    {
+      "sha256": "fe07f2bbb838b09f367cc6798f5f86000222389d1f97e65f001763d98afc0726",
+      "bytes": 32852,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": true
+    },
+    {
+      "sha256": "feb21163901471113acb29582f7b920e07c4d801356f6bec79958c97ac001c13",
+      "bytes": 23724,
+      "validation_exit": 0,
+      "validation_output": "",
+      "maximal_reconvergence_present": false,
+      "group_umin": false
+    }
+  ],
+  "limits": "Offline SPIR-V validation, not API replay or GPU execution validation"
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "Real host mapping, loader relocation and publication transaction, injected backend outcomes; backend tested separately. No ARM64 execution.",
+  "command": [
+    "cc",
+    "-std=gnu2x",
+    "-O1",
+    "-g",
+    "-Isrc",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-error=format",
+    "-Wno-error=format-truncation",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "tests/harmony_code_publish.c",
+    "src/common/cpu/recompiler/object/elf_object.c",
+    "src/common/cpu/recompiler/object/link.c",
+    "src/common/cpu/recompiler/object/link_coff.c",
+    "src/common/cpu/recompiler/loader/code_loader_coff.c",
+    "src/common/cpu/recompiler/loader/gdb_jit.c",
+    "src/common/platform/vm.c",
+    "src/common/utilities/base.c",
+    "-Wl,--gc-sections",
+    "-Wl,--wrap=syscall,--wrap=ftruncate,--wrap=mmap,--wrap=mprotect,--wrap=close,--wrap=snx_vm_flush_code",
+    "-pthread",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/loader-publish-0.1.4/loader-publish"
+  ],
+  "compile_exit": 0,
+  "compile_output": "src/common/utilities/base.c: In function \u2018snx_format\u2019:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+  "run_exit": 0,
+  "run_output": "PASS: 101 checks, 0 failures; real host loader execution with injected OHOS backend outcomes\n",
+  "source_sha256": {
+    "tests/harmony_code_publish.c": "72114faf107a15df2f3802c2d7dcc72b8930edf29f17fa82cb3e805aa39e763e",
+    "src/common/cpu/recompiler/loader/code_loader.c": "70ca520f47c9acde57ad1ff2900464b507ccce7200f43675db8b06df45b3afb9",
+    "src/common/cpu/recompiler/loader/code_loader_int.h": "2ed6b433b1dc82886b6198dca3c8c8653e43a7293a64ba4db731eb2827b516dc"
+  }
+}

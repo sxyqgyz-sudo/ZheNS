@@ -1,0 +1,95 @@
+{
+  "recorded_utc": "2026-11-28T18:39:15.703529+00:00",
+  "scope": "Preliminary staging of first linked real native libraries; log-export native increment and final pinned SDL patch build are not asserted by this check",
+  "status": "PASS",
+  "sdk_dependency_closure_checked": true,
+  "native_libraries": [
+    {
+      "name": "libmain.so",
+      "bytes": 84524344,
+      "sha256": "cda970e667e08dd6b6e7fef3591e877a85356f04f0bbefa807d59d8133ed3c9d",
+      "elf_class": "ELF64",
+      "machine": "AArch64 (183)",
+      "type": "ET_DYN",
+      "soname": "libmain.so",
+      "needed": [
+        "libSDL3.so",
+        "libace_napi.z.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libhilog_ndk.z.so"
+      ],
+      "gnu_build_id": "58afd673e611444af45fa36400767133198895d6",
+      "checked_exports": [
+        "SDL_main"
+      ]
+    },
+    {
+      "name": "libSDL3.so",
+      "bytes": 2289424,
+      "sha256": "676b4b01f6d08ab527a17b83201644e7fcf53b89a2c0b3196b1e4a0c54ca633f",
+      "elf_class": "ELF64",
+      "machine": "AArch64 (183)",
+      "type": "ET_DYN",
+      "soname": "libSDL3.so",
+      "needed": [
+        "libability_runtime.so",
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libnative_image.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohcommonevent.so",
+        "libohimage.so",
+        "libpasteboard.so",
+        "librawfile.z.so",
+        "libudmf.so"
+      ],
+      "gnu_build_id": "6c66c7fc932c6e661a741d4fd94377520c3da5fc",
+      "checked_exports": [
+        "SDL_GetVersion",
+        "SDL_Init"
+      ]
+    },
+    {
+      "name": "libc++_shared.so",
+      "bytes": 1262504,
+      "sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "elf_class": "ELF64",
+      "machine": "AArch64 (183)",
+      "type": "ET_DYN",
+      "soname": "libc++_shared.so",
+      "needed": [
+        "libc.so"
+      ],
+      "gnu_build_id": "f80bf3c981494745bc22d1fb7c905b715120a802",
+      "checked_exports": [
+        "_Znwm"
+      ]
+    }
+  ],
+  "source_files_hashed": 36,
+  "license_files": [
+    {
+      "source_path": "LICENSE-SDL.txt",
+      "path": "entry/src/main/resources/rawfile/licenses/LICENSE-SDL.txt",
+      "sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "bytes": 884
+    }
+  ],
+  "source_project_preserved": true,
+  "test_license_scope": "Only the actual SDL license was copied for this script check, not the final full distributable license set",
+  "not_performed": [
+    "HAP packaging",
+    "signing",
+    "device installation",
+    "game execution"
+  ],
+  "temporary_stage_removed_after_check": true
+}

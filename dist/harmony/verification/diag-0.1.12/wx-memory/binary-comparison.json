@@ -1,0 +1,62 @@
+{
+  "0.1.10": {
+    "source_sha256": "b9fd7c4d63f704c1661fabbf0bd5b8f5639023dbac8921e9c32c8b49e3de739e",
+    "hap_sha256": "373b9fd40dee2851dcb1cda9679917030366d28251bb745f818d0785af7a6e06",
+    "packed_libmain_sha256": "2ddaea712fbdf15da6d5166ec1d14d59de82129480dd71812d693dadf394461e",
+    "other_native_libraries": {
+      "libs/arm64-v8a/libc++_shared.so": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "libs/arm64-v8a/libSDL3.so": "4a936843aa817792ce324c1d0d28a2a1363be147f6f9dcfbf74c13f9b1ffe46f"
+    },
+    "functions": {
+      "snx_ohos_code_publish_probe": {
+        "address": "0x25612c0",
+        "size": 644,
+        "sha256": "51d287e2b5fe2e46c7c2ffc663b478756b05c1dd7ad9d275dbffdc366a5e89ed",
+        "packed_bytes_equal_unstripped": true
+      },
+      "snx_ohos_code_memory_seal": {
+        "address": "0x2563360",
+        "size": 44,
+        "sha256": "f61d10b892b50daf3a09655df48d4ef752b879cc5c20799a9d9f81492457ac30",
+        "packed_bytes_equal_unstripped": true
+      },
+      "memory_protect": {
+        "address": "0x2563240",
+        "size": 288,
+        "sha256": "26ea30c35c18b4d2f36130d72dd7719340b1fdd41d4a17eca2371f15c80ebf6a",
+        "packed_bytes_equal_unstripped": true
+      }
+    }
+  },
+  "0.1.11": {
+    "source_sha256": "2639cd9cc7df8f14ed7dca7da7dea29b408b0bbb8c99f629ce291458e8b6f993",
+    "hap_sha256": "e66a8b7f87b76cf11a3c1ee514b611d23e8c0ccdd823556c9a97697ba7579ba4",
+    "packed_libmain_sha256": "5cd4944d9e77ddd238eae5202734d20f3ae900cbf63ce90cf42566422890eadd",
+    "other_native_libraries": {
+      "libs/arm64-v8a/libc++_shared.so": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "libs/arm64-v8a/libSDL3.so": "4a936843aa817792ce324c1d0d28a2a1363be147f6f9dcfbf74c13f9b1ffe46f"
+    },
+    "functions": {
+      "snx_ohos_code_publish_probe": {
+        "address": "0x2562db0",
+        "size": 644,
+        "sha256": "8927cac818d7e27022b0d1f144d5f303190835e09b41db1314257960a44a48b0",
+        "packed_bytes_equal_unstripped": true
+      },
+      "snx_ohos_code_memory_seal": {
+        "address": "0x2564e50",
+        "size": 44,
+        "sha256": "b8dcc417ca30785e95e395aaef9001f67df559d7af9949bbe50a289948a214c3",
+        "packed_bytes_equal_unstripped": true
+      },
+      "memory_protect": {
+        "address": "0x2564d30",
+        "size": 288,
+        "sha256": "da4138b6e3d5d27d2cca30ae288d2d5c567cb769658a06c10c2332766b4d010c",
+        "packed_bytes_equal_unstripped": true
+      }
+    }
+  },
+  "other_libraries_identical": true,
+  "audit_conclusion": "Manual disassembly: identical probe/protection control flow, arguments, local branch offsets and PLT callee identities; differences are linked code/GOT/string addresses. Both mprotect/mmap/sysconf/__errno_location remain undefined external imports. This does not establish runtime resolution or kernel policy on the phone."
+}

@@ -1,0 +1,531 @@
+{
+  "kind": "original-0.1.7-bytecode-and-native-libraries-with-acl-and-version-metadata-repacked",
+  "packer_repository": "https://github.com/openharmony/developtools_packing_tool",
+  "packer_commit": "b2aa3f6abcdb0f2d3a63f5220019465e412fe22a",
+  "packer_jar_sha256": "7271ee65679fd5cb6d063a119f8c82b3d4c8bb18be1f31f5d45232a26ad95289",
+  "original_hap_sha256": "479ff76cd5ce6e6673d88e1d7725e6f89a1b5561e5441c166686ab0c0fdf0c30",
+  "output_hap_sha256": "7568a6416cc9eef03e503bab1ac44b009c8522b07f21c496daea665e347c69d0",
+  "output_bytes": 74521046,
+  "entry_count": 46,
+  "identical_payload_entry_count": 44,
+  "changed_entries": [
+    "module.json",
+    "pack.info"
+  ],
+  "module_json_semantic_diff": [
+    {
+      "path": "/app/buildVersion",
+      "old": "8",
+      "new": "9"
+    },
+    {
+      "path": "/app/versionCode",
+      "old": 10007,
+      "new": 10008
+    },
+    {
+      "path": "/app/versionName",
+      "old": "0.1.7",
+      "new": "0.1.8-acl"
+    },
+    {
+      "path": "/module/requestPermissions",
+      "old": [],
+      "new": [
+        {
+          "name": "ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY"
+        }
+      ]
+    }
+  ],
+  "pack_info_semantic_diff": [
+    {
+      "path": "/summary/app/version/build",
+      "old": "8",
+      "new": "9"
+    },
+    {
+      "path": "/summary/app/version/code",
+      "old": 10007,
+      "new": 10008
+    },
+    {
+      "path": "/summary/app/version/name",
+      "old": "0.1.7",
+      "new": "0.1.8-acl"
+    }
+  ],
+  "crc_failure": null,
+  "entries": [
+    {
+      "name": "ets/modules.abc",
+      "original_bytes": 36604,
+      "patched_bytes": 36604,
+      "original_sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+      "patched_sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "ets/sourceMaps.map",
+      "original_bytes": 13839,
+      "patched_bytes": 13839,
+      "original_sha256": "3cd6da6a3f18a8e63c04191d53c57666818b2efe5456f84b238a6882d61dee45",
+      "patched_sha256": "3cd6da6a3f18a8e63c04191d53c57666818b2efe5456f84b238a6882d61dee45",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "libs/arm64-v8a/libSDL3.so",
+      "original_bytes": 1908832,
+      "patched_bytes": 1908832,
+      "original_sha256": "fc511c8f32c8577f554448928681a1a7397542814cd7eaff78f22ac24080d793",
+      "patched_sha256": "fc511c8f32c8577f554448928681a1a7397542814cd7eaff78f22ac24080d793",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "libs/arm64-v8a/libc++_shared.so",
+      "original_bytes": 1262504,
+      "patched_bytes": 1262504,
+      "original_sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "patched_sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "libs/arm64-v8a/libmain.so",
+      "original_bytes": 70960048,
+      "patched_bytes": 70960048,
+      "original_sha256": "4f0797eae6d5836a008c42b355c5b4fde825542f9d230306175150e4d7250def",
+      "patched_sha256": "4f0797eae6d5836a008c42b355c5b4fde825542f9d230306175150e4d7250def",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "module.json",
+      "original_bytes": 1444,
+      "patched_bytes": 1508,
+      "original_sha256": "7c3a7207c1663e3b127d12f980cdc227f21e3c1f2364fa96fbacf5e413be2ca7",
+      "patched_sha256": "1410b2ef9f0a6442232cc9e7efa3e549ecc935216d6916a1d7a91147cc9f8b7a",
+      "identical": false,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "pack.info",
+      "original_bytes": 570,
+      "patched_bytes": 574,
+      "original_sha256": "b8a75ad75f65ea40bb43feec12d00ec04f30b127fbb866ad4bd622feb0824049",
+      "patched_sha256": "6bc59cd402889f22ca5011df298f7a47d15229d5988a650b107bac654a9c3dac",
+      "identical": false,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "pkgContextInfo.json",
+      "original_bytes": 563,
+      "patched_bytes": 563,
+      "original_sha256": "2262806da441ae24a1d886dae6634d60756842f20cfcbf8a3ff2422de3b6f06f",
+      "patched_sha256": "2262806da441ae24a1d886dae6634d60756842f20cfcbf8a3ff2422de3b6f06f",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources.index",
+      "original_bytes": 736,
+      "patched_bytes": 736,
+      "original_sha256": "e6e6a93ff61243d52b57ebcb16b28b53f29da8e711cd576f3fb3cc7addc68cb2",
+      "patched_sha256": "e6e6a93ff61243d52b57ebcb16b28b53f29da8e711cd576f3fb3cc7addc68cb2",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/base/media/app_icon.png",
+      "original_bytes": 12525,
+      "patched_bytes": 12525,
+      "original_sha256": "0ace4d6faf0ed9de1e2d43d774ba1e4ca43b3e356bab4ea1f6c89c9594a46900",
+      "patched_sha256": "0ace4d6faf0ed9de1e2d43d774ba1e4ca43b3e356bab4ea1f6c89c9594a46900",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/base/profile/main_pages.json",
+      "original_bytes": 23,
+      "patched_bytes": 23,
+      "original_sha256": "93846868ae31b5507d3e0675b3a364dab27a9e2ea7edb2a39c9a2bb70846d1f6",
+      "patched_sha256": "93846868ae31b5507d3e0675b3a364dab27a9e2ea7edb2a39c9a2bb70846d1f6",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/0001-vp9-nvdec.patch",
+      "original_bytes": 3955,
+      "patched_bytes": 3955,
+      "original_sha256": "eb54010fc2aab088689a705c610bb82a1c27880a66861ab2906169938ab8d8b5",
+      "patched_sha256": "eb54010fc2aab088689a705c610bb82a1c27880a66861ab2906169938ab8d8b5",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/0002-h264-bigendian.patch",
+      "original_bytes": 1134,
+      "patched_bytes": 1134,
+      "original_sha256": "3ecfe5c09da97217943d1beada2665f28852ac854277ff9e7ea31d03285ac9c0",
+      "patched_sha256": "3ecfe5c09da97217943d1beada2665f28852ac854277ff9e7ea31d03285ac9c0",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/COPYING.LGPLv2.1",
+      "original_bytes": 26517,
+      "patched_bytes": 26517,
+      "original_sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "patched_sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/LICENSE.md",
+      "original_bytes": 4346,
+      "patched_bytes": 4346,
+      "original_sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+      "patched_sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FONT-NOTICE.txt",
+      "original_bytes": 6258,
+      "patched_bytes": 6258,
+      "original_sha256": "93e6c7435d5a4b93350389943eeb9aab0c2044b268ff721f0c57d1a5094f353c",
+      "patched_sha256": "93e6c7435d5a4b93350389943eeb9aab0c2044b268ff721f0c57d1a5094f353c",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FidelityFX-FSR2/LICENSE.txt",
+      "original_bytes": 1165,
+      "patched_bytes": 1165,
+      "original_sha256": "6a12d0fdb5410839473f80b5395cf9493e8c007f76faed9f3fa41ab2f273803e",
+      "patched_sha256": "6a12d0fdb5410839473f80b5395cf9493e8c007f76faed9f3fa41ab2f273803e",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/LICENSE",
+      "original_bytes": 35149,
+      "patched_bytes": 35149,
+      "original_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "patched_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/MUSL-NOTICE.txt",
+      "original_bytes": 1353,
+      "patched_bytes": 1353,
+      "original_sha256": "60b921115bf08721c03abb8bf1b070d48eac48ccec1c05c6001a3a5c7cd25450",
+      "patched_sha256": "60b921115bf08721c03abb8bf1b070d48eac48ccec1c05c6001a3a5c7cd25450",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Montserrat/OFL.txt",
+      "original_bytes": 4400,
+      "patched_bytes": 4400,
+      "original_sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "patched_sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Noto/OFL.txt",
+      "original_bytes": 4396,
+      "patched_bytes": 4396,
+      "original_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "patched_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/OHOS-libcxx/NOTICE",
+      "original_bytes": 166566,
+      "patched_bytes": 166566,
+      "original_sha256": "22208a1d78a9271ec1d6eaf7d21db5dda6049ed14af09d7d0f8d7787b6bffb77",
+      "patched_sha256": "22208a1d78a9271ec1d6eaf7d21db5dda6049ed14af09d7d0f8d7787b6bffb77",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/OpenSSL/LICENSE.txt",
+      "original_bytes": 10175,
+      "patched_bytes": 10175,
+      "original_sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "patched_sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Ryujinx/LICENSE.txt",
+      "original_bytes": 1081,
+      "patched_bytes": 1081,
+      "original_sha256": "3e34a7cf70adef2b404c29c769cd1b3ae2a95aeca44cef278861fddc7325426d",
+      "patched_sha256": "3e34a7cf70adef2b404c29c769cd1b3ae2a95aeca44cef278861fddc7325426d",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/SDL3/0001-window-handoff.patch",
+      "original_bytes": 10071,
+      "patched_bytes": 10071,
+      "original_sha256": "830b429a89dfb3d749f9e57e536916399777650384d9b3f9a45ca27f5a57f1db",
+      "patched_sha256": "830b429a89dfb3d749f9e57e536916399777650384d9b3f9a45ca27f5a57f1db",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/SDL3/LICENSE.txt",
+      "original_bytes": 884,
+      "patched_bytes": 884,
+      "original_sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "patched_sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSE.md",
+      "original_bytes": 495,
+      "patched_bytes": 495,
+      "original_sha256": "95ad366d23fadf701d355bc45fb8b82ae2d700239471d35d41286ac3b08ff903",
+      "patched_sha256": "95ad366d23fadf701d355bc45fb8b82ae2d700239471d35d41286ac3b08ff903",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSES/Apache-2.0.txt",
+      "original_bytes": 11358,
+      "patched_bytes": 11358,
+      "original_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "patched_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSES/MIT.txt",
+      "original_bytes": 1084,
+      "patched_bytes": 1084,
+      "original_sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227",
+      "patched_sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/cgltf/LICENSE",
+      "original_bytes": 1066,
+      "patched_bytes": 1066,
+      "original_sha256": "f619925f80ef862497aaf8e8155ef218fa6a2190055129523ca3df9119a9ba95",
+      "patched_sha256": "f619925f80ef862497aaf8e8155ef218fa6a2190055129523ca3df9119a9ba95",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/curl/COPYING",
+      "original_bytes": 1088,
+      "patched_bytes": 1088,
+      "original_sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+      "patched_sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/dav1d/COPYING",
+      "original_bytes": 1317,
+      "patched_bytes": 1317,
+      "original_sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+      "patched_sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/enet/LICENSE",
+      "original_bytes": 1060,
+      "patched_bytes": 1060,
+      "original_sha256": "a29cd246638974da7c6edf423a0a69d4a6f7d759940b7cfa9a2bc3442ac3834c",
+      "patched_sha256": "a29cd246638974da7c6edf423a0a69d4a6f7d759940b7cfa9a2bc3442ac3834c",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/hactool/LICENSE",
+      "original_bytes": 739,
+      "patched_bytes": 739,
+      "original_sha256": "bde8a8c9f1fdcecaec2dd6f4733ed939a5ff2317a72126668e61ecae049eb5ab",
+      "patched_sha256": "bde8a8c9f1fdcecaec2dd6f4733ed939a5ff2317a72126668e61ecae049eb5ab",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/libdeflate/LICENSE",
+      "original_bytes": 1078,
+      "patched_bytes": 1078,
+      "original_sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a",
+      "patched_sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/lunasvg/LICENSE",
+      "original_bytes": 1104,
+      "patched_bytes": 1104,
+      "original_sha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4",
+      "patched_sha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/lz4/LICENSE",
+      "original_bytes": 1311,
+      "patched_bytes": 1311,
+      "original_sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+      "patched_sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/miniz/LICENSE",
+      "original_bytes": 1184,
+      "patched_bytes": 1184,
+      "original_sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+      "patched_sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/plutovg/FTL.TXT",
+      "original_bytes": 6718,
+      "patched_bytes": 6718,
+      "original_sha256": "e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1",
+      "patched_sha256": "e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/plutovg/LICENSE",
+      "original_bytes": 1104,
+      "patched_bytes": 1104,
+      "original_sha256": "a55d1e78eaf75779c336b4ba061e74aae56a21195d234474fb24a398935d6ce1",
+      "patched_sha256": "a55d1e78eaf75779c336b4ba061e74aae56a21195d234474fb24a398935d6ce1",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/renderdoc_app/LICENSE.txt",
+      "original_bytes": 1307,
+      "patched_bytes": 1307,
+      "original_sha256": "d1d5f5c8ab2ecfc5e3267ff0393a6006f71bc8c88f0a3022745a25bc04ae2aab",
+      "patched_sha256": "d1d5f5c8ab2ecfc5e3267ff0393a6006f71bc8c88f0a3022745a25bc04ae2aab",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/rnnoise/LICENSE",
+      "original_bytes": 1581,
+      "patched_bytes": 1581,
+      "original_sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa",
+      "patched_sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/volk/LICENSE.md",
+      "original_bytes": 1066,
+      "patched_bytes": 1066,
+      "original_sha256": "04a0693a84f19e53d281ca98bbb0c86ca77251ab13769c6168e6684feb9a1436",
+      "patched_sha256": "04a0693a84f19e53d281ca98bbb0c86ca77251ab13769c6168e6684feb9a1436",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/xxhash/LICENSE",
+      "original_bytes": 1389,
+      "patched_bytes": 1389,
+      "original_sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a",
+      "patched_sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/yyjson/LICENSE",
+      "original_bytes": 1084,
+      "patched_bytes": 1084,
+      "original_sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+      "patched_sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/zstd/LICENSE",
+      "original_bytes": 1549,
+      "patched_bytes": 1549,
+      "original_sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "patched_sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "identical": true,
+      "original_compression": 0,
+      "patched_compression": 0
+    }
+  ],
+  "not_recompiled": [
+    "ArkTS ABC",
+    "all native libraries"
+  ],
+  "not_performed": [
+    "device signing",
+    "device installation",
+    "native RX preflight",
+    "game execution"
+  ]
+}

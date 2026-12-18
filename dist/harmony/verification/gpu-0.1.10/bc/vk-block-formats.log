@@ -1,0 +1,1 @@
+block formats: 99 checks: the Mali-G52 samples ASTC and ETC2 as the games' blocks and takes BCn as ETC2 and EAC, the desktop, native_bc=0 and settings at 0 as they should, a log line a family

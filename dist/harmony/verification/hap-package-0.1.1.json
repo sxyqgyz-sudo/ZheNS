@@ -1,0 +1,105 @@
+{
+  "hap": "/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-0.1.1-DevEco/entry/build/default/outputs/default/entry-default-unsigned.hap",
+  "bytes": 74481276,
+  "sha256": "2a1c1f153b5cef5d102092499173e48b457f2a4b9db4a748d1cf59f83a37708c",
+  "signed": false,
+  "module_metadata": {
+    "app": {
+      "iconId": 16777217,
+      "buildVersion": "2",
+      "minPatchAPIVersion": 0,
+      "debug": true,
+      "targetPatchAPIVersion": 0,
+      "minMinorAPIVersion": 0,
+      "minAPIVersion": 50004016,
+      "icon": "$media:app_icon",
+      "buildMode": "debug",
+      "label": "$string:app_name",
+      "bundleType": "app",
+      "versionName": "0.1.1",
+      "versionCode": 10001,
+      "appEnvironments": [],
+      "compileSdkType": "HarmonyOS",
+      "labelId": 16777216,
+      "compileSdkVersion": "26.0.0.105",
+      "targetAPIVersion": 50004016,
+      "vendor": "ScarletNX contributors",
+      "bundleName": "org.scarletnx.harmony",
+      "apiReleaseType": "Release",
+      "targetMinorAPIVersion": 0
+    },
+    "module": {
+      "virtualMachine": "ark12.0.6.0",
+      "mainElement": "EntryAbility",
+      "installationFree": false,
+      "deliveryWithInstall": true,
+      "requestPermissions": [],
+      "description": "$string:module_desc",
+      "compileMode": "esmodule",
+      "type": "entry",
+      "dependencies": [],
+      "abilities": [
+        {
+          "exported": true,
+          "iconId": 16777217,
+          "orientation": "landscape",
+          "startWindowIconId": 16777217,
+          "icon": "$media:app_icon",
+          "startWindowIcon": "$media:app_icon",
+          "startWindowBackgroundId": 16777221,
+          "description": "$string:EntryAbility_desc",
+          "label": "$string:EntryAbility_label",
+          "skills": [
+            {
+              "entities": [
+                "entity.system.home"
+              ],
+              "actions": [
+                "ohos.want.action.home"
+              ]
+            }
+          ],
+          "srcEntry": "./ets/entryability/EntryAbility.ets",
+          "descriptionId": 16777218,
+          "labelId": 16777219,
+          "startWindowBackground": "$color:start_window_background",
+          "name": "EntryAbility"
+        }
+      ],
+      "deviceTypes": [
+        "phone",
+        "tablet"
+      ],
+      "pages": "$profile:main_pages",
+      "descriptionId": 16777220,
+      "name": "entry",
+      "packageName": "entry"
+    }
+  },
+  "arkts_bytes": 36520,
+  "arkts_sha256": "d7dac34db9c2cd1816803449196aca882f78f62331f3e682e4aef6113a91c38e",
+  "arkts_new_diagnostics_present": true,
+  "native_libraries": [
+    {
+      "name": "libmain.so",
+      "bytes": 70920432,
+      "sha256": "df53bb7f305417709eb8a6763e14184101a74ee77db4325a93197951db346790",
+      "allocated_sections_match": 26
+    },
+    {
+      "name": "libSDL3.so",
+      "bytes": 1908832,
+      "sha256": "fc511c8f32c8577f554448928681a1a7397542814cd7eaff78f22ac24080d793",
+      "allocated_sections_match": 26
+    },
+    {
+      "name": "libc++_shared.so",
+      "bytes": 1262504,
+      "sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "allocated_sections_match": 24
+    }
+  ],
+  "license_file_count": 35,
+  "zip_crc": "PASS",
+  "resources_index_present": true
+}

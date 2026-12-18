@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "java",
+    "-jar",
+    "/workspace/scratch/2bcebaed64a4/tooling/sdk/toolchains/lib/app_packing_tool.jar",
+    "--mode",
+    "hap",
+    "--json-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/base-inputs/module.json",
+    "--resources-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/base-inputs/resources",
+    "--ets-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/base-inputs/ets",
+    "--index-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/base-inputs/resources.index",
+    "--pack-info-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/base-inputs/pack.info",
+    "--lib-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/base-inputs/libs",
+    "--pkg-context-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/base-inputs/pkgContextInfo.json",
+    "--out-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/roundtrip.hap"
+  ],
+  "packager_sha256": "fc094966ac80712fdd7fd985ccb3beb092a625d8ba0f6d59c80a0f80eb97cf2b"
+}

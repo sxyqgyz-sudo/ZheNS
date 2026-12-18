@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "unicode_samples": 12,
+  "budgets_per_sample": 10,
+  "range_cases": 120,
+  "worst_header_utf8_bytes": 3074,
+  "source": "/workspace/scratch/2bcebaed64a4/ScarletNX/dist/harmony/entry/src/main/ets/diagnostics/DiagnosticText.ets",
+  "boundary": "Host execution of stripped TypeScript only; no SDK build or device result."
+}

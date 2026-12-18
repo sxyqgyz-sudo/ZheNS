@@ -1,0 +1,31 @@
+{
+  "source_sha256": {
+    "src/gui/harmony_execution.c": "362b0bea555acf3238e838b67b0c2743396295b6e1b517de8f6b3bafd6173e79",
+    "src/gui/harmony_execution.h": "fa8a5a50094a00a4071846250107c81210555a5aee96fc6c1e67af31637b5a86",
+    "src/gui/harmony.c": "082cff8ec9f6c585e382794713aa3352ce400b2f10e4a74531bc4d9e57c87c7f",
+    "src/gui/harmony_launch.c": "b8fb53adffd7b1ecf256a3b53473bbe6e52b7d1df2c4e978c1481e9eef091159",
+    "src/gui/CMakeLists.txt": "ba5b998608e65195f84934d01418fce24f1ef20cbe64ee9821148f7ccd5eea2a",
+    "tests/harmony_execution.c": "8f4f82673df4adab6de8fb4097c37d62b1fa83853a4766b976048164c19575d8",
+    "tests/harmony_execution.py": "dfb45d5f88c74fa3e5d7e25f0c1aca4868699d0c4333c8d25e0452c475a2fa91",
+    "tests/harmony_launch_preflight.c": "3ada6c115ffaa56e79bbbc6e68ac044e77fbcc6026f04b0123def3c665cdbad2"
+  },
+  "native_compile": {
+    "harmony_execution.c": {
+      "exit_code": 0,
+      "sha256": "362b0bea555acf3238e838b67b0c2743396295b6e1b517de8f6b3bafd6173e79"
+    },
+    "harmony.c": {
+      "exit_code": 0,
+      "sha256": "082cff8ec9f6c585e382794713aa3352ce400b2f10e4a74531bc4d9e57c87c7f"
+    },
+    "harmony_launch.c": {
+      "exit_code": 0,
+      "sha256": "b8fb53adffd7b1ecf256a3b53473bbe6e52b7d1df2c4e978c1481e9eef091159"
+    }
+  },
+  "optional_debug_has_no_undefined_symbol": true,
+  "limits": [
+    "Three actual OHOS ARM64 translation units compiled; final native shared-library link is a separate release check.",
+    "Host SDK responses are mocked; no device-side native query ran."
+  ]
+}

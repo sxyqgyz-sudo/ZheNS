@@ -1,0 +1,25 @@
+
+[Source snapshot: observed=2510; captured=2510; omitted=0; short_read=0; size_after=2510; source=/data/storage/el2/base/haps/entry/files/.scarletnx/logs/session-current.log]
+
+ScarletNX HarmonyOS session starts, pid 12229; ScarletNX port/harmonyos-arm64-20261203 a49bbc0 (clang 19.1.7, Linux arm64)
+HarmonyOS storage: HOME=/data/storage/el2/base/haps/entry/files
+HarmonyOS storage: TMPDIR=/data/storage/el2/base/haps/entry/files/.scarletnx/tmp
+HarmonyOS storage: XDG_DATA_HOME=/data/storage/el2/base/haps/entry/files/.scarletnx/xdg/data
+HarmonyOS storage: XDG_CONFIG_HOME=/data/storage/el2/base/haps/entry/files/.scarletnx/xdg/config
+HarmonyOS storage: XDG_STATE_HOME=/data/storage/el2/base/haps/entry/files/.scarletnx/xdg/state
+HarmonyOS storage: XDG_CACHE_HOME=/data/storage/el2/base/haps/entry/files/.scarletnx/xdg/cache
+HarmonyOS launch: stage=menu.enter
+scarletnx: ScarletNX port/harmonyos-arm64-20261203 a49bbc0, committed 2026-12-02 (clang 19.1.7, Linux arm64) starts, its data folder /data/storage/el2/base/haps/entry/files/.scarletnx
+scarletnx: disk: 216119 MiB free of 945716 MiB
+scarletnx: its runs' logs /data/storage/el2/base/haps/entry/files/.scarletnx/state/last-run.log and /data/storage/el2/base/haps/entry/files/.scarletnx/state/last-recompile.log
+scarletnx: last start: pid 56661, started 2026-12-03 07:40:12 did not end with an exit: a crash, a kill (by the system for its memory, or by the user) or a power loss, which the system does not name
+scarletnx: last run: 010047700D540000_code.snxobj, started 2026-12-03 07:40:18, whose end this launcher did not see: it did not end with an exit: a crash (whose report ends its log), a kill (by the system for its memory, or by the user) or a power loss, which the system does not name
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS code publish ABI: siginfo_size=128, pid_offset=16, uid_offset=20, value_offset=24; zero sender requires local process and full epoch/slot/thread synchronization
+HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000
+HarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0
+HarmonyOS launch: stage=preflight.failed; elapsed_ms=2.488; status=-1; reason=OHOS code memory failed: backend=anonymous-wx, operation=seal.mprotect, address=0x5b13ba7000, bytes=4096, prot=0x5, flags=0, errno=22 (Invalid argument)
+scarletnx: 无法启动游戏：OHOS code memory failed: backend=anonymous-wx, operation=seal.mprotect, address=0x5b13ba7000, bytes=4096, prot=0x5, flags=0, errno=22 (Invalid argument)
+请导出日志以便排查。
+
+

@@ -1,0 +1,26 @@
+{
+  "reviewer": "commit_review",
+  "date": "2026-11-28",
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/verification/pack-migration-0.1.3/pack-migration"
+  ],
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "run_exit": 0,
+  "run_output": "scarletnx: recompilation finished without creating /tmp/scarletnx-pack-migration-jwn2co/recompiled/Legacy Game/Legacy Game_code.snxobj\nscarletnx: /tmp/scarletnx-pack-migration-jwn2co/recompiled/Legacy Game/Legacy Game_code.so keeps no ExeFS in Legacy Game_data, and the dump it was made from, /tmp/scarletnx-pack-migration-jwn2co/Already imported.nsz, is not there: put it back, or make the game again from its dump (its .ini: /tmp/scarletnx-pack-migration-jwn2co/recompiled/Legacy Game/Legacy Game.ini)\n/tmp/scarletnx-pack-migration-jwn2co/recompiled/Legacy Game/Legacy Game.abi holds \"0\\n\", and this build with the mods played now makes \"19\": the game is recompiled before it plays\nharmony_pack_migration: PASS 126 checks; 5 explicitly synthetic compiler calls; no game execution\n",
+  "binary_sha256": "fb0e0b85cdf67b943da67d577bc25acddc4b0cdfb45db263b456206b921739dc",
+  "source_sha256": {
+    "tests/harmony_pack_migration.c": "5176d615dbf7bb194862f8c16e095d56e41caca7769d4620895ca7e88b6c937d",
+    "tests/harmony_pack_migration_driver.c": "59a38c84f98acca4bf2010477952bb7f31ae847b63b5732d8518604c5575ff61",
+    "tests/harmony_pack_migration_gui.c": "215058a04dd36c37841d24ba123a09afa33a512d88616066ed4e657893be4d8d",
+    "src/gui/main.c": "b0330ec948bce77a42db5b45a086e0f65cb60998b8fe97fb41512a16269d1b91",
+    "src/gui/browser.c": "f9e62e3b7bf7f85e75cb55c0f9a8e134d346c6bc75f9266e82902226ae974c67",
+    "src/nx/runtime/driver/driver.c": "19908fdf9fe633bf975f64466e361903de0d47fcc93e3bb7866c3286845b2359",
+    "src/nx/loader/loader.c": "a584ae49f2298603a6b36f449d48d802794c19201e25ddef4ee5b7052b14d98d",
+    "src/common/utilities/game_ini.c": "d894c58d6d1019e5757e7d283f646a37c1b14c447119b4c261a419da0a1ef846"
+  },
+  "scope": "Independently reviewed three source harness files and reran the implementation agent-built sanitizer binary. Actual GUI readiness, browser discovery, driver prepared/play_dump_at(PLAY_PREPARE), paths, stamps and source selection are linked from production code. External compiler stage is synthetic (5 calls); retained extract/title and extract/icon branches fail the test if reached. No game execution or device claim. This reviewer did not independently recompile this migration harness.",
+  "review_result": "No blocker in test scope or implementation observed."
+}

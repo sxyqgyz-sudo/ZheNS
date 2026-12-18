@@ -1,0 +1,52 @@
+{
+  "sdk": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native",
+  "source": "#define _GNU_SOURCE\n#include <fcntl.h>\n#include <linux/futex.h>\n#include <linux/membarrier.h>\n#include <sys/mman.h>\n#include <sys/syscall.h>\n#ifndef __aarch64__\n#error must target AArch64\n#endif\n_Static_assert(O_DIRECTORY == 040000, \"AArch64 directory flag\");\n_Static_assert(O_DIRECT == 0200000, \"AArch64 direct I/O flag\");\n_Static_assert(O_CLOEXEC == 02000000, \"AArch64 close-on-exec flag\");\n_Static_assert(00200000 == O_DIRECT, \"old directory value requests direct I/O\");\n_Static_assert((00200000 & O_DIRECTORY) == 0, \"old value contains no directory bit\");\n_Static_assert(FUTEX_WAIT_PRIVATE == 128 && FUTEX_WAKE_PRIVATE == 129, \"futex constants match\");\n_Static_assert(MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE == 32 && MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE == 64, \"membarrier constants match\");\nconst unsigned snx_flags[] = { O_DIRECTORY, O_DIRECT, O_CLOEXEC, O_LARGEFILE, O_RDONLY, O_NOFOLLOW, FUTEX_WAIT_PRIVATE, FUTEX_WAKE_PRIVATE };\n",
+  "results": [
+    {
+      "name": "preprocessor",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/ohos-clang",
+        "--target=aarch64-linux-ohos",
+        "--gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm",
+        "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+        "-std=c23",
+        "-pedantic-errors",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-dM",
+        "-E",
+        "-xc",
+        "-"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "target_compile",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/ohos-clang",
+        "--target=aarch64-linux-ohos",
+        "--gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm",
+        "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+        "-std=c23",
+        "-pedantic-errors",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c",
+        "-xc",
+        "-",
+        "-o",
+        "/workspace/scratch/2bcebaed64a4/verification/arm64-flags-0.1.5-independent/target-flags.o"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "header_sha256": {
+    "sysroot/usr/include/fcntl.h": "ea90e0d85136139de418021cba80f51195bee20bbbf899811af35a36d5947c5d",
+    "sysroot/usr/include/aarch64-linux-ohos/bits/fcntl.h": "66c37030b995805fb951315d3b0935d5fb6d0c3e1ddcf651ddf42c6e418b61b7",
+    "sysroot/usr/include/asm-generic/fcntl.h": "2227ca297fa18daad0026b571d921f1e558c20ff191d620116ac6be1debf63b9"
+  }
+}

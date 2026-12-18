@@ -1,0 +1,2 @@
+BC4/5 filterable half: all 131072 normalized values, -1/0/+1, signed/unsigned channels, odd dimensions and slices; maximum absolute quantization error 0.0002441369 (limit 0.000244140625)
+texconv_glsl: the shader's conversions are the CPU's, byte for byte

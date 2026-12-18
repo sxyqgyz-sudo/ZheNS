@@ -1,0 +1,23 @@
+[
+  "java",
+  "-jar",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/app_packing_tool.jar",
+  "--mode",
+  "hap",
+  "--json-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-input/module.json",
+  "--resources-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-input/resources",
+  "--ets-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-input/ets",
+  "--index-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-input/resources.index",
+  "--pack-info-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-input/pack.info",
+  "--lib-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-input/libs",
+  "--pkg-context-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-input/pkgContextInfo.json",
+  "--out-path",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/roundtrip-original-manifest.hap"
+]

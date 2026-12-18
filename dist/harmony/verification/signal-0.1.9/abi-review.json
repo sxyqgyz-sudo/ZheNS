@@ -1,0 +1,47 @@
+{
+  "scope": "Independent source and original AArch64 binary review; no device execution and no replacement HAP built by this agent.",
+  "original_libmain_sha256": "dab3b70899b2ad9c16286ada18df051cf8354a5a8dc058fbd72c231081ef2b04",
+  "binary_sender_layout": {
+    "function": "snx_ohos_code_publish",
+    "siginfo_base": "sp+0x210",
+    "si_code_store": "0x25566c0 => base+8",
+    "si_pid_store": "0x25566d0 => base+16",
+    "si_uid_store": "0x25566f8 => base+20",
+    "si_value_store": "0x2556704 => base+24",
+    "queue_svc": "0x255671c; x8=240; x3=base"
+  },
+  "binary_receiver_layout": {
+    "function": "publish_handler",
+    "si_pid_load": "0x2558590; [x19,#0x10]",
+    "si_value_load": "0x25585a0; [x19,#0x18]"
+  },
+  "observed_log": {
+    "version": "0.1.8-acl",
+    "native": "f5f2da5",
+    "current_pid": 53893,
+    "handlers_entered": 49,
+    "handlers_rejected": 49,
+    "reject_reason": "sender",
+    "reject_pid": 0,
+    "reject_code": -1,
+    "reject_token": "0x1000",
+    "acknowledged": 0,
+    "threads": 49
+  },
+  "conclusion": "Original binary populates and reads the standard AArch64 siginfo fields at correct offsets. Device delivery gives zero si_pid, contrary to the application strict sender assumption. Exact kernel/libc reason is not established by available public sources.",
+  "proposed_compatibility_review": "Accept only si_pid == expected process or si_pid == 0 with raw getpid() == expected process. Preserve SI_QUEUE, selected signal, active epoch, exact slot state, own gettid, ISB before ACK CAS, parked lifetime and fresh Threads == acknowledged+1. No false ACK is introduced by the zero sender branch because it cannot bypass the receiving-thread execution proof.",
+  "regressions_needed": [
+    "zero sender with otherwise valid payload synchronizes real worker threads",
+    "unexpected nonzero sender remains rejected",
+    "zero sender with wrong epoch, token, or destination TID remains rejected",
+    "zero sender in mismatching current process remains rejected",
+    "timeout/callback error still releases all parked peers and allows retry"
+  ],
+  "references": [
+    "https://github.com/openharmony/third_party_musl/blob/07fa503bf652dcaad71e88c9c2bcb93bdc56efc2/include/signal.h",
+    "https://github.com/openharmony/third_party_musl/blob/07fa503bf652dcaad71e88c9c2bcb93bdc56efc2/src/signal/sigqueue.c",
+    "https://github.com/openharmony/third_party_musl/blob/07fa503bf652dcaad71e88c9c2bcb93bdc56efc2/src/sigchain/linux/sigchain.c",
+    "https://github.com/torvalds/linux/blob/693c2e04e3f1d4c59af236e1211b7b8cb165a790/arch/arm64/kernel/signal.c",
+    "https://developer.huawei.com/consumer/cn/doc/HarmonyOS-references/seccomp-symbol/"
+  ]
+}

@@ -1,0 +1,28 @@
+ScarletNX final HarmonyOS ArkTS compilation
+
+Port code commit: b31160c2bfcf05568a795b83b202ac9b6d4900db
+Real complete assembleHap exit code: 0
+Toolchain: Hvigor 6.26.4 / ohpm 26.0.0.630 / HarmonyOS SDK 26.0.0.105.
+Compiled in the final prebuilt project; external native compilation was intentionally disabled because actual linked ARM64 libraries were packaged. No fake library was used.
+
+Final UI includes the deferred-XComponent welcome page, visible log export, WRITE_ONLY output open and two-argument exportLogs(fd, diagnostic).
+
+Frozen repository source = compiled project SHA256:
+78ad150a486e12fedf416be26e5d52ad8f5b04611a152a3a0d238c5d77fcce73  entry/src/main/ets/entryability/EntryAbility.ets
+c447e54f1fc6b5aef52786fe671d6b8deb37e8a37bf3efa289d7fd9ecff0c1b7  entry/src/main/ets/pages/Index.ets
+bab61e1efc467d6367721c029f1151672099bcc429280961538265f1b5298866  entry/src/main/cpp/types/libmain/Index.d.ts
+b6041d2e4897406ed0853c1d4a899b43e2c7f24a734d18708dc1ca89c9dad101  entry/src/main/cpp/types/libSDL3/Index.d.ts
+
+Packaged ets/modules.abc:
+{
+  "bytes": 32540,
+  "sha256": "6a0b06c316bd4a73eaee58de219e3fec1b22a26b667937bbf4363222c483e32a"
+}
+
+Actual CompileArkTS/build results:
+[2026-11-29T03:52:33.742] [WARN] debug-file - The version number of the 'entry' module does not comply with the SemVer specification.
+[2026-11-29T03:52:40.932] [INFO] debug-file - Finished :entry:default@CompileArkTS... after 4 s 422 ms 
+[2026-11-29T03:52:41.786] [WARN] debug-file - No signingConfig found for product default
+[2026-11-29T03:52:41.801] [INFO] debug-file - BUILD SUCCESSFUL in 10 s 154 ms 
+
+Scope: real ArkTS/resource compilation and unsigned HAP packaging, not device installation or runtime behavior. Full archive checks: hap-package-check.json.

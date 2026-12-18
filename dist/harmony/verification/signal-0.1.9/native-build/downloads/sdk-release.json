@@ -1,0 +1,26 @@
+{
+  "tag_name": "v7.0",
+  "html_url": "https://github.com/openharmony-rs/ohos-sdk/releases/tag/v7.0",
+  "published_at": "2026-08-30T08:12:39Z",
+  "body": "OpenHarmony SDK mirror release for v7.0.\r\nArchives larger than 2 GiB are split into multiple chunks and can be concatenated again by using the cat command (e.g. cat part1.tar.gz.aa part2.tar.gz.ab > sdk.tar.gz).\r\nThis is due to GitHub limiting the maximum artifact size.",
+  "assets": [
+    {
+      "name": "ohos-sdk-windows_linux-public.tar.gz.aa",
+      "size": 2000000000,
+      "digest": "sha256:e75e3c63e62bc0ca696f44205566fbd9b55f7cac34cd2e697e2c55a7d0a69621",
+      "browser_download_url": "https://github.com/openharmony-rs/ohos-sdk/releases/download/v7.0/ohos-sdk-windows_linux-public.tar.gz.aa"
+    },
+    {
+      "name": "ohos-sdk-windows_linux-public.tar.gz.ab",
+      "size": 1384355680,
+      "digest": "sha256:ec4457844ae794487078050cfd5ac3d3d5ff56da638fbae5c7220e1b98697436",
+      "browser_download_url": "https://github.com/openharmony-rs/ohos-sdk/releases/download/v7.0/ohos-sdk-windows_linux-public.tar.gz.ab"
+    },
+    {
+      "name": "ohos-sdk-windows_linux-public.tar.gz.sha256",
+      "size": 65,
+      "digest": "sha256:b4c36bfc8c35fe56dbd232dbf92895509841086a3905a45605c2df2713462608",
+      "browser_download_url": "https://github.com/openharmony-rs/ohos-sdk/releases/download/v7.0/ohos-sdk-windows_linux-public.tar.gz.sha256"
+    }
+  ]
+}

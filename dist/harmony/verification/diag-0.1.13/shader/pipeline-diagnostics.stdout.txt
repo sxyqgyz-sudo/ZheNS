@@ -1,0 +1,1 @@
+pipeline diagnostics: exact SPIR-V/state, failed guest shader evidence, pinned/in-flight retention, caps, rotation, errno and no-follow writes passed

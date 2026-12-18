@@ -1,0 +1,6 @@
+{
+  "name": "libmain.so",
+  "version": "0.1.0",
+  "description": "ScarletNX native launcher bridge",
+  "types": "./Index.d.ts"
+}

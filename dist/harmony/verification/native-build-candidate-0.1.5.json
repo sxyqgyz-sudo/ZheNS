@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+    "--target",
+    "scarletnx",
+    "--parallel",
+    "3"
+  ],
+  "exit_code": 0,
+  "seconds": 1.6,
+  "phone_execution": false,
+  "candidate": true
+}

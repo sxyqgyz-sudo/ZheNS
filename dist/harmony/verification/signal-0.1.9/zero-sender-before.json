@@ -1,0 +1,46 @@
+{
+  "scope": "Unmodified 0.1.8 native publisher with new real-signal zero-sender regression; host only, no ARM64 execution",
+  "baseline_original_relative_path": "src/common/cpu/recompiler/loader/code_publish_ohos.c",
+  "sources": {
+    "tests/harmony_publish_rendezvous.c": "eac006ab04540c0e9fc127078ef0d0f92779272b7cd491ebab0f9d66d5c01f98",
+    "/workspace/scratch/2bcebaed64a4/publisher-review/code_publish_ohos.before.c": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+    "src/common/platform/vm.c": "a9c52e72600520335ce7b1b01d2a6a45a92b2569b1b7a7b08f91d1459aa71f52",
+    "src/common/utilities/base.c": "31f21cc30ead2f1dfd0a5aa03563db3d4f70c0d60ea8589d673baf1ecf72a351"
+  },
+  "compile_command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+    "-std=gnu2x",
+    "-O1",
+    "-g",
+    "-Isrc",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DSNX_OHOS_PUBLISH_TEST",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize=function",
+    "-fno-omit-frame-pointer",
+    "tests/harmony_publish_rendezvous.c",
+    "/workspace/scratch/2bcebaed64a4/publisher-review/code_publish_ohos.before.c",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+    "src/common/platform/vm.c",
+    "src/common/utilities/base.c",
+    "-Wl,--gc-sections",
+    "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap,--wrap=mprotect",
+    "-pthread",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/publisher-review/baseline-rendezvous"
+  ],
+  "compile_exit": 0,
+  "compile_output": "",
+  "test_command": [
+    "/workspace/scratch/2bcebaed64a4/publisher-review/baseline-rendezvous",
+    "proc_zero_pid"
+  ],
+  "test_exit": 1,
+  "test_output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=15, pending_tid=15, proc_pid=13, syscall_pid=13, proc_self_tid=13, syscall_self_tid=13, expected_sender=13, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=858, task_count=3, last_status_proc_tid=0, last_status_pid=13, last_status_tgid=13, last_nspid_count=1, last_nspid_first=13, last_nspid_last=13, slots=2, queue_ok=2, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=2, live_pending=2, live_checked_round=858, task_reads=1716, status_reads=6868, handler_entered=2, handler_rejected=2, reject_reason=sender, reject_tid=14, reject_signo=64, reject_code=-1, reject_pid=0, reject_token=0x1000, reject_epoch=1, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=13, syscall_pid=13, proc_self_tid=13, syscall_self_tid=13, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_zero_pid strategy=2 result=-1 elapsed=1.000908 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=15, pending_tid=15, acknowledged=0, Threads=3; code is not published\nFAIL: validated proc identity resolves to the kernel thread ID and synchronizes real peers\nproc model: mode=18 entries=2577 rewrites=3439 queue_requests=2 queue_outer=0 queue_delivered=2 faults=2\nFAIL: proc_zero_pid: 25 checks, 1 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+  "regression_reproduced": true
+}

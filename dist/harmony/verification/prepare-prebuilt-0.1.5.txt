@@ -1,0 +1,3 @@
+Prepared /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-0.1.5-DevEco
+Library/source/license hashes: prebuilt-manifest.json
+This is a staging project. HAP packaging, signing and execution have not been performed.

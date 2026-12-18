@@ -1,0 +1,78 @@
+{
+  "release": "0.1.1",
+  "version_code": 10001,
+  "bundle_name": "org.scarletnx.harmony",
+  "date_beijing": "2026-11-29",
+  "base_port_commit": "593b8e9b455f2313d60df452cba010b228cbf8b3",
+  "upstream_commit": "972773b3784386dcdf6b2948bd784ac35bdd1a7e",
+  "compiled_source_sha256": {
+    "src/gui/main.c": "85776e420acc207a3c8d6ce5cfa1b571b3f99b6d59f31e238e5bf185f8c8b004",
+    "src/gui/harmony.c": "d371f34f37ce44b3e4d2c65c3e05aa3a692f22207be88de3374a49390b27a18c",
+    "src/gui/harmony_storage.c": "2922ef84eed50e68c141f1875c917021e5f9b034ba25559519022a726858d82f",
+    "src/gui/harmony_storage.h": "ce406f8ce2d4fa816627acc3570746ab24caf75ae53f489edee7c29618c144b9",
+    "src/gui/CMakeLists.txt": "233e4d60583b3c0717b29be3d09ff4d63db244eefee26473c402a25e9e02fdb3",
+    "src/common/utilities/setup.c": "605f1ca5c7ec74538ca83ef812ca3ac2f24a0de3a8bc775d8b69eefce0c4e04d",
+    "src/common/utilities/setup.h": "a47b068716252bf78a6459b65bc8ea16081f20aab65385587017a9f3a635993e",
+    "src/nx/runtime/driver/container.c": "23fda5c0d7793de8571f09d4672362a27d7ae3ca5c3128d355ebd31ab09fc254",
+    "src/nx/runtime/driver/container.h": "f024b8e6641ee4e4ac77bcf8b495536a30983b56d598b9472ae607bc6a04e408"
+  },
+  "native_compile_link_exit_code": 0,
+  "arkts_hap_build_exit_code": 0,
+  "hap_tasks": {
+    "executed": 34,
+    "total": 34
+  },
+  "warnings": [
+    "Hvigor entry module SemVer warning despite declared version 0.1.1",
+    "No signingConfig found for product default"
+  ],
+  "hap": {
+    "hap": "/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-0.1.1-DevEco/entry/build/default/outputs/default/entry-default-unsigned.hap",
+    "bytes": 74481276,
+    "sha256": "2a1c1f153b5cef5d102092499173e48b457f2a4b9db4a748d1cf59f83a37708c",
+    "signed": false,
+    "arkts_bytes": 36520,
+    "arkts_sha256": "d7dac34db9c2cd1816803449196aca882f78f62331f3e682e4aef6113a91c38e",
+    "arkts_new_diagnostics_present": true,
+    "native_libraries": [
+      {
+        "name": "libmain.so",
+        "bytes": 70920432,
+        "sha256": "df53bb7f305417709eb8a6763e14184101a74ee77db4325a93197951db346790",
+        "allocated_sections_match": 26
+      },
+      {
+        "name": "libSDL3.so",
+        "bytes": 1908832,
+        "sha256": "fc511c8f32c8577f554448928681a1a7397542814cd7eaff78f22ac24080d793",
+        "allocated_sections_match": 26
+      },
+      {
+        "name": "libc++_shared.so",
+        "bytes": 1262504,
+        "sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+        "allocated_sections_match": 24
+      }
+    ],
+    "license_file_count": 35,
+    "zip_crc": "PASS",
+    "resources_index_present": true
+  },
+  "native_elf_check": "PASS; all strong imports resolved in actual SDK/package dependency closure",
+  "host_checks": {
+    "ohos_private_key_paths": 33,
+    "desktop_key_path_compatibility": 31,
+    "file_import": 49,
+    "private_storage": 46,
+    "picker_actual_source_isolated_harness": 38
+  },
+  "sanitizers": "ASan and UBSan for import/storage/picker harness; LeakSanitizer disabled because ptrace environment is unsupported",
+  "verification_boundaries": [
+    "Host tests use synthetic files; picker harness uses recorded external GUI/installer dependencies",
+    "No 0.1.1 device signing, installation, FilePicker or game execution performed",
+    "Old screenshot loses underlying initial import error; no specific fileIo.open/linkat/fstatvfs/fsync cause is asserted",
+    "Full GUI renderer suite not run"
+  ],
+  "key_destination": "context.filesDir/.scarletnx/keys/prod.keys",
+  "title_keys_ui": "No independent phone import entry; title.keys is not accepted as prod.keys"
+}

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "hvigorw",
+    "--mode",
+    "module",
+    "-p",
+    "product=default",
+    "-p",
+    "module=entry@default",
+    "-p",
+    "buildMode=debug",
+    "assembleHap",
+    "--no-daemon"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 12.04,
+  "signed": false,
+  "phone_execution": false,
+  "warnings": [
+    "> hvigor WARN: The version number of the 'entry' module does not comply with the SemVer specification.",
+    "> hvigor WARN: No signingConfig found for product default"
+  ]
+}

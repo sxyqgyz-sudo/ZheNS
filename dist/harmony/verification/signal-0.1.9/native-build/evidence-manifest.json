@@ -1,0 +1,98 @@
+{
+  "clang-downloads.json": {
+    "bytes": 1420,
+    "sha256": "99fd956a8d017018a23642883f250450a178f36932508087674f9d4f7cf3d5a6"
+  },
+  "dependency-download.log": {
+    "bytes": 9847,
+    "sha256": "6d60bd6d21784a057535ea390ad3f0e95d9139e205e33383365c7f420b9893c2"
+  },
+  "dependency-downloads.json": {
+    "bytes": 23978,
+    "sha256": "010895fd276c7fc81131eee59b076e3de9d6970a936ca5fd43ebc8de74cf97d9"
+  },
+  "downloads/ohos-sdk-windows_linux-public.tar.gz.sha256": {
+    "bytes": 65,
+    "sha256": "b4c36bfc8c35fe56dbd232dbf92895509841086a3905a45605c2df2713462608"
+  },
+  "downloads/sdk-release.json": {
+    "bytes": 1425,
+    "sha256": "99ba0e867cadc8bfc5991c3854f2dc79363a9ecf7e6692f0cf140d241f1ac466"
+  },
+  "harmony-env.sh": {
+    "bytes": 322,
+    "sha256": "2332c3f40779ff015e9cef838c30b493d6d4ae7f0321d09b657af20581e36538"
+  },
+  "harmony-toolchain/ohos-clang": {
+    "bytes": 344,
+    "sha256": "8e20fbbdf6b205f9bbc6be21c2a4d199c98be25ec7aa281492168c9c3d3a6f61"
+  },
+  "harmony-toolchain/ohos-clang++": {
+    "bytes": 446,
+    "sha256": "c976773f3aca66e799e1b7ae3ad16eb6b4258479e6403d9379ba8d80f6a893e7"
+  },
+  "harmony-toolchain/scarletnx-generated.json": {
+    "bytes": 2547,
+    "sha256": "50345361fe93d91675188f1f198e29bf8d65012dbf6d20040d2b00d70b29ea47"
+  },
+  "native-build-final-0.1.9.json": {
+    "bytes": 891,
+    "sha256": "11b18f61353a6d240c943375947b6442f155e074c7a1ac76c28a36eb4489bb66"
+  },
+  "native-build-final-0.1.9.log": {
+    "bytes": 121399,
+    "sha256": "76968b1ff9dd8d72c5d1368fb2a1dad9ff6f379bd47cfc5d49413813221d478d"
+  },
+  "native-configure.log": {
+    "bytes": 29737,
+    "sha256": "8d5da55b5f7c53f093a0b1619d8453697f2cc4222a15217cf1968e90f96b0986"
+  },
+  "native-dependencies-build.log": {
+    "bytes": 30926,
+    "sha256": "b0693c4cfbf7a1c2e0dcb37ddf429450a5423d4e687bfc32a3af3af5490176f9"
+  },
+  "native-elf-0.1.9.json": {
+    "bytes": 2741,
+    "sha256": "d3037c61b97a13d47708d37c8ddef71c5374f7cf68562a0ddac7edaff670cfc3"
+  },
+  "native-symbols-0.1.9.json": {
+    "bytes": 1965,
+    "sha256": "8ce5d5d93724bdd82a0f2eb67c2729e15a5575269da9fbaddd6f5649572cdc2a"
+  },
+  "recover-clang.py": {
+    "bytes": 902,
+    "sha256": "08032217d2833587db40919b198a4969a34330cd4d293bbdd46995751164f296"
+  },
+  "recover-dependencies.py": {
+    "bytes": 3440,
+    "sha256": "a9a95fb2dedab5115fffb3579c7cdc8618d39ef19c3460bcfab29874fc7c30a2"
+  },
+  "recover-sdk.py": {
+    "bytes": 1757,
+    "sha256": "1e95d98206687a0ffe18ce50bb305f68399eaafff17940d9ad4123339c787f88"
+  },
+  "sdk/native/oh-uni-package.json": {
+    "bytes": 197,
+    "sha256": "be2bb06c9b870e7ccf32a18530f20487020f2c84f0f1d4f2dc5ef5a5d424e49f"
+  },
+  "sdk/toolchains/oh-uni-package.json": {
+    "bytes": 205,
+    "sha256": "0a4539bc01faa5916aab8a80a61fdf044cce1899d0b13b2ac3d24bf01dc7206b"
+  },
+  "sdk-download.log": {
+    "bytes": 1259,
+    "sha256": "abf4422a785121ff7ce939e9888eaf3838b28937aa9bf6255be12c4c143320ef"
+  },
+  "snx_commit.h": {
+    "bytes": 117,
+    "sha256": "21c8b5d3b85b9ccbb7a3749a49490be90294a23e04c319e3a591efaf5cefbd1b"
+  },
+  "toolchain-recovery-0.1.9.json": {
+    "bytes": 2414,
+    "sha256": "b710c092e14ea86a91de91e46466e9589feb879f79fd8724488cf27c7f182eb4"
+  },
+  "verify-native-symbols.py": {
+    "bytes": 2208,
+    "sha256": "4cbd490af0481f86c7eaf15ff0af751b7722c9412ab081fc4750a7b2d1d4a0c9"
+  }
+}

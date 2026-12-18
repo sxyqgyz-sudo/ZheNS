@@ -1,0 +1,399 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+CMake Warning (deprecated) at /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  cmake/ohos.cmake:12 (include)
+  build-harmony/CMakeFiles/4.4.5/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- ScarletNX HarmonyOS: ARM64 AOT/JIT, SDL3 shared frontend
+-- Compiler cache: none found. ccache and sccache are optional, and the build compiles as it does without one
+-- ThinLTO: off (SNX_LTO=OFF, -DSNX_LTO=ON turns it on)
+-- [CPMUtil] Using bundled package lz4@v1.10.0
+-- [CPMUtil] Using bundled package yyjson@0.13.0
+-- [CPMUtil] Using bundled package cgltf@v1.15
+-- [CPMUtil] Using bundled package xxhash@v0.8.4
+-- [CPMUtil] Using bundled package rnnoise@v0.1.1
+-- [CPMUtil] Using bundled package enet@v1.3.18
+-- [CPMUtil] Using bundled package zstd@v1.5.7
+-- [CPMUtil] Using bundled package OpenSSL@openssl-4.0.3
+-- [CPMUtil] Using bundled package curl@8.23.0
+-- [CPMUtil] Using bundled package Vulkan-Headers@v1.4.367
+-- [CPMUtil] Using bundled package volk@vulkan-sdk-1.4.363.0
+-- [CPMUtil] Using bundled package FFmpeg@9.0.2
+-- [CPMUtil] Using bundled package dav1d@1.5.4
+-- dav1d: built for linux aarch64, little-endian by meson setup --cross-file=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/dav1d-build/machine.ini -Denable_asm=true; FFmpeg decodes AV1 through it (--enable-libdav1d)
+-- [CPMUtil] Using bundled package FidelityFX-FSR2@v2.2.1
+-- [CPMUtil] Using bundled package SDL3@b21ee37bbb6eeb37b76202403b7515e787d3a24a
+-- 
+-- SDL3 was configured with the following options:
+-- 
+-- Platform: OHOS-1
+-- 64-bit:   TRUE
+-- Compiler: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang
+-- Revision: SDL-b21ee37bbb6eeb37b76202403b7515e787d3a24a-scarletnx-harmony
+-- Vendor:   
+-- 
+-- Subsystems:
+--   Audio:        ON
+--   Video:        ON
+--   GPU:          ON
+--   Render:       ON
+--   Camera:       ON
+--   Joystick:     ON
+--   Haptic:       ON
+--   Hidapi:       ON
+--   Power:        ON
+--   Sensor:       ON
+--   Dialog:       ON
+--   Tray:         ON
+--   Notification: ON
+-- 
+-- Options:
+--   SDL_ALSA                    (Wanted: ON): OFF
+--   SDL_ALSA_SHARED             (Wanted: ON): OFF
+--   SDL_ALTIVEC                 (Wanted: OFF): OFF
+--   SDL_ARMNEON                 (Wanted: ON): ON
+--   SDL_ARMSVE2                 (Wanted: OFF): OFF
+--   SDL_ASAN                    (Wanted: OFF): OFF
+--   SDL_ASSEMBLY                (Wanted: ON): ON
+--   SDL_ASSERTIONS              (Wanted: auto): auto
+--   SDL_AVX                     (Wanted: OFF): OFF
+--   SDL_AVX2                    (Wanted: OFF): OFF
+--   SDL_AVX512F                 (Wanted: OFF): OFF
+--   SDL_BACKGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_CCACHE                  (Wanted: OFF): OFF
+--   SDL_CLANG_TIDY              (Wanted: OFF): OFF
+--   SDL_CLOCK_GETTIME           (Wanted: ON): ON
+--   SDL_COCOA                   (Wanted: OFF): OFF
+--   SDL_DBUS                    (Wanted: ON): OFF
+--   SDL_DEPS_SHARED             (Wanted: ON): OFF
+--   SDL_DIRECTX                 (Wanted: OFF): OFF
+--   SDL_DISKAUDIO               (Wanted: ON): ON
+--   SDL_DLOPEN_NOTES            (Wanted: ON): OFF
+--   SDL_DUMMYAUDIO              (Wanted: ON): ON
+--   SDL_DUMMYCAMERA             (Wanted: ON): ON
+--   SDL_DUMMYVIDEO              (Wanted: ON): ON
+--   SDL_EXAMPLES                (Wanted: OFF): OFF
+--   SDL_EXAMPLES_LINK_SHARED    (Wanted: ON): OFF
+--   SDL_FOREGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_FRIBIDI                 (Wanted: ON): OFF
+--   SDL_FRIBIDI_SHARED          (Wanted: ON): OFF
+--   SDL_GCC_ATOMICS             (Wanted: ON): ON
+--   SDL_GPU_OPENXR              (Wanted: ON): ON
+--   SDL_HIDAPI                  (Wanted: ON): OFF
+--   SDL_HIDAPI_JOYSTICK         (Wanted: ON): OFF
+--   SDL_HIDAPI_LIBUSB           (Wanted: ON): OFF
+--   SDL_HIDAPI_LIBUSB_SHARED    (Wanted: ON): OFF
+--   SDL_IBUS                    (Wanted: ON): OFF
+--   SDL_INSTALL                 (Wanted: OFF): OFF
+--   SDL_INSTALL_TESTS           (Wanted: OFF): OFF
+--   SDL_JACK                    (Wanted: ON): OFF
+--   SDL_JACK_SHARED             (Wanted: ON): OFF
+--   SDL_KMSDRM                  (Wanted: ON): OFF
+--   SDL_KMSDRM_SHARED           (Wanted: ON): OFF
+--   SDL_LASX                    (Wanted: OFF): OFF
+--   SDL_LEAN_AND_MEAN           (Wanted: OFF): OFF
+--   SDL_LIBC                    (Wanted: ON): ON
+--   SDL_LIBICONV                (Wanted: OFF): OFF
+--   SDL_LIBTHAI                 (Wanted: ON): OFF
+--   SDL_LIBTHAI_SHARED          (Wanted: ON): OFF
+--   SDL_LIBUDEV                 (Wanted: ON): OFF
+--   SDL_LIBUDEV_SHARED          (Wanted: ON): OFF
+--   SDL_LIBURING                (Wanted: ON): OFF
+--   SDL_LSX                     (Wanted: OFF): OFF
+--   SDL_METAL                   (Wanted: OFF): OFF
+--   SDL_MMX                     (Wanted: OFF): OFF
+--   SDL_OFFSCREEN               (Wanted: ON): ON
+--   SDL_OPENGL                  (Wanted: ON): OFF
+--   SDL_OPENGLES                (Wanted: ON): ON
+--   SDL_OPENVR                  (Wanted: OFF): OFF
+--   SDL_OSS                     (Wanted: ON): OFF
+--   SDL_PIPEWIRE                (Wanted: ON): OFF
+--   SDL_PIPEWIRE_SHARED         (Wanted: ON): OFF
+--   SDL_PTHREADS                (Wanted: ON): ON
+--   SDL_PTHREADS_SEM            (Wanted: ON): ON
+--   SDL_PULSEAUDIO              (Wanted: ON): OFF
+--   SDL_PULSEAUDIO_SHARED       (Wanted: ON): OFF
+--   SDL_RENDER_D3D              (Wanted: OFF): OFF
+--   SDL_RENDER_D3D11            (Wanted: OFF): OFF
+--   SDL_RENDER_D3D12            (Wanted: OFF): OFF
+--   SDL_RENDER_GPU              (Wanted: ON): ON
+--   SDL_RENDER_METAL            (Wanted: OFF): OFF
+--   SDL_RENDER_VULKAN           (Wanted: ON): ON
+--   SDL_ROCKCHIP                (Wanted: ON): OFF
+--   SDL_RPATH                   (Wanted: ON): OFF
+--   SDL_RPI                     (Wanted: ON): OFF
+--   SDL_SNDIO                   (Wanted: ON): OFF
+--   SDL_SNDIO_SHARED            (Wanted: ON): OFF
+--   SDL_SSE                     (Wanted: OFF): OFF
+--   SDL_SSE2                    (Wanted: OFF): OFF
+--   SDL_SSE3                    (Wanted: OFF): OFF
+--   SDL_SSE4_1                  (Wanted: OFF): OFF
+--   SDL_SSE4_2                  (Wanted: OFF): OFF
+--   SDL_SYSTEM_ICONV            (Wanted: ON): ON
+--   SDL_TESTS                   (Wanted: OFF): OFF
+--   SDL_TESTS_LINK_SHARED       (Wanted: ON): OFF
+--   SDL_UNINSTALL               (Wanted: OFF): OFF
+--   SDL_VIRTUAL_JOYSTICK        (Wanted: ON): ON
+--   SDL_VIVANTE                 (Wanted: OFF): OFF
+--   SDL_VULKAN                  (Wanted: ON): ON
+--   SDL_WASAPI                  (Wanted: OFF): OFF
+--   SDL_WAYLAND                 (Wanted: ON): OFF
+--   SDL_WAYLAND_LIBDECOR        (Wanted: ON): OFF
+--   SDL_WAYLAND_LIBDECOR_SHARED (Wanted: ON): OFF
+--   SDL_WAYLAND_SHARED          (Wanted: ON): OFF
+--   SDL_WEBGPU                  (Wanted: ON): OFF
+--   SDL_WEBGPU_EMSCRIPTEN       (Wanted: OFF): OFF
+--   SDL_X11                     (Wanted: ON): OFF
+--   SDL_X11_SHARED              (Wanted: ON): OFF
+--   SDL_X11_XCURSOR             (Wanted: ON): OFF
+--   SDL_X11_XDBE                (Wanted: ON): OFF
+--   SDL_X11_XFIXES              (Wanted: ON): OFF
+--   SDL_X11_XINPUT              (Wanted: ON): OFF
+--   SDL_X11_XRANDR              (Wanted: ON): OFF
+--   SDL_X11_XSCRNSAVER          (Wanted: ON): OFF
+--   SDL_X11_XSHAPE              (Wanted: ON): OFF
+--   SDL_X11_XSYNC               (Wanted: ON): OFF
+--   SDL_X11_XTEST               (Wanted: ON): OFF
+--   SDL_XINPUT                  (Wanted: OFF): OFF
+-- 
+--  Build Shared Library: ON
+--  Build Static Library: OFF
+-- 
+-- Enabled backends:
+--   Video drivers: dummy offscreen openharmony
+--   Render drivers: gpu ogl_es2 vulkan
+--   GPU drivers: openxr vulkan
+--   Audio drivers: disk dummy ohaudio
+--   Joystick drivers: dummy virtual
+--   Camera drivers: dummy openharmony
+-- 
+-- If something was not detected, although the libraries
+-- were installed, then make sure you have set the
+-- CMAKE_C_FLAGS and CMAKE_PREFIX_PATH CMake variables correctly.
+-- 
+-- [CPMUtil] Using bundled package libdeflate@v1.26
+-- [CPMUtil] Using bundled package miniz@3.1.2
+-- [CPMUtil] Using bundled package plutovg@v1.3.3
+-- [CPMUtil] Using bundled package lunasvg@v3.5.0
+-- [CPMUtil] Using bundled package glslang-tools-linux-x86_64@16.6.0
+-- [CPMUtil] Using bundled package SPIRV-Tools@v2026.4
+-- [CPMUtil] Using bundled package SPIRV-Headers@496543121ce6419f23d6fa5d7194ba66c36212d2
+-- SPIRV-Tools: spirv-opt: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-opt (pinned v2026.4). spirv-val: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val (pinned v2026.4). spirv-dis: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-dis (pinned v2026.4).
+-- x86-64 back end: not built for aarch64 (SNX_SAIL_X64=OFF)
+-- Splash: 3 drawings, 153438 bytes of SVG
+-- [CPMUtil] Using bundled package glslang-tools-linux-x86_64@16.6.0
+CMake Warning at cmake/cpmutil/CPM.cmake:130 (message):
+  CPM: Requires a newer version of glslang-tools-linux-x86_64 (16.6.0) than
+  currently included ().
+Call Stack (most recent call first):
+  cmake/cpmutil/CPM.cmake:182 (cpm_check_if_package_already_added)
+  cmake/cpmutil/CPMUtil.cmake:947 (CPMAddPackage)
+  cmake/cpmutil/CPMUtil.cmake:729 (AddPackage)
+  cmake/glsl.cmake:33 (AddJsonPackage)
+  src/nx/CMakeLists.txt:188 (include)
+
+
+-- Configuring done (16.8s)
+-- Generating done (0.3s)
+-- Build files have been written to: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony
+[0/4] Re-checking globbed directories...
+[1/398] Performing build step for 'snx_decodetree_host'
+ninja: no work to do.
+[2/364] Performing build step for 'snx_vkcmdgen_host'
+ninja: no work to do.
+[3/362] Performing build step for 'snx_areatexgen_host'
+ninja: no work to do.
+[4/358] No install step for 'snx_decodetree_host'
+[5/358] No install step for 'snx_vkcmdgen_host'
+[6/358] No install step for 'snx_areatexgen_host'
+[7/358] Completed 'snx_decodetree_host'
+[8/358] Completed 'snx_vkcmdgen_host'
+[9/358] Completed 'snx_areatexgen_host'
+[10/358] Performing build step for 'snx_sailgen_host'
+ninja: no work to do.
+[11/320] Performing build step for 'snx_hookgen_host'
+ninja: no work to do.
+[12/305] No install step for 'snx_sailgen_host'
+[13/305] Performing build step for 'snx_settingsgen_host'
+ninja: no work to do.
+[14/305] No install step for 'snx_hookgen_host'
+[15/305] Completed 'snx_sailgen_host'
+[16/305] No install step for 'snx_settingsgen_host'
+[17/305] Completed 'snx_hookgen_host'
+[18/305] Performing build step for 'snx_glslc_kwgen_host'
+ninja: no work to do.
+[19/302] Completed 'snx_settingsgen_host'
+[20/302] No install step for 'snx_glslc_kwgen_host'
+[21/302] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/mods.c.o
+[22/302] Generating the settings
+[23/188] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/pack_loader.c.o
+[24/188] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/game_ini.c.o
+[25/188] Completed 'snx_glslc_kwgen_host'
+[26/188] cd /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony && /workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake -DSRC=/workspace/scratch/2bcebaed64a4/ScarletNX -DOUT=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/snx_commit.h -P /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/commit.cmake
+[27/188] Linking C static library src/common/libscarletnx-common.a
+[28/188] Performing build step for 'snx_uigen_host'
+ninja: no work to do.
+[29/186] Performing build step for 'snx_svcgen_host'
+ninja: no work to do.
+[30/185] Building C object CMakeFiles/snx_build_info.dir/src/common/utilities/build_info.c.o
+[31/185] Performing build step for 'snx_swipc_host'
+ninja: no work to do.
+[32/183] No install step for 'snx_uigen_host'
+[33/183] Linking C static library libsnx_build_info.a
+[34/183] No install step for 'snx_svcgen_host'
+[35/183] No install step for 'snx_swipc_host'
+[36/183] Completed 'snx_uigen_host'
+[37/183] Completed 'snx_svcgen_host'
+[38/183] Completed 'snx_swipc_host'
+[39/183] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_loader.c.o
+[40/183] Linking C static library host-tools/recompiler/libsnx_recompiler_core.a
+[41/183] Building C object src/common/CMakeFiles/snx_vpad_sdl.dir/utilities/vpad_sdl.c.o
+[42/183] Building C object src/common/CMakeFiles/snx_vpad.dir/utilities/vpad.c.o
+[43/183] Linking C static library src/common/libsnx_vpad.a
+[44/183] Building C object host-tools/CMakeFiles/snx_nx_aot.dir/__/__/loader/module_arm.c.o
+[45/183] Building C object host-tools/CMakeFiles/snx_nx_aot.dir/__/__/loader/module_a64.c.o
+[46/183] Building C object host-tools/CMakeFiles/snx_driver.dir/game_name.c.o
+[47/183] Building C object host-tools/CMakeFiles/snx_driver.dir/extract.c.o
+[48/183] Building C object host-tools/CMakeFiles/snx_driver.dir/nros.c.o
+[49/183] Linking C static library host-tools/libsnx_nx_aot.a
+[50/183] Building C object src/gui/CMakeFiles/snx_gui_support.dir/aot.c.o
+[51/183] Building C object host-tools/CMakeFiles/snx_driver.dir/driver.c.o
+[52/183] Building C object host-tools/CMakeFiles/snx_driver.dir/recompile.c.o
+[53/183] Building C object src/gui/CMakeFiles/snx_gui_support.dir/browser.c.o
+[54/183] Building C object src/gui/CMakeFiles/snx_gui_support.dir/settings.c.o
+[55/183] Linking C static library src/common/libsnx_vpad_sdl.a
+[56/183] Linking C static library host-tools/libsnx_driver.a
+[57/183] Building C object src/gui/CMakeFiles/snx_gui_support.dir/gpu_driver.c.o
+[58/183] Building C object src/gui/CMakeFiles/snx_gui_support.dir/saves.c.o
+[59/183] Linking C static library src/gui/libsnx_gui_support.a
+[60/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/arm.c.o
+[61/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/loader.c.o
+[62/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/main.c.o
+[63/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/linker.c.o
+[64/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/rtapi.c.o
+[65/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/pause.c.o
+[66/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/state_fns.c.o
+[67/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/crash.c.o
+[68/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/options.c.o
+[69/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/guest_jit.c.o
+[70/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/state.c.o
+[71/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/nce/nce.c.o
+[72/183] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/cheats.c.o
+[73/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/hle.c.o
+[74/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/kernel.c.o
+[75/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/sync.c.o
+[76/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/thread.c.o
+[77/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/svc/svc_mem.c.o
+[78/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/debug.c.o
+[79/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/svc/svc.c.o
+[80/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/memory/own.c.o
+[81/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/memory/mem.c.o
+[82/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/memory/startup_diagnostic.c.o
+[83/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/services.c.o
+[84/183] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/ipc.c.o
+[85/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/audren.c.o
+[86/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/sm.c.o
+[87/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/am.c.o
+[88/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/audren_dsp.c.o
+[89/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/gsv.c.o
+[90/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/set.c.o
+[91/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/native_video.c.o
+[92/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/users.c.o
+[93/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/audio.c.o
+[94/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/acc.c.o
+[95/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/ldr.c.o
+[96/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/bsd.c.o
+[97/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/dns.c.o
+[98/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/nifm.c.o
+[99/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/misc.c.o
+[100/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/ldn.c.o
+[101/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/room.c.o
+[102/183] Building C object src/gui/CMakeFiles/scarletnx-gui.dir/main.c.o
+[103/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/ssl.c.o
+[104/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/vi.c.o
+[105/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/hid.c.o
+[106/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/filesystem/fs.c.o
+[107/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/module_lib.c.o
+[108/183] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/nvdrv.c.o
+[109/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/os_sync.c.o
+[110/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/alloc.c.o
+[111/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/ro.c.o
+[112/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/audio_stream.c.o
+[113/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/time.c.o
+[114/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/pl.c.o
+[115/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/prepo.c.o
+[116/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/hook.c.o
+[117/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/fs.c.o
+[118/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/audio.c.o
+[119/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/codec.c.o
+[120/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/audio_renderer.c.o
+[121/183] Building C object src/nx/CMakeFiles/snx_video.dir/gpu/video/host1x.c.o
+[122/183] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/tvmr_jpeg.c.o
+[123/183] Building C object src/nx/CMakeFiles/snx_video.dir/gpu/video/nvdec.c.o
+[124/183] Building C object src/nx/CMakeFiles/snx_video.dir/gpu/video/vic.c.o
+[125/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/engines.c.o
+[126/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/mme.c.o
+[127/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gpu.c.o
+[128/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/compute.c.o
+[129/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/fermi2d.c.o
+[130/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/dma.c.o
+[131/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/maxwell3d.c.o
+[132/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_object.c.o
+[133/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_cmd.c.o
+[134/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_queue.c.o
+[135/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_dlss.c.o
+[136/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_replay.c.o
+[137/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_loader.c.o
+[138/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_trace.c.o
+[139/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_draw.c.o
+[140/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_copy.c.o
+[141/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_state.c.o
+[142/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_census.c.o
+[143/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_save.c.o
+[144/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_egl.c.o
+[145/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_calls.c.o
+[146/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_loader.c.o
+[147/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_object_calls.c.o
+[148/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_texture_calls.c.o
+[149/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_program_calls.c.o
+[150/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_sync_calls.c.o
+[151/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_framebuffer_calls.c.o
+[152/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_host_nx.c.o
+[153/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gvk/gvk.c.o
+[154/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_draw.c.o
+[155/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gvk/gvk_spirv.c.o
+[156/183] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/backend/sdl3.c.o
+[157/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/renderer.c.o
+[158/183] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gvk/gvk_api.c.o
+[159/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/device.c.o
+[160/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/texture.c.o
+[161/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/surface.c.o
+[162/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/writeback.c.o
+[163/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/mirror.c.o
+[164/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/buffer.c.o
+[165/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pagespace.c.o
+[166/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/owned.c.o
+[167/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/nvdec.c.o
+[168/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/dma.c.o
+[169/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/blit.c.o
+[170/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/vic.c.o
+[171/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/uma.c.o
+[172/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/capture.c.o
+[173/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/depth_shadow.c.o
+[174/183] Linking CXX static library src/gui/libscarletnx-gui.a
+[175/183] Building C object src/nx/CMakeFiles/snx_switch_program.dir/runtime/entry.c.o
+[176/183] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/render.c.o
+[177/183] Building C object src/nx/CMakeFiles/snx_hle.dir/__/__/generated/shared_fonts.c.o
+[178/183] Linking CXX static library src/nx/libscarletnx-nx.a
+[179/183] Linking CXX static library src/nx/libsnx_switch_program.a
+[180/183] Linking CXX shared library libmain.so

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "dist/harmony/tools/prepare-prebuilt.py",
+    "--native-dir",
+    "/workspace/scratch/2bcebaed64a4/native-0.1.4",
+    "--sdk-native",
+    "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native",
+    "--licenses-dir",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-0.1.3-project/entry/src/main/resources/rawfile/licenses",
+    "--out",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-0.1.4-DevEco"
+  ],
+  "exit_code": 0,
+  "seconds": 0.6
+}

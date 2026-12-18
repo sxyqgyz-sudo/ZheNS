@@ -1,0 +1,100 @@
+{
+  "release": "0.1.6",
+  "date_asia_shanghai": "2026-11-29",
+  "compiled_code_commit": "ba3ecf382a0f25b5852961f489457f424bfb4867",
+  "phone_execution": false,
+  "signed": false,
+  "bundle_name": "org.scarletnx.harmony",
+  "hap": {
+    "hap": "ScarletNX-Harmony-0.1.6-arm64-unsigned.hap",
+    "bytes": 74516882,
+    "sha256": "f1eb68dfa0da96f1f403027565b1cbf61579e01aafa92ba1e557b1216d536b0e",
+    "status": "PASS"
+  },
+  "native_build_exit": 0,
+  "native_build_clean_tree": true,
+  "hap_build_exit": 0,
+  "hap_tasks": 34,
+  "root_cause": {
+    "current_device_version": "0.1.5",
+    "operation": "mmap(PROT_READ | PROT_EXEC, MAP_SHARED) of memfd in probe.execute-view",
+    "errno": 13,
+    "directory_flags_correct": "0x84000",
+    "publication_strategy_selected": "signal-rendezvous",
+    "publication_completed": false
+  },
+  "repair": {
+    "backend": "anonymous-wx",
+    "private_anonymous_reserved_pages": true,
+    "write_then_seal_rx_or_r": true,
+    "runtime_page_boundaries_per_load": true,
+    "no_published_page_changes": true,
+    "rollback_unpublished_pages": true,
+    "loader_poison_on_rollback_failure": true,
+    "shared_probe_and_loader_helper": true,
+    "cross_thread_publication_retained": true,
+    "unsupported_internal_jit_flags_used": false
+  },
+  "tests": {
+    "code_memory_loader": {
+      "passed": true,
+      "checks": 685,
+      "negative_baseline_expected_failure": true,
+      "negative_baseline_checks": 6,
+      "scope": "Run the actual OHOS loader's anonymous W^X regression and its known-bad file-backed baseline.\n\nReal Linux x86-64 mapping, ELF relocation, generated-function execution and concurrent old code; injected\nmapping policy/failures and publication outcomes. This is not an ARM64/HongMeng device or game test.\n"
+    },
+    "host_rendezvous": {
+      "passed": true,
+      "scenarios": 24,
+      "checks": 562,
+      "scope": "Real host pthread/signals/futex/proc/dual aliases, anonymous W^X probe and x86-64 generated code; OHOS membarrier results injected and ARM64 ISB replaced by host fence. No device claim."
+    },
+    "sdk_file_abi": {
+      "passed": true,
+      "scenarios": 24,
+      "checks": 586,
+      "scope": "Real ARM64 OHOS SDK preprocessing/layout compilation and target file-flag semantics in a host syscall adapter. Real host threads/signals/futex/proc; x86-64 generated code; host ISB fence. Does not validate ARM64 instruction execution, HongMeng permissions, or a physical phone."
+    }
+  },
+  "sanitizers": {
+    "address": "passed targeted host suites",
+    "undefined_behavior": "passed targeted host suites",
+    "leak": "disabled; not claimed"
+  },
+  "nx2harmony_reference": {
+    "repository": "kongmuqiu/NX2Harmony",
+    "commit": "33837ad8cb2c68c9b079c8e768b97ed043889787",
+    "reference_model": "Per-game PC build of libtotk_guest.so, package/sign in HAP, system dlopen on phone",
+    "current_scarletnx_model": "Phone-side compilation and dynamic loading of .snxobj",
+    "pc_per_game_pipeline_implemented_in_scarletnx": false,
+    "phone_execution_verified_by_this_work": false,
+    "report": "nx2harmony-memory-reference-0.1.6.md"
+  },
+  "package_checks": [
+    "ZIP CRC and duplicate member check",
+    "bundle/version/buildVersion",
+    "ArkTS and export-log markers",
+    "exactly three ARM64 libraries",
+    "all allocated ELF sections match native build",
+    "clean native commit marker",
+    "anonymous-wx protection and poison diagnostics",
+    "35 license contents"
+  ],
+  "warnings": [
+    "> hvigor WARN: The version number of the 'entry' module does not comply with the SemVer specification.",
+    "> hvigor WARN: No signingConfig found for product default"
+  ],
+  "limitations": [
+    "No 0.1.6 execution on the target phone. Host checks do not validate ARM64 instruction execution or proprietary HongMeng permission configuration.",
+    "Real SDK native build, ELF inspection and HAP packaging passed; app remains unsigned pending the existing device signing process.",
+    "One-page preflight success cannot prove full game allocation, relocations, GPU, audio or gameplay.",
+    "Conditional hook_invalidate rewriting of already published native code remains a separate path; this release addresses unpublished loader pages.",
+    "NX2Harmony was read at a fixed commit; this work did not build, sign, install or run its game backends.",
+    "No new run claim for unchanged GUI and native-pack suites."
+  ],
+  "independent_hap_check": {
+    "passed": true,
+    "report": "hap-independent-0.1.6.json",
+    "separate_elf_parser": true
+  }
+}

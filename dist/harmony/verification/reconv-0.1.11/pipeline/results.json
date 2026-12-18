@@ -1,0 +1,141 @@
+{
+  "timestamp": "2026-12-02T23:50:14.260574+00:00",
+  "scope": "Host tests; OHOS preprocessor branch tested on host; no Maleoon phone or GPU derivative proof. Candidate compatibility path remains unconfirmed on phone. ASan+UBSan pass with leak detection disabled by executor requirement.",
+  "source_hashes": {
+    "src/common/gpu/vk/extension_bans.c": "9bf070f618a492dd48976ba85871afb06cef077aeb90fcf4067d9aa4951d3438",
+    "src/common/gpu/vk/extension_bans.h": "6e3498011e91bf05bc06912e2e39c2b2bb9d415076cfbc227e694a43dc07d3c0",
+    "src/common/gpu/vk/extension_bans.txt": "88b0989adf0b5e6aedc339cbdaa492e2755eebccc53e020abdb5e2aad450ec34",
+    "src/common/gpu/vk/device.c": "de4a4cd67ace11081dc98a3930d982c57d1d8b21275d9c8831600d4f3d036526",
+    "tests/vk_extension_bans.c": "e4cfa4dddc3c4f702f8a954f99dabb3fd2b32b2fd211f027ca637844f32ab2e2",
+    "tests/vk_extension_commands.c": "302471784e5c392f574423b9e6acf13f86d585a66eb5a6c8668dde11a3b94011",
+    "tests/vk_pipeline_parts.c": "c823854b919f264310e8fa60245ddab3a37aa913f36abbd594425e962876dd81",
+    "tests/vk_vertex_input.c": "5bae93cf2cd3af817837044a4a3a4d797faaade58d47392e818d8bcafd76d750",
+    "tests/vulkan_headless.c": "563d1fb4171834a3e498842b64f750407699600ff0cecebb89fc0aec5631469e",
+    "docs/layers/gpu/driver-quirks.md": "548a196f767d98461a770b3550870c12848e3ba7f590dd1a1411b7cc7695997b"
+  },
+  "tests": [
+    {
+      "name": "",
+      "checks": 4342,
+      "failures": 0,
+      "stdout": "bans-test.stdout.txt"
+    },
+    {
+      "name": "-ohos",
+      "checks": 4342,
+      "failures": 0,
+      "stdout": "bans-test-ohos.stdout.txt"
+    },
+    {
+      "name": "-asan",
+      "checks": 4342,
+      "failures": 0,
+      "stdout": "bans-test-asan.stdout.txt"
+    }
+  ],
+  "cli_matrix": [
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/verification011/pipeline/vk_extension_bans",
+        "--match",
+        "mali",
+        "896.657.630",
+        "ohos",
+        "0x19e5:0x20031000"
+      ],
+      "exit_code": 0,
+      "candidate_rule_matched": true,
+      "stdout": "bans-match-0.stdout.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/verification011/pipeline/vk_extension_bans",
+        "--match",
+        "mali",
+        "896.657.630",
+        "linux",
+        "0x19e5:0x20031000"
+      ],
+      "exit_code": 0,
+      "candidate_rule_matched": false,
+      "stdout": "bans-match-1.stdout.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/verification011/pipeline/vk_extension_bans",
+        "--match",
+        "mali",
+        "896.657.630",
+        "android",
+        "0x19e5:0x20031000"
+      ],
+      "exit_code": 0,
+      "candidate_rule_matched": false,
+      "stdout": "bans-match-2.stdout.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/verification011/pipeline/vk_extension_bans",
+        "--match",
+        "mali",
+        "896.657.631",
+        "ohos",
+        "0x19e5:0x20031000"
+      ],
+      "exit_code": 0,
+      "candidate_rule_matched": false,
+      "stdout": "bans-match-3.stdout.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/verification011/pipeline/vk_extension_bans",
+        "--match",
+        "mali",
+        "896.657.630",
+        "ohos",
+        "0x13b5:0x20031000"
+      ],
+      "exit_code": 0,
+      "candidate_rule_matched": false,
+      "stdout": "bans-match-4.stdout.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/verification011/pipeline/vk_extension_bans",
+        "--match",
+        "mali",
+        "896.657.630",
+        "ohos",
+        "0x19e5:0x20031001"
+      ],
+      "exit_code": 0,
+      "candidate_rule_matched": false,
+      "stdout": "bans-match-5.stdout.txt"
+    }
+  ],
+  "docs_check": "python3 scripts/check-docs.py --bans: 83 documents pass; generated 102 rule rows",
+  "pipeline_input_audit": {
+    "fatal_sequence": 70,
+    "slot": 5,
+    "pipeline_hash": "aa86350225dde607",
+    "unfinished_count": 1,
+    "vs_guest_hash": "383af8c6c53a7766",
+    "fs_guest_hash": "8cd5f52d490fec6e",
+    "varying_locations_matching": [
+      0,
+      1,
+      2,
+      4,
+      7
+    ],
+    "vertex_locations_matching": [
+      0,
+      1,
+      2,
+      7
+    ],
+    "descriptor_interface": "captured bindings and stage masks match actual module variables",
+    "push_constant_range_bytes": 224,
+    "limitations": "Original log lacks all enabled feature/limit raw values; this is not full Vulkan validation-layer execution or replay. No separate confirmed pipeline structure violation found."
+  }
+}

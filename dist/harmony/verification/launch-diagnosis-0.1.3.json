@@ -1,0 +1,47 @@
+{
+  "release": "0.1.3",
+  "input": {
+    "name": "ScarletNX-20261128T213013.txt",
+    "sha256": "ab933105d7513f61fd2b71c27772052758f6ef54b75ad4df40e8fe3a8665d52f",
+    "reported_app_version": "0.1.2",
+    "native_commit": "5a7bce2"
+  },
+  "observed": {
+    "keys_import": "completed",
+    "game_import": "completed",
+    "game_bytes": 1910350379,
+    "compile_blocks_completed": 86,
+    "compile_blocks_total": 86,
+    "nro_compiles_completed": 55,
+    "generated_main_module_mb_reported": 261.7,
+    "failed_stage": "system dlopen of generated main module",
+    "termination": "runtime FATAL / plat_exit_now; before video_init",
+    "current_import_permission_denied": false,
+    "previous_import_permission_denied": true
+  },
+  "error_lines": [
+    "memory: 512 GiB of address space refused: Out of memory",
+    "memory: 256 GiB of address space refused: Out of memory",
+    "memory: 128 GiB of address space reserved, of the console's 512: the game's address space ends there",
+    "scarletnx: the module in memory does not load either: Error loading shared library /proc/self/fd/46: Out of memory",
+    "scarletnx: the cache's copy at /data/storage/el2/base/haps/entry/files/../cache/010047700D540000_code.so does not load either: Error loading shared library /data/storage/el2/base/haps/entry/files/../cache/010047700D540000_code.so: No such file or directory",
+    "FATAL: /data/storage/el2/base/haps/entry/files/.scarletnx/recompiled/010047700D540000/010047700D540000_code.so could not be loaded: Error loading shared library /data/storage/el2/base/haps/entry/files/.scarletnx/recompiled/010047700D540000/010047700D540000_code.so: Out of memory"
+  ],
+  "source_verified": {
+    "memory_reservation": "PROT_NONE | MAP_NORESERVE; virtual reservation, not equivalent resident RAM",
+    "runtime_order": "mem_reserve -> load_module -> game_dirs -> mem_init -> gpu_init -> video_init",
+    "fatal": "fatal_code logs, attempts error box, then plat_exit_now flushes and exits"
+  },
+  "cause_boundary": "This export does not establish RAM exhaustion or the exact phone system-loader rejection. OpenHarmony source has namespace-rejection paths which may leave stale errno; Huawei documents ordinary app DSO namespace limits.",
+  "primary_references": [
+    "https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/integrate-third-party-dlls/",
+    "https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-ndk-development-20/",
+    "https://gitee.com/openharmony/third_party_musl/blob/master/ldso/linux/dynlink.c"
+  ],
+  "reference_download_sha256": {
+    "ohos-namespace-master.c": "952717116214b58ad5791b8f8c0a6029a7088e1e59cd97c4441f82ddf9d26a66",
+    "ohos-dynlink-master.c": "bd1cc2654e3c9dac8d1b940a5b08c086493ba1cdbcd45beb7337093f266bcba6"
+  },
+  "fix_scope": "Native ABI .snxobj main and NRO packs, existing JIT loader checks, old-format rebuild gate, bounded startup diagnostics",
+  "phone_execution_of_013": false
+}

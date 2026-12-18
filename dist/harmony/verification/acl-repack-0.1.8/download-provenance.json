@@ -1,0 +1,50 @@
+[
+  {
+    "file": "developtools_packing_tool-b2aa3f6abcdb0f2d3a63f5220019465e412fe22a.tar.gz",
+    "url": "https://codeload.github.com/openharmony/developtools_packing_tool/tar.gz/b2aa3f6abcdb0f2d3a63f5220019465e412fe22a",
+    "bytes": 756369,
+    "sha256": "53a3532a40f719e2c6c2d82279c15abad82661d953dda80f338efbacb1c593d4",
+    "sha1": "3fd639b3df207009801bdb7a0ebbe73759a6bd37",
+    "upstream_sha1": null
+  },
+  {
+    "file": "fastjson-2.0.57.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/alibaba/fastjson/2.0.57/fastjson-2.0.57.jar",
+    "bytes": 200182,
+    "sha256": "63b700f47f0f308c919e1a03a54d8ffb81724a2f1c8be6bbee9ec066e62d092c",
+    "sha1": "f79ea379dfe2859b82ce3f850eb40e4a6f3fdc0f",
+    "upstream_sha1": "f79ea379dfe2859b82ce3f850eb40e4a6f3fdc0f"
+  },
+  {
+    "file": "fastjson2-2.0.57.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/alibaba/fastjson2/fastjson2/2.0.57/fastjson2-2.0.57.jar",
+    "bytes": 2157929,
+    "sha256": "8cba4d95a3aa26f7c7034e3a15cd00adbdd918bda50f89516b573c2f742eae13",
+    "sha1": "e466e3591cb36eed9c05f44f8463ffa9c8872277",
+    "upstream_sha1": "e466e3591cb36eed9c05f44f8463ffa9c8872277"
+  },
+  {
+    "file": "fastjson2-extension-2.0.57.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/alibaba/fastjson2/fastjson2-extension/2.0.57/fastjson2-extension-2.0.57.jar",
+    "bytes": 55245,
+    "sha256": "32e7dd2e2ff999ad2258bffc8d0af699217a2915e44c6b21f275a5e66083bfb8",
+    "sha1": "835eafe138f17445f3f2cacff95d088eef86cca3",
+    "upstream_sha1": "835eafe138f17445f3f2cacff95d088eef86cca3"
+  },
+  {
+    "file": "commons-compress-1.27.1.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.27.1/commons-compress-1.27.1.jar",
+    "bytes": 1087319,
+    "sha256": "293d80f54b536b74095dcd7ea3cf0a29bbfc3402519281332495f4420d370d16",
+    "sha1": "a19151084758e2fbb6b41eddaa88e7b8ff4e6599",
+    "upstream_sha1": "a19151084758e2fbb6b41eddaa88e7b8ff4e6599"
+  },
+  {
+    "file": "commons-io-2.21.0.jar",
+    "url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.21.0/commons-io-2.21.0.jar",
+    "bytes": 585274,
+    "sha256": "7d643a2afea8b058b762aa6fb90e5b256f6c729739f8b3784c3370ddc609e88d",
+    "sha1": "52a6f68fe5afe335cde95461dd5c3412f04996f7",
+    "upstream_sha1": "52a6f68fe5afe335cde95461dd5c3412f04996f7"
+  }
+]

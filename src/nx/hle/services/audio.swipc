@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+# aud:u (audio.c). The audio outs, the audio ins, the audio device, the audio renderer and the hardware Opus
+# decoders are native (nn/)
+
+# The Ounce native audio service (aud:u): a TIPC session that hands back the managers audren:u/audout:u/audin:u
+# serve, one per command. Native-ABI games reach the renderer manager this way, then its GetWorkBufferSize (cmd 1).
+interface nn::audio::detail::INativeAudioManager is aud:u {
+    [0] GetAudioInManager() -> object<nn::audio::detail::IAudioInManager> manager;
+    [1] GetAudioOutManager() -> object<nn::audio::detail::IAudioOutManager> manager;
+    [2] GetAudioRendererManager() -> object<nn::audio::detail::IAudioRendererManager> manager;
+}
+
+# audren:u's manager, which nothing here serves: the audio renderer and the audio device are native
+# (nn/audio_renderer.c, nn/audio.c), and aud:u's command 2 stops the game that asks for it
+interface nn::audio::detail::IAudioRendererManager {
+}
+
+# audout:u's manager, which nothing here serves: the audio outs are native (nn/audio.c), and aud:u's command 1 stops
+# the game that asks for it
+interface nn::audio::detail::IAudioOutManager {
+}
+
+# audin:u's manager, which nothing here serves: the audio ins are native (nn/audio.c), and aud:u's command 0 stops
+# the game that asks for it
+interface nn::audio::detail::IAudioInManager {
+}

@@ -1,0 +1,21 @@
+{
+  "input_name": "ScarletNX-20261128T224806.txt",
+  "input_sha256": "5ca61327eca3b294368c37ef3e5c38473a253d7285d2a67dcce17c744421d52e",
+  "current_version": "0.1.4",
+  "current_native_commit": "56448ab",
+  "current_session_only": true,
+  "evidence": [
+    "HarmonyOS launch: stage=preflight.begin",
+    "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0",
+    "HarmonyOS launch: stage=preflight.failed; elapsed_ms=0.287; status=-1; reason=OHOS code publish task.open failed: errno=22 (Invalid argument), signal=0, tid=0, acknowledged=0, Threads=0; code is not published",
+    "scarletnx: 无法启动游戏：OHOS code publish task.open failed: errno=22 (Invalid argument), signal=0, tid=0, acknowledged=0, Threads=0; code is not published"
+  ],
+  "confirmed_source_error": {
+    "old_O_DIRECTORY_VALUE": "0x10000",
+    "ohos_aarch64_O_DIRECTORY": "0x4000",
+    "ohos_aarch64_O_DIRECT": "0x10000",
+    "old_task_flags": "0x90000",
+    "fixed_task_flags": "0x84000"
+  },
+  "limits": "The current failure is proc directory open EINVAL before mappings or publication; previous-session SYNC_CORE failure is historical. A corrected target parameter is not device execution proof."
+}

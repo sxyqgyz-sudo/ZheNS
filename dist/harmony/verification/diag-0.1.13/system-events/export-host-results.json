@@ -1,0 +1,26 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=gnu11",
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-format-truncation",
+    "-Isrc",
+    "src/gui/harmony_log.c",
+    "tests/harmony_log.c",
+    "-pthread",
+    "-Wl,--wrap=write,--wrap=pread,--wrap=openat,--wrap=fsync",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification013/system-events/harmony-log-test"
+  ],
+  "compile_exit": 0,
+  "source_sha256": {
+    "src/gui/harmony_log.c": "a6f80cd54f66c1ede8f6efc4fd6691f4d4347ee054d5773440f28af32a6ba672",
+    "tests/harmony_log.c": "71e39fdd15d684d380409a3b5ac9de15e6d7d62605ca05c94db29f7799862a2d"
+  },
+  "run_exit": 0,
+  "output": "PASS: 113 HarmonyOS log export checks (host execution, synthetic diagnostics)\n"
+}

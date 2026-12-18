@@ -1,0 +1,32 @@
+{
+  "proc-identity-0.1.7": {
+    "passed": true,
+    "scenarios": 18,
+    "checks": 435,
+    "diagnostic_scenarios": 14,
+    "all_diagnostics_passed": true,
+    "source_files": 7,
+    "hash_mismatches": [],
+    "backend_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123"
+  },
+  "rendezvous-0.1.7-host": {
+    "passed": true,
+    "scenarios": 42,
+    "checks": 997,
+    "diagnostic_scenarios": 14,
+    "all_diagnostics_passed": true,
+    "source_files": 5,
+    "hash_mismatches": [],
+    "backend_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123"
+  },
+  "file-abi-0.1.7": {
+    "passed": true,
+    "scenarios": 42,
+    "checks": 1039,
+    "diagnostic_scenarios": 14,
+    "all_diagnostics_passed": true,
+    "source_files": 8,
+    "hash_mismatches": [],
+    "backend_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123"
+  }
+}

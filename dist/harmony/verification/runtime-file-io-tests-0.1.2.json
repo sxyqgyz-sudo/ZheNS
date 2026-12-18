@@ -1,0 +1,97 @@
+[
+  {
+    "name": "jit-cache-baseline",
+    "command": [
+      "cc",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Isrc",
+      "-Ibuild-harmony/src/common/decodetree/a64",
+      "-I.cache/cpm/libdeflate/v1.26",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-error=format",
+      "-Wno-error=format-truncation",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-DSNX_TEST_JIT_SOURCE=\"/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/jit_service_baseline.c\"",
+      "tests/harmony_jit_cache_io.c",
+      "src/common/cpu/recompiler/jit/jit_cache.c",
+      "src/common/utilities/base.c",
+      "src/common/utilities/common.c",
+      "src/common/platform/file_replace.c",
+      "-Wl,--gc-sections",
+      "-pthread",
+      "-Wl,--wrap=fopen,--wrap=fwrite,--wrap=fflush,--wrap=fclose,--wrap=rename,--wrap=remove",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/jit-cache-baseline"
+    ],
+    "compile_exit": 0,
+    "compile_output": "src/common/utilities/base.c: In function \u2018snx_format\u2019:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nsrc/common/utilities/common.c: In function \u2018snx_threads\u2019:\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\n 2160 |                    \" %*c %*d %*d %*d %*d %*d %*u %*lu %*lu %*lu %*lu %llu %llu %*ld %*ld %*ld %*ld %*ld %*ld %llu\",\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\n",
+    "run_args": [
+      "--expect-baseline-loss"
+    ],
+    "run_exit": 0,
+    "run_output": "PASS: reproduced baseline JIT cache loss on rename EACCES (6 checks)\n"
+  },
+  {
+    "name": "state-close-baseline",
+    "command": [
+      "cc",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Isrc",
+      "-Ibuild-harmony/src/common/decodetree/a64",
+      "-I.cache/cpm/libdeflate/v1.26",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-error=format",
+      "-Wno-error=format-truncation",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "tests/harmony_state_close.c",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/state_file_baseline.c",
+      "src/common/utilities/state_header.c",
+      "src/common/utilities/base.c",
+      "src/common/utilities/common.c",
+      "src/common/platform/file_replace.c",
+      "-Wl,--gc-sections",
+      "-pthread",
+      "-Wl,--wrap=fopen,--wrap=fclose,--wrap=rename",
+      "-lzstd",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/state-close-baseline"
+    ],
+    "compile_exit": 0,
+    "compile_output": "In file included from tests/harmony_state_close.c:7:\ntests/state_file.c: In function \u2018state_existing_main\u2019:\ntests/state_file.c:152:32: warning: \u2018%s\u2019 directive output may be truncated writing up to 511 bytes into a region of size 256 [-Wformat-truncation=]\n  152 |     snprintf(why, sizeof why, \"%s.part\", path);\n      |                                ^~        ~~~~\ntests/state_file.c:152:5: note: \u2018snprintf\u2019 output between 6 and 517 bytes into a destination of size 256\n  152 |     snprintf(why, sizeof why, \"%s.part\", path);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsrc/common/utilities/base.c: In function \u2018snx_format\u2019:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nsrc/common/utilities/common.c: In function \u2018snx_threads\u2019:\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\n 2160 |                    \" %*c %*d %*d %*d %*d %*d %*u %*lu %*lu %*lu %*lu %llu %llu %*ld %*ld %*ld %*ld %*ld %*ld %llu\",\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\nsrc/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]\n",
+    "run_args": [
+      "--expect-baseline-close-publish"
+    ],
+    "run_exit": 0,
+    "run_output": "state_file: 23 checks, 0 failed\nREPRODUCED baseline publish after fclose failure: state close 35 checks, 0 failed (host synthetic snapshots)\n"
+  },
+  {
+    "name": "jit-cache-io",
+    "run_command": [
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/jit-cache-io"
+    ],
+    "run_exit": 0,
+    "run_output": "PASS: 62 JIT cache publication checks (host file I/O; no guest execution)\n"
+  },
+  {
+    "name": "state-close-io",
+    "run_command": [
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/state-close-io"
+    ],
+    "run_exit": 0,
+    "run_output": "state_file: 23 checks, 0 failed\nPASS: state close 44 checks, 0 failed (host synthetic snapshots)\n"
+  }
+]

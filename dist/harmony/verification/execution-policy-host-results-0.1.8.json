@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "scope": "Node host mocks of stripped standard TypeScript; not Harmony SDK or ArkTS compilation",
+  "source": "/workspace/scratch/2bcebaed64a4/ScarletNX/dist/harmony/entry/src/main/ets/diagnostics/ExecutionPolicy.ets",
+  "source_sha256": "8c04cf4d840aa274d31f29130f7ecd5b9e92ba7779b6f72477975fd5c447620b",
+  "node": "v24.22.3",
+  "cases": 17,
+  "assertions": 271,
+  "max_snapshot_ascii_bytes": 404,
+  "snapshot_budget_bytes": 600,
+  "sdk_compiled": false,
+  "phone_executed": false,
+  "sdk_mocks_use_real_public_enum_encodings": true,
+  "production_permission_requests": 0,
+  "results": [
+    {
+      "name": "Public AtManager encoding is independent of BundleInfo grant states",
+      "status": "PASS"
+    },
+    {
+      "name": "A missing declaration does not overwrite a granted token observation",
+      "status": "PASS"
+    },
+    {
+      "name": "One permission API failure does not suppress the other permission checks",
+      "status": "PASS"
+    },
+    {
+      "name": "Self application lookup failure preserves declaration and signature observations",
+      "status": "PASS"
+    },
+    {
+      "name": "Declaration lookup failure preserves token observations",
+      "status": "PASS"
+    },
+    {
+      "name": "Signature lookup failure does not invalidate permission observations",
+      "status": "PASS"
+    },
+    {
+      "name": "Access manager creation failure leaves declarations and signature available",
+      "status": "PASS"
+    },
+    {
+      "name": "Thrown null, strings and errors without numeric codes are unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Unexpected raw permission result is not interpreted using another enum",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid self token does not authorize a query for a different identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Only complete hexadecimal fingerprints and enum provision values are exported",
+      "status": "PASS"
+    },
+    {
+      "name": "Colon-separated SHA-256 normalizes to exactly 64 hexadecimal digits",
+      "status": "PASS"
+    },
+    {
+      "name": "Malformed declaration records cannot establish missing names",
+      "status": "PASS"
+    },
+    {
+      "name": "Bounded declaration scan does not convert an unscanned permission to absent",
+      "status": "PASS"
+    },
+    {
+      "name": "Unavailable public API methods do not throw out of the diagnostic collector",
+      "status": "PASS"
+    },
+    {
+      "name": "Largest accepted numeric values preserve the complete ASCII output budget",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeated calls re-query current state instead of caching the startup observation",
+      "status": "PASS"
+    }
+  ]
+}

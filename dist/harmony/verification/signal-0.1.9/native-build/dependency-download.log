@@ -1,0 +1,123 @@
+verified cgltf 47358
+verified lz4 387114
+verified enet 82923
+verified rnnoise 173190
+verified cacert 200116
+verified xxhash 1167538
+verified volk 86163
+verified yyjson 1641525
+verified zstd 2434947
+verified dav1d 1038852
+verified vulkan-headers 3453195
+verified noto-sans-jp-subset 2168784
+verified noto-sans-sc-subset 2218044
+verified yuzu-oss-extension 38007
+verified noto-sans-kr-subset 2070400
+verified smaa-shader 55806
+verified smaa-area-tex 1166747
+verified smaa-search-tex 8610
+verified renderdoc_app 36480
+verified curl 2990916
+verified libdeflate 198768
+verified miniz 101958
+verified unifont 1712610
+verified plutovg 237227
+verified lunasvg 294493
+verified noto-sans-tc-subset 4829032
+verified spirv-tools 3554324
+verified spirv-headers 594379
+verified ffmpeg 12040788
+verified glslang-tools-linux-x86_64 7923164
+verified fidelityfx-fsr2 17144914
+verified sdl3-ohos 17167603
+verified openssl 55235667
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/yyjson/0.13.0.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0.tar.gz
+Downloaded 0.13.0.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/cgltf/v1.15.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/cgltf/v1.15.tar.gz
+Downloaded v1.15.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/cgltf/v1.15.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/cgltf/v1.15
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/xxhash/v0.8.4.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/xxhash/v0.8.4.tar.gz
+Downloaded v0.8.4.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/xxhash/v0.8.4.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/xxhash/v0.8.4
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/rnnoise/v0.1.1.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/rnnoise/v0.1.1.tar.gz
+Downloaded v0.1.1.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/rnnoise/v0.1.1.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/rnnoise/v0.1.1
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/enet/v1.3.18.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/enet/v1.3.18.tar.gz
+Downloaded v1.3.18.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/enet/v1.3.18.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/enet/v1.3.18
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/zstd/zstd-1.5.7.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/zstd-1.5.7.tar.gz
+Downloaded zstd-1.5.7.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/zstd-1.5.7.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/openssl/openssl-4.0.3.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/openssl/openssl-4.0.3.tar.gz
+Downloaded openssl-4.0.3.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/openssl/openssl-4.0.3.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/openssl/openssl-4.0.3
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/curl/curl-8.23.0.tar.xz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/curl/curl-8.23.0.tar.xz
+Downloaded curl-8.23.0.tar.xz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/curl/curl-8.23.0.tar.xz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/curl/8.23.0
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/vulkan-headers/v1.4.367.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367.tar.gz
+Downloaded v1.4.367.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/volk/vulkan-sdk-1.4.363.0.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0.tar.gz
+Downloaded vulkan-sdk-1.4.363.0.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/ffmpeg/ffmpeg-9.0.2.tar.xz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/ffmpeg/ffmpeg-9.0.2.tar.xz
+Downloaded ffmpeg-9.0.2.tar.xz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/ffmpeg/ffmpeg-9.0.2.tar.xz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/ffmpeg/9.0.2-93cbd3ddd0
+-- Applying patch 0001-vp9-nvdec.patch
+-- Applying patch 0002-h264-bigendian.patch
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/dav1d/dav1d-1.5.4.tar.xz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/dav1d/dav1d-1.5.4.tar.xz
+Downloaded dav1d-1.5.4.tar.xz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/dav1d/dav1d-1.5.4.tar.xz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/dav1d/1.5.4
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/fidelityfx-fsr2/v2.2.1.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/fidelityfx-fsr2/v2.2.1.tar.gz
+Downloaded v2.2.1.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/fidelityfx-fsr2/v2.2.1.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/fidelityfx-fsr2/v2.2.1-47d8b42658
+-- Applying patch 0001-memory-types.patch
+-- Applying patch 0002-fsr1-easu-glsl.patch
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/sdl3-ohos/b21ee37bbb6eeb37b76202403b7515e787d3a24a.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/sdl3/b21ee37bbb6eeb37b76202403b7515e787d3a24a.tar.gz
+Downloaded b21ee37bbb6eeb37b76202403b7515e787d3a24a.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/sdl3/b21ee37bbb6eeb37b76202403b7515e787d3a24a.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/sdl3/b21ee37bbb6eeb37b76202403b7515e787d3a24a-628a18132d
+-- Applying patch 0001-window-handoff.patch
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/libdeflate/v1.26.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/libdeflate/v1.26.tar.gz
+Downloaded v1.26.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/libdeflate/v1.26.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/libdeflate/v1.26
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/miniz/miniz-3.1.2.zip to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/miniz-3.1.2.zip
+Downloaded miniz-3.1.2.zip
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/miniz-3.1.2.zip...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/plutovg/v1.3.3.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/plutovg/v1.3.3.tar.gz
+Downloaded v1.3.3.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/plutovg/v1.3.3.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/plutovg/v1.3.3
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/lunasvg/v3.5.0.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lunasvg/v3.5.0.tar.gz
+Downloaded v3.5.0.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lunasvg/v3.5.0.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lunasvg/v3.5.0
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/glslang-tools-linux-x86_64/glslang-16.6.0-linux-x86_64-release.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/glslang-tools-linux-x86_64/glslang-16.6.0-linux-x86_64-release.tar.gz
+Downloaded glslang-16.6.0-linux-x86_64-release.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/glslang-tools-linux-x86_64/glslang-16.6.0-linux-x86_64-release.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/glslang-tools-linux-x86_64/16.6.0
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/spirv-tools/v2026.4.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/spirv-tools/v2026.4.tar.gz
+Downloaded v2026.4.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/spirv-tools/v2026.4.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/spirv-tools/v2026.4
+Downloading file:///workspace/scratch/2bcebaed64a4/tooling/downloads/dependencies/spirv-headers/496543121ce6419f23d6fa5d7194ba66c36212d2.tar.gz to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/spirv-headers/496543121ce6419f23d6fa5d7194ba66c36212d2.tar.gz
+Downloaded 496543121ce6419f23d6fa5d7194ba66c36212d2.tar.gz
+Extracting /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/spirv-headers/496543121ce6419f23d6fa5d7194ba66c36212d2.tar.gz...
+Extracted to /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/spirv-headers/496543121ce6419f23d6fa5d7194ba66c36212d2
+completed 33 of 33

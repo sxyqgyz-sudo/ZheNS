@@ -1,0 +1,71 @@
+{
+  "method": "Parse ELF64 dynamic symbol/string/needed sections; resolve each library against only its transitive DT_NEEDED graph from three bundled libraries and real SDK stubs",
+  "device_execution": false,
+  "all_strong_imports_resolved": true,
+  "libraries": [
+    {
+      "library": "libSDL3.so",
+      "needed_closure": [
+        "libSDL3.so",
+        "libability_runtime.so",
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libnative_image.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohcommonevent.so",
+        "libohimage.so",
+        "libpasteboard.so",
+        "librawfile.z.so",
+        "libudmf.so"
+      ],
+      "strong_undefined_count": 353,
+      "weak_undefined_count": 4,
+      "unresolved_strong_symbols": []
+    },
+    {
+      "library": "libmain.so",
+      "needed_closure": [
+        "libSDL3.so",
+        "libability_runtime.so",
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libmain.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libnative_image.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohcommonevent.so",
+        "libohimage.so",
+        "libpasteboard.so",
+        "librawfile.z.so",
+        "libudmf.so"
+      ],
+      "strong_undefined_count": 747,
+      "weak_undefined_count": 15,
+      "unresolved_strong_symbols": []
+    },
+    {
+      "library": "libc++_shared.so",
+      "needed_closure": [
+        "libc++_shared.so",
+        "libc.so"
+      ],
+      "strong_undefined_count": 167,
+      "weak_undefined_count": 6,
+      "unresolved_strong_symbols": []
+    }
+  ]
+}

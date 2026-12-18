@@ -1,0 +1,1930 @@
+{
+  "scope": "Real ARM64 OHOS SDK preprocessing/layout compilation and target file-flag semantics in a host syscall adapter. Real host threads/signals/futex/proc; x86-64 generated code; host ISB fence. Does not validate ARM64 instruction execution, HongMeng permissions, or a physical phone.",
+  "sdk": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native",
+  "baseline_ref": "56448ab",
+  "scenarios": [
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "normal"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=44, syscall_pid=44, proc_self_tid=44, syscall_self_tid=44, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=44, syscall_pid=44, proc_self_tid=44, syscall_self_tid=44, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=5 status_opens=23 rejected=0 last_flags=0x0 expected=0x0\nPASS: normal: 20 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "normal",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 23,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "blocked"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=48, pending_tid=0, proc_pid=47, syscall_pid=47, proc_self_tid=47, syscall_self_tid=47, expected_sender=47, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=3, last_status_proc_tid=48, last_status_pid=48, last_status_tgid=47, last_nspid_count=1, last_nspid_first=48, last_nspid_last=48, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=8, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=47, syscall_pid=47, proc_self_tid=47, syscall_self_tid=47, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=47, syscall_pid=47, proc_self_tid=47, syscall_self_tid=47, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=6 status_opens=27 rejected=0 last_flags=0x0 expected=0x0\nPASS: blocked: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "blocked",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 27,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "task_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=task.open, operation=openat, path=/proc/self/task, proc_tid=0, pending_tid=0, proc_pid=50, syscall_pid=50, proc_self_tid=50, syscall_self_tid=50, expected_sender=50, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=0, last_status_proc_tid=-1, last_status_pid=50, last_status_tgid=50, last_nspid_count=1, last_nspid_first=50, last_nspid_last=50, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=4, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=50, syscall_pid=50, proc_self_tid=50, syscall_self_tid=50, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=50, syscall_pid=50, proc_self_tid=50, syscall_self_tid=50, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=6 status_opens=25 rejected=0 last_flags=0x0 expected=0x0\nPASS: task_denied: 27 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "task_denied",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 25,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "dents_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=task.getdents64, operation=task.getdents64, path=/proc/self/task, proc_tid=0, pending_tid=0, proc_pid=53, syscall_pid=53, proc_self_tid=53, syscall_self_tid=53, expected_sender=53, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=0, last_status_proc_tid=-1, last_status_pid=53, last_status_tgid=53, last_nspid_count=1, last_nspid_first=53, last_nspid_last=53, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=1, status_reads=4, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=53, syscall_pid=53, proc_self_tid=53, syscall_self_tid=53, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=53, syscall_pid=53, proc_self_tid=53, syscall_self_tid=53, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=6 status_opens=25 rejected=0 last_flags=0x0 expected=0x0\nPASS: dents_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "dents_error",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 25,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "status_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=status.read, operation=status.read, path=/proc/self/status, proc_tid=0, pending_tid=0, proc_pid=0, syscall_pid=56, proc_self_tid=0, syscall_self_tid=56, expected_sender=56, namespace_index=-1, namespace_levels=0, namespace_matches=0, rounds=0, task_count=0, last_status_proc_tid=0, last_status_pid=0, last_status_tgid=0, last_nspid_count=0, last_nspid_first=0, last_nspid_last=0, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=1, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=56, syscall_pid=56, proc_self_tid=56, syscall_self_tid=56, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=56, syscall_pid=56, proc_self_tid=56, syscall_self_tid=56, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=5 status_opens=24 rejected=0 last_flags=0x0 expected=0x0\nPASS: status_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "status_error",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 24,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "send_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=signal.queue, operation=none, path=none, proc_tid=61, pending_tid=60, proc_pid=59, syscall_pid=59, proc_self_tid=59, syscall_self_tid=59, expected_sender=59, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=3, last_status_proc_tid=61, last_status_pid=61, last_status_tgid=59, last_nspid_count=1, last_nspid_first=61, last_nspid_last=61, slots=2, queue_ok=1, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=2, live_pending=0, live_checked_round=0, task_reads=2, status_reads=10, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=59, syscall_pid=59, proc_self_tid=59, syscall_self_tid=59, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=59, syscall_pid=59, proc_self_tid=59, syscall_self_tid=59, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=6 status_opens=28 rejected=0 last_flags=0x0 expected=0x0\nPASS: send_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "send_error",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 28,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "incomplete"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=62, pending_tid=0, proc_pid=62, syscall_pid=62, proc_self_tid=62, syscall_self_tid=62, expected_sender=62, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=863, task_count=0, last_status_proc_tid=0, last_status_pid=62, last_status_tgid=62, last_nspid_count=1, last_nspid_first=62, last_nspid_last=62, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=0, live_pending=0, live_checked_round=863, task_reads=863, status_reads=1730, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=62, syscall_pid=62, proc_self_tid=62, syscall_self_tid=62, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=62, syscall_pid=62, proc_self_tid=62, syscall_self_tid=62, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=868 status_opens=888 rejected=0 last_flags=0x0 expected=0x0\nPASS: incomplete: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "incomplete",
+      "adapter": {
+        "task_opens": 868,
+        "status_opens": 888,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "bad_count"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=status.invalid-field, operation=status.parse, path=/proc/self/status, proc_tid=0, pending_tid=0, proc_pid=0, syscall_pid=65, proc_self_tid=0, syscall_self_tid=65, expected_sender=65, namespace_index=-1, namespace_levels=0, namespace_matches=0, rounds=0, task_count=0, last_status_proc_tid=0, last_status_pid=0, last_status_tgid=0, last_nspid_count=0, last_nspid_first=0, last_nspid_last=0, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=2, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=65, syscall_pid=65, proc_self_tid=65, syscall_self_tid=65, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=65, syscall_pid=65, proc_self_tid=65, syscall_self_tid=65, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=5 status_opens=24 rejected=0 last_flags=0x0 expected=0x0\nPASS: bad_count: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "bad_count",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 24,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "occupied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=signal.no-unblocked-application-signal, operation=none, path=none, proc_tid=68, pending_tid=0, proc_pid=68, syscall_pid=68, proc_self_tid=68, syscall_self_tid=68, expected_sender=0, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=0, task_count=1, last_status_proc_tid=68, last_status_pid=68, last_status_tgid=68, last_nspid_count=1, last_nspid_first=68, last_nspid_last=68, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=6, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\ntarget file ABI: task_opens=1 status_opens=3 rejected=0 last_flags=0x0 expected=0x0\nPASS: occupied: 24 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "occupied",
+      "adapter": {
+        "task_opens": 1,
+        "status_opens": 3,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "replaced"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=signal.replaced, operation=none, path=none, proc_tid=0, pending_tid=0, proc_pid=0, syscall_pid=0, proc_self_tid=0, syscall_self_tid=0, expected_sender=0, namespace_index=-1, namespace_levels=0, namespace_matches=0, rounds=0, task_count=0, last_status_proc_tid=0, last_status_pid=0, last_status_tgid=0, last_nspid_count=0, last_nspid_first=0, last_nspid_last=0, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=0, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\ntarget file ABI: task_opens=1 status_opens=3 rejected=0 last_flags=0x0 expected=0x0\nPASS: replaced: 9 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "replaced",
+      "adapter": {
+        "task_opens": 1,
+        "status_opens": 3,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "probe"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete, proc_pid=70, syscall_pid=70, proc_self_tid=70, syscall_self_tid=70, namespace_index=0, namespace_levels=1, task_count=1, queue_ok=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=0, complete, proc_pid=70, syscall_pid=70, proc_self_tid=70, syscall_self_tid=70, namespace_index=0, namespace_levels=1, task_count=1, queue_ok=0\ntarget file ABI: task_opens=3 status_opens=11 rejected=0 last_flags=0x0 expected=0x0\nPASS: probe: 7 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "probe",
+      "adapter": {
+        "task_opens": 3,
+        "status_opens": 11,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "sync_core"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=0, backend=SYNC_CORE, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=SYNC_CORE, batch=1, bytes=6, synchronized_threads=0, complete, proc_pid=0, syscall_pid=0, proc_self_tid=0, syscall_self_tid=0, namespace_index=-1, namespace_levels=0, task_count=0, queue_ok=0\nHarmonyOS code publish: backend=SYNC_CORE, batch=2, bytes=6, synchronized_threads=0, complete, proc_pid=0, syscall_pid=0, proc_self_tid=0, syscall_self_tid=0, namespace_index=-1, namespace_levels=0, task_count=0, queue_ok=0\ntarget file ABI: task_opens=0 status_opens=0 rejected=0 last_flags=0x0 expected=0x0\nPASS: sync_core: 20 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "sync_core",
+      "adapter": {
+        "task_opens": 0,
+        "status_opens": 0,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "sync_failure"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=0, backend=SYNC_CORE, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=membarrier.SYNC_CORE, operation=none, path=none, proc_tid=0, pending_tid=0, proc_pid=0, syscall_pid=0, proc_self_tid=0, syscall_self_tid=0, expected_sender=0, namespace_index=-1, namespace_levels=0, namespace_matches=0, rounds=0, task_count=0, last_status_proc_tid=0, last_status_pid=0, last_status_tgid=0, last_nspid_count=0, last_nspid_first=0, last_nspid_last=0, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=0, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: backend=SYNC_CORE, batch=1, bytes=6, synchronized_threads=0, complete, proc_pid=0, syscall_pid=0, proc_self_tid=0, syscall_self_tid=0, namespace_index=-1, namespace_levels=0, task_count=0, queue_ok=0\nHarmonyOS code publish: backend=SYNC_CORE, batch=2, bytes=6, synchronized_threads=0, complete, proc_pid=0, syscall_pid=0, proc_self_tid=0, syscall_self_tid=0, namespace_index=-1, namespace_levels=0, task_count=0, queue_ok=0\ntarget file ABI: task_opens=0 status_opens=0 rejected=0 last_flags=0x0 expected=0x0\nPASS: sync_failure: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "sync_failure",
+      "adapter": {
+        "task_opens": 0,
+        "status_opens": 0,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "dents_eintr"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=task.syscall-budget, operation=task.getdents64, path=/proc/self/task, proc_tid=0, pending_tid=0, proc_pid=77, syscall_pid=77, proc_self_tid=77, syscall_self_tid=77, expected_sender=77, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=0, last_status_proc_tid=-1, last_status_pid=77, last_status_tgid=77, last_nspid_count=1, last_nspid_first=77, last_nspid_last=77, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=128, status_reads=4, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=77, syscall_pid=77, proc_self_tid=77, syscall_self_tid=77, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=77, syscall_pid=77, proc_self_tid=77, syscall_self_tid=77, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=6 status_opens=25 rejected=0 last_flags=0x0 expected=0x0\nPASS: dents_eintr: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "dents_eintr",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 25,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "status_eintr"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=status.syscall-budget, operation=status.read, path=/proc/self/status, proc_tid=0, pending_tid=0, proc_pid=0, syscall_pid=80, proc_self_tid=0, syscall_self_tid=80, expected_sender=80, namespace_index=-1, namespace_levels=0, namespace_matches=0, rounds=0, task_count=0, last_status_proc_tid=0, last_status_pid=0, last_status_tgid=0, last_nspid_count=0, last_nspid_first=0, last_nspid_last=0, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=128, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=80, syscall_pid=80, proc_self_tid=80, syscall_self_tid=80, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=80, syscall_pid=80, proc_self_tid=80, syscall_self_tid=80, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=5 status_opens=24 rejected=0 last_flags=0x0 expected=0x0\nPASS: status_eintr: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "status_eintr",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 24,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "wait_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=handler.futex-wait, operation=none, path=none, proc_tid=85, pending_tid=0, proc_pid=83, syscall_pid=83, proc_self_tid=83, syscall_self_tid=83, expected_sender=83, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=2, task_count=3, last_status_proc_tid=85, last_status_pid=85, last_status_tgid=83, last_nspid_count=1, last_nspid_first=85, last_nspid_last=85, slots=2, queue_ok=2, queue_esrch=0, acknowledged=2, Threads=3, unacked_slots=0, live_pending=0, live_checked_round=2, task_reads=4, status_reads=18, handler_entered=2, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=83, syscall_pid=83, proc_self_tid=83, syscall_self_tid=83, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=83, syscall_pid=83, proc_self_tid=83, syscall_self_tid=83, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=7 status_opens=32 rejected=0 last_flags=0x0 expected=0x0\nPASS: wait_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "wait_error",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 32,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "wake_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.wake, operation=none, path=none, proc_tid=88, pending_tid=0, proc_pid=86, syscall_pid=86, proc_self_tid=86, syscall_self_tid=86, expected_sender=86, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=2, task_count=3, last_status_proc_tid=0, last_status_pid=86, last_status_tgid=86, last_nspid_count=1, last_nspid_first=86, last_nspid_last=86, slots=2, queue_ok=2, queue_esrch=0, acknowledged=2, Threads=3, unacked_slots=0, live_pending=0, live_checked_round=2, task_reads=4, status_reads=20, handler_entered=2, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=86, syscall_pid=86, proc_self_tid=86, syscall_self_tid=86, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=86, syscall_pid=86, proc_self_tid=86, syscall_self_tid=86, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=7 status_opens=33 rejected=0 last_flags=0x0 expected=0x0\nPASS: wake_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "wake_error",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 33,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "late_signal"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=91, pending_tid=90, proc_pid=89, syscall_pid=89, proc_self_tid=89, syscall_self_tid=89, expected_sender=89, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=811, task_count=3, last_status_proc_tid=0, last_status_pid=89, last_status_tgid=89, last_nspid_count=1, last_nspid_first=89, last_nspid_last=89, slots=2, queue_ok=2, queue_esrch=0, acknowledged=1, Threads=3, unacked_slots=1, live_pending=1, live_checked_round=811, task_reads=1622, status_reads=6492, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=89, syscall_pid=89, proc_self_tid=89, syscall_self_tid=89, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=89, syscall_pid=89, proc_self_tid=89, syscall_self_tid=89, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=816 status_opens=3269 rejected=0 last_flags=0x0 expected=0x0\nPASS: late_signal: 28 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "late_signal",
+      "adapter": {
+        "task_opens": 816,
+        "status_opens": 3269,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "query_unavailable"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0xffffffffffffffff, query_errno=38, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=92, syscall_pid=92, proc_self_tid=92, syscall_self_tid=92, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=92, syscall_pid=92, proc_self_tid=92, syscall_self_tid=92, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=5 status_opens=23 rejected=0 last_flags=0x0 expected=0x0\nPASS: query_unavailable: 21 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "query_unavailable",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 23,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "register_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=1, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=95, syscall_pid=95, proc_self_tid=95, syscall_self_tid=95, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=95, syscall_pid=95, proc_self_tid=95, syscall_self_tid=95, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\ntarget file ABI: task_opens=5 status_opens=23 rejected=0 last_flags=0x0 expected=0x0\nPASS: register_denied: 21 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "register_denied",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 23,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "churn"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=101, pending_tid=100, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=4, last_status_proc_tid=101, last_status_pid=101, last_status_tgid=98, last_nspid_count=1, last_nspid_first=101, last_nspid_last=101, slots=2, queue_ok=2, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=12, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=3\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=102, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=102, last_status_pid=102, last_status_tgid=98, last_nspid_count=1, last_nspid_first=102, last_nspid_last=102, slots=3, queue_ok=3, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=2, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=4\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=102, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=102, last_status_pid=102, last_status_tgid=98, last_nspid_count=1, last_nspid_first=102, last_nspid_last=102, slots=3, queue_ok=3, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=2, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=5\nHarmonyOS code publish: backend=signal-rendezvous, batch=3, bytes=6, synchronized_threads=3, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=4, queue_ok=3\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=103, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=103, last_status_pid=103, last_status_tgid=98, last_nspid_count=1, last_nspid_first=103, last_nspid_last=103, slots=3, queue_ok=3, queue_esrch=0, acknowledged=3, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=3, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=7\nHarmonyOS code publish: backend=signal-rendezvous, batch=4, bytes=6, synchronized_threads=3, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=4, queue_ok=3\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=105, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=105, last_status_pid=105, last_status_tgid=98, last_nspid_count=1, last_nspid_first=105, last_nspid_last=105, slots=3, queue_ok=3, queue_esrch=0, acknowledged=2, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=2, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=9\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=105, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=105, last_status_pid=105, last_status_tgid=98, last_nspid_count=1, last_nspid_first=105, last_nspid_last=105, slots=3, queue_ok=3, queue_esrch=0, acknowledged=3, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=3, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=10\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=106, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=106, last_status_pid=106, last_status_tgid=98, last_nspid_count=1, last_nspid_first=106, last_nspid_last=106, slots=3, queue_ok=3, queue_esrch=0, acknowledged=3, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=3, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=11\nHarmonyOS code publish: backend=signal-rendezvous, batch=5, bytes=6, synchronized_threads=3, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=4, queue_ok=3\nHarmonyOS code publish: backend=signal-rendezvous, batch=6, bytes=6, synchronized_threads=3, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=4, queue_ok=3\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=101, pending_tid=100, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=4, last_status_proc_tid=101, last_status_pid=101, last_status_tgid=98, last_nspid_count=1, last_nspid_first=101, last_nspid_last=101, slots=2, queue_ok=2, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=12, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=14\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=109, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=109, last_status_pid=109, last_status_tgid=98, last_nspid_count=1, last_nspid_first=109, last_nspid_last=109, slots=3, queue_ok=3, queue_esrch=0, acknowledged=2, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=2, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=15\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=101, pending_tid=100, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=101, last_status_pid=101, last_status_tgid=98, last_nspid_count=1, last_nspid_first=101, last_nspid_last=101, slots=2, queue_ok=2, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=12, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=16\nHarmonyOS code publish: backend=signal-rendezvous, batch=7, bytes=6, synchronized_threads=4, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=5, queue_ok=4\nHarmonyOS code publish: backend=signal-rendezvous, batch=8, bytes=6, synchronized_threads=3, complete, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, namespace_index=0, namespace_levels=1, task_count=4, queue_ok=3\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=111, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=111, last_status_pid=111, last_status_tgid=98, last_nspid_count=1, last_nspid_first=111, last_nspid_last=111, slots=3, queue_ok=3, queue_esrch=0, acknowledged=3, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=3, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=19\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=111, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=111, last_status_pid=111, last_status_tgid=98, last_nspid_count=1, last_nspid_first=111, last_nspid_last=111, slots=3, queue_ok=3, queue_esrch=0, acknowledged=3, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=3, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=20\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=101, pending_tid=100, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=101, last_status_pid=101, last_status_tgid=98, last_nspid_count=1, last_nspid_first=101, last_nspid_last=101, slots=2, queue_ok=2, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=12, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=21\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=112, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=112, last_status_pid=112, last_status_tgid=98, last_nspid_count=1, last_nspid_first=112, last_nspid_last=112, slots=3, queue_ok=3, queue_esrch=0, acknowledged=2, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=2, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=22\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=112, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=112, last_status_pid=112, last_status_tgid=98, last_nspid_count=1, last_nspid_first=112, last_nspid_last=112, slots=3, queue_ok=3, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=2, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=23\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=101, pending_tid=100, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=4, last_status_proc_tid=101, last_status_pid=101, last_status_tgid=98, last_nspid_count=1, last_nspid_first=101, last_nspid_last=101, slots=2, queue_ok=2, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=12, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=24\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=113, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=113, last_status_pid=113, last_status_tgid=98, last_nspid_count=1, last_nspid_first=113, last_nspid_last=113, slots=3, queue_ok=3, queue_esrch=0, acknowledged=1, Threads=0, unacked_slots=2, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=25\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=100, pending_tid=99, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=4, last_status_proc_tid=100, last_status_pid=100, last_status_tgid=98, last_nspid_count=1, last_nspid_first=100, last_nspid_last=100, slots=1, queue_ok=1, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=10, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=27\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=100, pending_tid=99, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=4, last_status_proc_tid=100, last_status_pid=100, last_status_tgid=98, last_nspid_count=1, last_nspid_first=100, last_nspid_last=100, slots=1, queue_ok=1, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=10, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=28\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=101, pending_tid=100, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=4, last_status_proc_tid=101, last_status_pid=101, last_status_tgid=98, last_nspid_count=1, last_nspid_first=101, last_nspid_last=101, slots=2, queue_ok=2, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=2, live_pending=0, live_checked_round=0, task_reads=2, status_reads=12, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=29\nHarmonyOS code publish diagnostics: stage=signal.blocked, operation=none, path=none, proc_tid=115, pending_tid=101, proc_pid=98, syscall_pid=98, proc_self_tid=98, syscall_self_tid=98, expected_sender=98, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=1, task_count=5, last_status_proc_tid=115, last_status_pid=115, last_status_tgid=98, last_nspid_count=1, last_nspid_first=115, last_nspid_last=115, slots=3, queue_ok=3, queue_esrch=0, acknowledged=2, Threads=0, unacked_slots=1, live_pending=0, live_checked_round=0, task_reads=2, status_reads=14, handler_entered=2, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=30\ntarget file ABI: task_opens=42 status_opens=259 rejected=0 last_flags=0x0 expected=0x0\nPASS: churn: 81 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "churn",
+      "adapter": {
+        "task_opens": 42,
+        "status_opens": 259,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "logical_handler"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=signal.no-unblocked-application-signal, operation=none, path=none, proc_tid=116, pending_tid=0, proc_pid=116, syscall_pid=116, proc_self_tid=116, syscall_self_tid=116, expected_sender=0, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=0, task_count=1, last_status_proc_tid=116, last_status_pid=116, last_status_tgid=116, last_nspid_count=1, last_nspid_first=116, last_nspid_last=116, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=6, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\ntarget file ABI: task_opens=1 status_opens=3 rejected=0 last_flags=0x0 expected=0x0\nPASS: logical_handler: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "logical_handler",
+      "adapter": {
+        "task_opens": 1,
+        "status_opens": 3,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "probe_execute_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete, proc_pid=117, syscall_pid=117, proc_self_tid=117, syscall_self_tid=117, namespace_index=0, namespace_levels=1, task_count=1, queue_ok=0\ntarget file ABI: task_opens=2 status_opens=7 rejected=0 last_flags=0x0 expected=0x0\nPASS: probe_execute_denied: 9 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "probe_execute_denied",
+      "adapter": {
+        "task_opens": 2,
+        "status_opens": 7,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "probe_file_execute_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete, proc_pid=118, syscall_pid=118, proc_self_tid=118, syscall_self_tid=118, namespace_index=0, namespace_levels=1, task_count=1, queue_ok=0\ntarget file ABI: task_opens=2 status_opens=7 rejected=0 last_flags=0x0 expected=0x0\nPASS: probe_file_execute_denied: 8 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "probe_file_execute_denied",
+      "adapter": {
+        "task_opens": 2,
+        "status_opens": 7,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_namespace"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=100000119, syscall_pid=119, proc_self_tid=100000119, syscall_self_tid=119, namespace_index=1, namespace_levels=2, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=100000119, syscall_pid=119, proc_self_tid=100000119, syscall_self_tid=119, namespace_index=1, namespace_levels=2, task_count=3, queue_ok=2\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=3, bytes=6, synchronized_threads=2, complete, proc_pid=119, syscall_pid=119, proc_self_tid=119, syscall_self_tid=119, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_namespace strategy=2 result=0 elapsed=0.002451 error=none\nproc model: mode=1 entries=15 rewrites=25 queue_requests=4 queue_outer=0 queue_delivered=4 faults=0\ntarget file ABI: task_opens=7 status_opens=35 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_namespace: 32 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_namespace",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 35,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_namespace_thread"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=3, complete, proc_pid=100000122, syscall_pid=122, proc_self_tid=100000123, syscall_self_tid=123, namespace_index=1, namespace_levels=2, task_count=4, queue_ok=3\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=3, complete, proc_pid=100000122, syscall_pid=122, proc_self_tid=100000123, syscall_self_tid=123, namespace_index=1, namespace_levels=2, task_count=4, queue_ok=3\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=3, bytes=6, synchronized_threads=3, complete, proc_pid=122, syscall_pid=122, proc_self_tid=123, syscall_self_tid=123, namespace_index=0, namespace_levels=1, task_count=4, queue_ok=3\nproc result: scenario=proc_namespace_thread strategy=2 result=0 elapsed=0.002742 error=none\nproc model: mode=1 entries=20 rewrites=30 queue_requests=6 queue_outer=0 queue_delivered=6 faults=0\ntarget file ABI: task_opens=7 status_opens=42 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_namespace_thread: 33 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_namespace_thread",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 42,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_same_namespace"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=126, syscall_pid=126, proc_self_tid=126, syscall_self_tid=126, namespace_index=-1, namespace_levels=0, task_count=3, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=126, syscall_pid=126, proc_self_tid=126, syscall_self_tid=126, namespace_index=-1, namespace_levels=0, task_count=3, queue_ok=2\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=3, bytes=6, synchronized_threads=2, complete, proc_pid=126, syscall_pid=126, proc_self_tid=126, syscall_self_tid=126, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_same_namespace strategy=2 result=0 elapsed=0.002473 error=none\nproc model: mode=2 entries=15 rewrites=25 queue_requests=4 queue_outer=0 queue_delivered=4 faults=25\ntarget file ABI: task_opens=7 status_opens=35 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_same_namespace: 33 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_same_namespace",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 35,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_missing_namespace"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=identity.thread-namespace-missing, operation=none, path=none, proc_tid=100000130, pending_tid=0, proc_pid=100000129, syscall_pid=129, proc_self_tid=100000129, syscall_self_tid=129, expected_sender=0, namespace_index=1, namespace_levels=2, namespace_matches=1, rounds=0, task_count=3, last_status_proc_tid=100000130, last_status_pid=100000130, last_status_tgid=100000129, last_nspid_count=0, last_nspid_first=0, last_nspid_last=0, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=8, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=129, syscall_pid=129, proc_self_tid=129, syscall_self_tid=129, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_missing_namespace strategy=0 result=-1 elapsed=0.000595 error=OHOS code publish identity.thread-namespace-missing failed: errno=71 (Protocol error), signal=0, tid=100000130, pending_tid=0, acknowledged=0, Threads=0; code is not published\nproc model: mode=3 entries=3 rewrites=4 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1\ntarget file ABI: task_opens=4 status_opens=19 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_missing_namespace: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_missing_namespace",
+      "adapter": {
+        "task_opens": 4,
+        "status_opens": 19,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "identity.thread-namespace-missing",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "100000130",
+          "pending_tid": "0",
+          "proc_pid": "100000129",
+          "syscall_pid": "129",
+          "proc_self_tid": "100000129",
+          "syscall_self_tid": "129",
+          "expected_sender": "0",
+          "namespace_index": "1",
+          "namespace_levels": "2",
+          "namespace_matches": "1",
+          "rounds": "0",
+          "task_count": "3",
+          "last_status_proc_tid": "100000130",
+          "last_status_pid": "100000130",
+          "last_status_tgid": "100000129",
+          "last_nspid_count": "0",
+          "last_nspid_first": "0",
+          "last_nspid_last": "0",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "0",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "0",
+          "task_reads": "2",
+          "status_reads": "8",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_bad_tgid"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=identity.thread, operation=none, path=none, proc_tid=100000133, pending_tid=0, proc_pid=100000132, syscall_pid=132, proc_self_tid=100000132, syscall_self_tid=132, expected_sender=0, namespace_index=1, namespace_levels=2, namespace_matches=1, rounds=0, task_count=3, last_status_proc_tid=100000133, last_status_pid=100000133, last_status_tgid=100000133, last_nspid_count=2, last_nspid_first=100000133, last_nspid_last=133, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=8, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=132, syscall_pid=132, proc_self_tid=132, syscall_self_tid=132, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_bad_tgid strategy=0 result=-1 elapsed=0.000711 error=OHOS code publish identity.thread failed: errno=71 (Protocol error), signal=0, tid=100000133, pending_tid=0, acknowledged=0, Threads=0; code is not published\nproc model: mode=4 entries=3 rewrites=4 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1\ntarget file ABI: task_opens=4 status_opens=19 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_bad_tgid: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_bad_tgid",
+      "adapter": {
+        "task_opens": 4,
+        "status_opens": 19,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "identity.thread",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "100000133",
+          "pending_tid": "0",
+          "proc_pid": "100000132",
+          "syscall_pid": "132",
+          "proc_self_tid": "100000132",
+          "syscall_self_tid": "132",
+          "expected_sender": "0",
+          "namespace_index": "1",
+          "namespace_levels": "2",
+          "namespace_matches": "1",
+          "rounds": "0",
+          "task_count": "3",
+          "last_status_proc_tid": "100000133",
+          "last_status_pid": "100000133",
+          "last_status_tgid": "100000133",
+          "last_nspid_count": "2",
+          "last_nspid_first": "100000133",
+          "last_nspid_last": "133",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "0",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "0",
+          "task_reads": "2",
+          "status_reads": "8",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_bad_namespace_head"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=identity.namespace-base, operation=none, path=none, proc_tid=100000136, pending_tid=0, proc_pid=100000135, syscall_pid=135, proc_self_tid=100000135, syscall_self_tid=135, expected_sender=0, namespace_index=1, namespace_levels=2, namespace_matches=1, rounds=0, task_count=3, last_status_proc_tid=100000136, last_status_pid=100000136, last_status_tgid=100000135, last_nspid_count=2, last_nspid_first=100000137, last_nspid_last=136, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=8, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=135, syscall_pid=135, proc_self_tid=135, syscall_self_tid=135, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_bad_namespace_head strategy=0 result=-1 elapsed=0.011896 error=OHOS code publish identity.namespace-base failed: errno=71 (Protocol error), signal=0, tid=100000136, pending_tid=0, acknowledged=0, Threads=0; code is not published\nproc model: mode=5 entries=3 rewrites=4 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1\ntarget file ABI: task_opens=4 status_opens=19 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_bad_namespace_head: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_bad_namespace_head",
+      "adapter": {
+        "task_opens": 4,
+        "status_opens": 19,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "identity.namespace-base",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "100000136",
+          "pending_tid": "0",
+          "proc_pid": "100000135",
+          "syscall_pid": "135",
+          "proc_self_tid": "100000135",
+          "syscall_self_tid": "135",
+          "expected_sender": "0",
+          "namespace_index": "1",
+          "namespace_levels": "2",
+          "namespace_matches": "1",
+          "rounds": "0",
+          "task_count": "3",
+          "last_status_proc_tid": "100000136",
+          "last_status_pid": "100000136",
+          "last_status_tgid": "100000135",
+          "last_nspid_count": "2",
+          "last_nspid_first": "100000137",
+          "last_nspid_last": "136",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "0",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "0",
+          "task_reads": "2",
+          "status_reads": "8",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_bad_namespace_depth"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=identity.namespace-depth, operation=none, path=none, proc_tid=100000139, pending_tid=0, proc_pid=100000138, syscall_pid=138, proc_self_tid=100000138, syscall_self_tid=138, expected_sender=0, namespace_index=1, namespace_levels=2, namespace_matches=1, rounds=0, task_count=3, last_status_proc_tid=100000139, last_status_pid=100000139, last_status_tgid=100000138, last_nspid_count=1, last_nspid_first=100000139, last_nspid_last=100000139, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=8, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=138, syscall_pid=138, proc_self_tid=138, syscall_self_tid=138, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_bad_namespace_depth strategy=0 result=-1 elapsed=0.000603 error=OHOS code publish identity.namespace-depth failed: errno=71 (Protocol error), signal=0, tid=100000139, pending_tid=0, acknowledged=0, Threads=0; code is not published\nproc model: mode=6 entries=3 rewrites=4 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1\ntarget file ABI: task_opens=4 status_opens=19 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_bad_namespace_depth: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_bad_namespace_depth",
+      "adapter": {
+        "task_opens": 4,
+        "status_opens": 19,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "identity.namespace-depth",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "100000139",
+          "pending_tid": "0",
+          "proc_pid": "100000138",
+          "syscall_pid": "138",
+          "proc_self_tid": "100000138",
+          "syscall_self_tid": "138",
+          "expected_sender": "0",
+          "namespace_index": "1",
+          "namespace_levels": "2",
+          "namespace_matches": "1",
+          "rounds": "0",
+          "task_count": "3",
+          "last_status_proc_tid": "100000139",
+          "last_status_pid": "100000139",
+          "last_status_tgid": "100000138",
+          "last_nspid_count": "1",
+          "last_nspid_first": "100000139",
+          "last_nspid_last": "100000139",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "0",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "0",
+          "task_reads": "2",
+          "status_reads": "8",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_ambiguous_namespace"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=identity.namespace-ambiguous, operation=none, path=none, proc_tid=0, pending_tid=0, proc_pid=100000141, syscall_pid=141, proc_self_tid=0, syscall_self_tid=141, expected_sender=0, namespace_index=-1, namespace_levels=3, namespace_matches=2, rounds=0, task_count=0, last_status_proc_tid=0, last_status_pid=100000141, last_status_tgid=100000141, last_nspid_count=3, last_nspid_first=100000141, last_nspid_last=141, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=2, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=141, syscall_pid=141, proc_self_tid=141, syscall_self_tid=141, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_ambiguous_namespace strategy=0 result=-1 elapsed=0.000476 error=OHOS code publish identity.namespace-ambiguous failed: errno=71 (Protocol error), signal=0, tid=0, pending_tid=0, acknowledged=0, Threads=0; code is not published\nproc model: mode=7 entries=0 rewrites=1 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1\ntarget file ABI: task_opens=3 status_opens=16 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_ambiguous_namespace: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_ambiguous_namespace",
+      "adapter": {
+        "task_opens": 3,
+        "status_opens": 16,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "identity.namespace-ambiguous",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "0",
+          "pending_tid": "0",
+          "proc_pid": "100000141",
+          "syscall_pid": "141",
+          "proc_self_tid": "0",
+          "syscall_self_tid": "141",
+          "expected_sender": "0",
+          "namespace_index": "-1",
+          "namespace_levels": "3",
+          "namespace_matches": "2",
+          "rounds": "0",
+          "task_count": "0",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "100000141",
+          "last_status_tgid": "100000141",
+          "last_nspid_count": "3",
+          "last_nspid_first": "100000141",
+          "last_nspid_last": "141",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "0",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "0",
+          "task_reads": "0",
+          "status_reads": "2",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_bad_thread_self"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=identity.thread-self, operation=status.identity, path=/proc/thread-self/status, proc_tid=100000144, pending_tid=0, proc_pid=100000144, syscall_pid=144, proc_self_tid=100000144, syscall_self_tid=144, expected_sender=0, namespace_index=1, namespace_levels=2, namespace_matches=1, rounds=0, task_count=0, last_status_proc_tid=-1, last_status_pid=100000144, last_status_tgid=100000144, last_nspid_count=2, last_nspid_first=100000144, last_nspid_last=145, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=0, status_reads=4, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=144, syscall_pid=144, proc_self_tid=144, syscall_self_tid=144, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_bad_thread_self strategy=0 result=-1 elapsed=0.000374 error=OHOS code publish identity.thread-self failed: path=/proc/thread-self/status, open_flags=0x80000, errno=71 (Protocol error), signal=0, tid=144, pending_tid=0, acknowledged=0, Threads=0; code is not published\nproc model: mode=8 entries=0 rewrites=2 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1\ntarget file ABI: task_opens=3 status_opens=17 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_bad_thread_self: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_bad_thread_self",
+      "adapter": {
+        "task_opens": 3,
+        "status_opens": 17,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "identity.thread-self",
+          "operation": "status.identity",
+          "path": "/proc/thread-self/status",
+          "proc_tid": "100000144",
+          "pending_tid": "0",
+          "proc_pid": "100000144",
+          "syscall_pid": "144",
+          "proc_self_tid": "100000144",
+          "syscall_self_tid": "144",
+          "expected_sender": "0",
+          "namespace_index": "1",
+          "namespace_levels": "2",
+          "namespace_matches": "1",
+          "rounds": "0",
+          "task_count": "0",
+          "last_status_proc_tid": "-1",
+          "last_status_pid": "100000144",
+          "last_status_tgid": "100000144",
+          "last_nspid_count": "2",
+          "last_nspid_first": "100000144",
+          "last_nspid_last": "145",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "0",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "0",
+          "task_reads": "0",
+          "status_reads": "4",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_duplicate_tid"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=identity.duplicate-tid, operation=none, path=none, proc_tid=100000149, pending_tid=0, proc_pid=100000147, syscall_pid=147, proc_self_tid=100000147, syscall_self_tid=147, expected_sender=0, namespace_index=1, namespace_levels=2, namespace_matches=1, rounds=0, task_count=3, last_status_proc_tid=100000149, last_status_pid=100000149, last_status_tgid=100000147, last_nspid_count=2, last_nspid_first=100000149, last_nspid_last=148, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=0, unacked_slots=0, live_pending=0, live_checked_round=0, task_reads=2, status_reads=10, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=147, syscall_pid=147, proc_self_tid=147, syscall_self_tid=147, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_duplicate_tid strategy=0 result=-1 elapsed=0.000987 error=OHOS code publish identity.duplicate-tid failed: errno=71 (Protocol error), signal=0, tid=148, pending_tid=0, acknowledged=0, Threads=0; code is not published\nproc model: mode=9 entries=3 rewrites=5 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1\ntarget file ABI: task_opens=4 status_opens=20 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_duplicate_tid: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_duplicate_tid",
+      "adapter": {
+        "task_opens": 4,
+        "status_opens": 20,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "identity.duplicate-tid",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "100000149",
+          "pending_tid": "0",
+          "proc_pid": "100000147",
+          "syscall_pid": "147",
+          "proc_self_tid": "100000147",
+          "syscall_self_tid": "147",
+          "expected_sender": "0",
+          "namespace_index": "1",
+          "namespace_levels": "2",
+          "namespace_matches": "1",
+          "rounds": "0",
+          "task_count": "3",
+          "last_status_proc_tid": "100000149",
+          "last_status_pid": "100000149",
+          "last_status_tgid": "100000147",
+          "last_nspid_count": "2",
+          "last_nspid_first": "100000149",
+          "last_nspid_last": "148",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "0",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "0",
+          "task_reads": "2",
+          "status_reads": "10",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "0"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_disappearing_entry"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=100000150, syscall_pid=150, proc_self_tid=100000150, syscall_self_tid=150, namespace_index=1, namespace_levels=2, task_count=4, queue_ok=2\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete, proc_pid=100000150, syscall_pid=150, proc_self_tid=100000150, syscall_self_tid=150, namespace_index=1, namespace_levels=2, task_count=4, queue_ok=2\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=3, bytes=6, synchronized_threads=2, complete, proc_pid=150, syscall_pid=150, proc_self_tid=150, syscall_self_tid=150, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_disappearing_entry strategy=2 result=0 elapsed=0.001985 error=none\nproc model: mode=10 entries=15 rewrites=25 queue_requests=4 queue_outer=0 queue_delivered=4 faults=4\ntarget file ABI: task_opens=7 status_opens=39 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_disappearing_entry: 33 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_disappearing_entry",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 39,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": false,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_self_only"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=153, pending_tid=0, proc_pid=153, syscall_pid=153, proc_self_tid=153, syscall_self_tid=153, expected_sender=153, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=827, task_count=1, last_status_proc_tid=0, last_status_pid=153, last_status_tgid=153, last_nspid_count=1, last_nspid_first=153, last_nspid_last=153, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=0, live_pending=0, live_checked_round=827, task_reads=1654, status_reads=3312, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=153, syscall_pid=153, proc_self_tid=153, syscall_self_tid=153, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_self_only strategy=2 result=-1 elapsed=1.001672 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=0, pending_tid=0, acknowledged=0, Threads=3; code is not published\nproc model: mode=11 entries=828 rewrites=1659 queue_requests=0 queue_outer=0 queue_delivered=0 faults=1656\ntarget file ABI: task_opens=830 status_opens=1669 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_self_only: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_self_only",
+      "adapter": {
+        "task_opens": 830,
+        "status_opens": 1669,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "rendezvous.timeout",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "153",
+          "pending_tid": "0",
+          "proc_pid": "153",
+          "syscall_pid": "153",
+          "proc_self_tid": "153",
+          "syscall_self_tid": "153",
+          "expected_sender": "153",
+          "namespace_index": "0",
+          "namespace_levels": "1",
+          "namespace_matches": "1",
+          "rounds": "827",
+          "task_count": "1",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "153",
+          "last_status_tgid": "153",
+          "last_nspid_count": "1",
+          "last_nspid_first": "153",
+          "last_nspid_last": "153",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "3",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "827",
+          "task_reads": "1654",
+          "status_reads": "3312",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_empty"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=156, pending_tid=0, proc_pid=156, syscall_pid=156, proc_self_tid=156, syscall_self_tid=156, expected_sender=156, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=861, task_count=0, last_status_proc_tid=0, last_status_pid=156, last_status_tgid=156, last_nspid_count=1, last_nspid_first=156, last_nspid_last=156, slots=0, queue_ok=0, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=0, live_pending=0, live_checked_round=861, task_reads=861, status_reads=1726, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=156, syscall_pid=156, proc_self_tid=156, syscall_self_tid=156, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_empty strategy=2 result=-1 elapsed=1.001669 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=0, pending_tid=0, acknowledged=0, Threads=3; code is not published\nproc model: mode=12 entries=0 rewrites=865 queue_requests=0 queue_outer=0 queue_delivered=0 faults=862\ntarget file ABI: task_opens=864 status_opens=875 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_empty: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_empty",
+      "adapter": {
+        "task_opens": 864,
+        "status_opens": 875,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "rendezvous.timeout",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "156",
+          "pending_tid": "0",
+          "proc_pid": "156",
+          "syscall_pid": "156",
+          "proc_self_tid": "156",
+          "syscall_self_tid": "156",
+          "expected_sender": "156",
+          "namespace_index": "0",
+          "namespace_levels": "1",
+          "namespace_matches": "1",
+          "rounds": "861",
+          "task_count": "0",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "156",
+          "last_status_tgid": "156",
+          "last_nspid_count": "1",
+          "last_nspid_first": "156",
+          "last_nspid_last": "156",
+          "slots": "0",
+          "queue_ok": "0",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "3",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "861",
+          "task_reads": "861",
+          "status_reads": "1726",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_partial"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=160, pending_tid=0, proc_pid=159, syscall_pid=159, proc_self_tid=159, syscall_self_tid=159, expected_sender=159, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=836, task_count=2, last_status_proc_tid=0, last_status_pid=159, last_status_tgid=159, last_nspid_count=1, last_nspid_first=159, last_nspid_last=159, slots=1, queue_ok=1, queue_esrch=0, acknowledged=1, Threads=3, unacked_slots=0, live_pending=0, live_checked_round=836, task_reads=1672, status_reads=5020, handler_entered=1, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=159, syscall_pid=159, proc_self_tid=159, syscall_self_tid=159, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_partial strategy=2 result=-1 elapsed=1.001922 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=0, pending_tid=0, acknowledged=1, Threads=3; code is not published\nproc model: mode=13 entries=1674 rewrites=2514 queue_requests=1 queue_outer=0 queue_delivered=1 faults=837\ntarget file ABI: task_opens=839 status_opens=2524 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_partial: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_partial",
+      "adapter": {
+        "task_opens": 839,
+        "status_opens": 2524,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "rendezvous.timeout",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "160",
+          "pending_tid": "0",
+          "proc_pid": "159",
+          "syscall_pid": "159",
+          "proc_self_tid": "159",
+          "syscall_self_tid": "159",
+          "expected_sender": "159",
+          "namespace_index": "0",
+          "namespace_levels": "1",
+          "namespace_matches": "1",
+          "rounds": "836",
+          "task_count": "2",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "159",
+          "last_status_tgid": "159",
+          "last_nspid_count": "1",
+          "last_nspid_first": "159",
+          "last_nspid_last": "159",
+          "slots": "1",
+          "queue_ok": "1",
+          "queue_esrch": "0",
+          "acknowledged": "1",
+          "Threads": "3",
+          "unacked_slots": "0",
+          "live_pending": "0",
+          "live_checked_round": "836",
+          "task_reads": "1672",
+          "status_reads": "5020",
+          "handler_entered": "1",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_drop_delivery"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=164, pending_tid=164, proc_pid=162, syscall_pid=162, proc_self_tid=162, syscall_self_tid=162, expected_sender=162, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=772, task_count=3, last_status_proc_tid=0, last_status_pid=162, last_status_tgid=162, last_nspid_count=1, last_nspid_first=162, last_nspid_last=162, slots=2, queue_ok=2, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=2, live_pending=2, live_checked_round=772, task_reads=1544, status_reads=6180, handler_entered=0, handler_rejected=0, reject_reason=none, reject_tid=0, reject_signo=0, reject_code=0, reject_pid=0, reject_token=0, reject_epoch=0, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=162, syscall_pid=162, proc_self_tid=162, syscall_self_tid=162, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_drop_delivery strategy=2 result=-1 elapsed=1.002055 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=164, pending_tid=164, acknowledged=0, Threads=3; code is not published\nproc model: mode=14 entries=2319 rewrites=3095 queue_requests=2 queue_outer=0 queue_delivered=0 faults=2\ntarget file ABI: task_opens=775 status_opens=3105 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_drop_delivery: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_drop_delivery",
+      "adapter": {
+        "task_opens": 775,
+        "status_opens": 3105,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "rendezvous.timeout",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "164",
+          "pending_tid": "164",
+          "proc_pid": "162",
+          "syscall_pid": "162",
+          "proc_self_tid": "162",
+          "syscall_self_tid": "162",
+          "expected_sender": "162",
+          "namespace_index": "0",
+          "namespace_levels": "1",
+          "namespace_matches": "1",
+          "rounds": "772",
+          "task_count": "3",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "162",
+          "last_status_tgid": "162",
+          "last_nspid_count": "1",
+          "last_nspid_first": "162",
+          "last_nspid_last": "162",
+          "slots": "2",
+          "queue_ok": "2",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "3",
+          "unacked_slots": "2",
+          "live_pending": "2",
+          "live_checked_round": "772",
+          "task_reads": "1544",
+          "status_reads": "6180",
+          "handler_entered": "0",
+          "handler_rejected": "0",
+          "reject_reason": "none",
+          "reject_tid": "0",
+          "reject_signo": "0",
+          "reject_code": "0",
+          "reject_pid": "0",
+          "reject_token": "0",
+          "reject_epoch": "0",
+          "epoch": "1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_reject_pid"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=167, pending_tid=167, proc_pid=165, syscall_pid=165, proc_self_tid=165, syscall_self_tid=165, expected_sender=165, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=829, task_count=3, last_status_proc_tid=0, last_status_pid=165, last_status_tgid=165, last_nspid_count=1, last_nspid_first=165, last_nspid_last=165, slots=2, queue_ok=2, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=2, live_pending=2, live_checked_round=829, task_reads=1658, status_reads=6636, handler_entered=2, handler_rejected=2, reject_reason=sender, reject_tid=166, reject_signo=64, reject_code=-1, reject_pid=166, reject_token=0x1000, reject_epoch=1, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=165, syscall_pid=165, proc_self_tid=165, syscall_self_tid=165, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_reject_pid strategy=2 result=-1 elapsed=1.001210 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=167, pending_tid=167, acknowledged=0, Threads=3; code is not published\nproc model: mode=15 entries=2490 rewrites=3323 queue_requests=2 queue_outer=0 queue_delivered=2 faults=2\ntarget file ABI: task_opens=832 status_opens=3333 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_reject_pid: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_reject_pid",
+      "adapter": {
+        "task_opens": 832,
+        "status_opens": 3333,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "rendezvous.timeout",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "167",
+          "pending_tid": "167",
+          "proc_pid": "165",
+          "syscall_pid": "165",
+          "proc_self_tid": "165",
+          "syscall_self_tid": "165",
+          "expected_sender": "165",
+          "namespace_index": "0",
+          "namespace_levels": "1",
+          "namespace_matches": "1",
+          "rounds": "829",
+          "task_count": "3",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "165",
+          "last_status_tgid": "165",
+          "last_nspid_count": "1",
+          "last_nspid_first": "165",
+          "last_nspid_last": "165",
+          "slots": "2",
+          "queue_ok": "2",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "3",
+          "unacked_slots": "2",
+          "live_pending": "2",
+          "live_checked_round": "829",
+          "task_reads": "1658",
+          "status_reads": "6636",
+          "handler_entered": "2",
+          "handler_rejected": "2",
+          "reject_reason": "sender",
+          "reject_tid": "166",
+          "reject_signo": "64",
+          "reject_code": "-1",
+          "reject_pid": "166",
+          "reject_token": "0x1000",
+          "reject_epoch": "1",
+          "epoch": "1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_reject_code"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=170, pending_tid=170, proc_pid=168, syscall_pid=168, proc_self_tid=168, syscall_self_tid=168, expected_sender=168, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=842, task_count=3, last_status_proc_tid=0, last_status_pid=168, last_status_tgid=168, last_nspid_count=1, last_nspid_first=168, last_nspid_last=168, slots=2, queue_ok=2, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=2, live_pending=2, live_checked_round=842, task_reads=1684, status_reads=6740, handler_entered=2, handler_rejected=2, reject_reason=code, reject_tid=169, reject_signo=64, reject_code=-3, reject_pid=168, reject_token=0x1000, reject_epoch=1, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=168, syscall_pid=168, proc_self_tid=168, syscall_self_tid=168, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_reject_code strategy=2 result=-1 elapsed=1.000765 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=170, pending_tid=170, acknowledged=0, Threads=3; code is not published\nproc model: mode=16 entries=2529 rewrites=3375 queue_requests=2 queue_outer=0 queue_delivered=2 faults=2\ntarget file ABI: task_opens=845 status_opens=3385 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_reject_code: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_reject_code",
+      "adapter": {
+        "task_opens": 845,
+        "status_opens": 3385,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "rendezvous.timeout",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "170",
+          "pending_tid": "170",
+          "proc_pid": "168",
+          "syscall_pid": "168",
+          "proc_self_tid": "168",
+          "syscall_self_tid": "168",
+          "expected_sender": "168",
+          "namespace_index": "0",
+          "namespace_levels": "1",
+          "namespace_matches": "1",
+          "rounds": "842",
+          "task_count": "3",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "168",
+          "last_status_tgid": "168",
+          "last_nspid_count": "1",
+          "last_nspid_first": "168",
+          "last_nspid_last": "168",
+          "slots": "2",
+          "queue_ok": "2",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "3",
+          "unacked_slots": "2",
+          "live_pending": "2",
+          "live_checked_round": "842",
+          "task_reads": "1684",
+          "status_reads": "6740",
+          "handler_entered": "2",
+          "handler_rejected": "2",
+          "reject_reason": "code",
+          "reject_tid": "169",
+          "reject_signo": "64",
+          "reject_code": "-3",
+          "reject_pid": "168",
+          "reject_token": "0x1000",
+          "reject_epoch": "1",
+          "epoch": "1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous",
+        "proc_reject_token"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish diagnostics: stage=rendezvous.timeout, operation=none, path=none, proc_tid=173, pending_tid=173, proc_pid=171, syscall_pid=171, proc_self_tid=171, syscall_self_tid=171, expected_sender=171, namespace_index=0, namespace_levels=1, namespace_matches=1, rounds=770, task_count=3, last_status_proc_tid=0, last_status_pid=171, last_status_tgid=171, last_nspid_count=1, last_nspid_first=171, last_nspid_last=171, slots=2, queue_ok=2, queue_esrch=0, acknowledged=0, Threads=3, unacked_slots=2, live_pending=2, live_checked_round=770, task_reads=1540, status_reads=6164, handler_entered=2, handler_rejected=2, reject_reason=token, reject_tid=172, reject_signo=64, reject_code=-1, reject_pid=171, reject_token=0x8000000000001000, reject_epoch=1, epoch=1\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete, proc_pid=171, syscall_pid=171, proc_self_tid=171, syscall_self_tid=171, namespace_index=0, namespace_levels=1, task_count=3, queue_ok=2\nproc result: scenario=proc_reject_token strategy=2 result=-1 elapsed=1.002183 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=173, pending_tid=173, acknowledged=0, Threads=3; code is not published\nproc model: mode=17 entries=2313 rewrites=3087 queue_requests=2 queue_outer=0 queue_delivered=2 faults=2\ntarget file ABI: task_opens=773 status_opens=3097 rejected=0 last_flags=0x0 expected=0x0\nPASS: proc_reject_token: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "proc_reject_token",
+      "adapter": {
+        "task_opens": 773,
+        "status_opens": 3097,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "diagnostic": {
+        "required": true,
+        "passed": true,
+        "fields": {
+          "stage": "rendezvous.timeout",
+          "operation": "none",
+          "path": "none",
+          "proc_tid": "173",
+          "pending_tid": "173",
+          "proc_pid": "171",
+          "syscall_pid": "171",
+          "proc_self_tid": "171",
+          "syscall_self_tid": "171",
+          "expected_sender": "171",
+          "namespace_index": "0",
+          "namespace_levels": "1",
+          "namespace_matches": "1",
+          "rounds": "770",
+          "task_count": "3",
+          "last_status_proc_tid": "0",
+          "last_status_pid": "171",
+          "last_status_tgid": "171",
+          "last_nspid_count": "1",
+          "last_nspid_first": "171",
+          "last_nspid_last": "171",
+          "slots": "2",
+          "queue_ok": "2",
+          "queue_esrch": "0",
+          "acknowledged": "0",
+          "Threads": "3",
+          "unacked_slots": "2",
+          "live_pending": "2",
+          "live_checked_round": "770",
+          "task_reads": "1540",
+          "status_reads": "6164",
+          "handler_entered": "2",
+          "handler_rejected": "2",
+          "reject_reason": "token",
+          "reject_tid": "172",
+          "reject_signo": "64",
+          "reject_code": "-1",
+          "reject_pid": "171",
+          "reject_token": "0x8000000000001000",
+          "reject_epoch": "1",
+          "epoch": "1"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "sources": {
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123",
+    "tests/harmony_publish_rendezvous.c": "b9300df28649ba82425a1ee77ab80bac206e945f128b57121666159cf7e61a0c",
+    "src/common/platform/vm.c": "a9c52e72600520335ce7b1b01d2a6a45a92b2569b1b7a7b08f91d1459aa71f52",
+    "src/common/utilities/base.c": "31f21cc30ead2f1dfd0a5aa03563db3d4f70c0d60ea8589d673baf1ecf72a351",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+    "tests/harmony_file_abi_adapter.h": "f4654d593dbfd6960a14e0d9f9f52cd66778da6bfbd44ffcb60b141550364f35",
+    "tests/harmony_file_abi.py": "1755c879cce692f8cd09d77a355cae615abdeae34ea0198ecfc59c3189498036",
+    "tests/harmony_publish_rendezvous.py": "6560333d91b9b18cba7a99276ad3b652f43b5d3c49bcae83c5a3d6c8035b3e06"
+  },
+  "sdk_metadata": {
+    "apiVersion": "26",
+    "displayName": "Native",
+    "meta": {
+      "metaVersion": "3.0.2"
+    },
+    "path": "native",
+    "platformVersion": "26.0.0",
+    "releaseType": "Release",
+    "version": "26.0.0.105"
+  },
+  "sdk_header_sha256": {
+    "fcntl.h": "ea90e0d85136139de418021cba80f51195bee20bbbf899811af35a36d5947c5d",
+    "aarch64-linux-ohos/bits/fcntl.h": "66c37030b995805fb951315d3b0935d5fb6d0c3e1ddcf651ddf42c6e418b61b7",
+    "aarch64-linux-ohos/bits/dirent.h": "a1c1ccd32905b6304606802aea2a417a22be848ae2a219dff3e0315d2f6aa8b5"
+  },
+  "preprocess": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/bin/clang",
+      "--target=aarch64-linux-ohos",
+      "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+      "-E",
+      "-P",
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/target_flags.c"
+    ],
+    "exit": 0
+  },
+  "target_flags": {
+    "O_RDONLY": 0,
+    "O_WRONLY": 1,
+    "O_RDWR": 2,
+    "O_ACCMODE": 2097155,
+    "O_CREAT": 64,
+    "O_EXCL": 128,
+    "O_NOCTTY": 256,
+    "O_TRUNC": 512,
+    "O_APPEND": 1024,
+    "O_NONBLOCK": 2048,
+    "O_DSYNC": 4096,
+    "O_ASYNC": 8192,
+    "O_DIRECT": 65536,
+    "O_LARGEFILE": 131072,
+    "O_DIRECTORY": 16384,
+    "O_NOFOLLOW": 32768,
+    "O_CLOEXEC": 524288,
+    "O_SYNC": 1052672,
+    "O_PATH": 2097152,
+    "O_TMPFILE": 4210688,
+    "O_NOATIME": 262144,
+    "AT_FDCWD": -100
+  },
+  "target_flag_expressions": {
+    "O_RDONLY": "00",
+    "O_WRONLY": "01",
+    "O_RDWR": "02",
+    "O_ACCMODE": "(03|010000000)",
+    "O_CREAT": "0100",
+    "O_EXCL": "0200",
+    "O_NOCTTY": "0400",
+    "O_TRUNC": "01000",
+    "O_APPEND": "02000",
+    "O_NONBLOCK": "04000",
+    "O_DSYNC": "010000",
+    "O_ASYNC": "020000",
+    "O_DIRECT": "0200000",
+    "O_LARGEFILE": "0400000",
+    "O_DIRECTORY": "040000",
+    "O_NOFOLLOW": "0100000",
+    "O_CLOEXEC": "02000000",
+    "O_SYNC": "04010000",
+    "O_PATH": "010000000",
+    "O_TMPFILE": "020040000",
+    "O_NOATIME": "01000000",
+    "AT_FDCWD": "(-100)"
+  },
+  "target_layout_compile": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/bin/clang",
+      "--target=aarch64-linux-ohos",
+      "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+      "-std=gnu2x",
+      "-O1",
+      "-Isrc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-constant-logical-operand",
+      "-c",
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/target_layout.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/target_layout.o"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "baseline_sha256": "53240cce1dd074f5daa0f8e7518bb671e09268f2731281ce9804590becf124f8",
+  "baseline_compile": {
+    "steps": [
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "tests/harmony_publish_rendezvous.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/0_harmony_publish_rendezvous.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/platform/vm.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/1_vm.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/utilities/base.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/2_base.o"
+        ],
+        "exit": 0,
+        "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/3_code_memory_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline_code_publish_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/4_baseline_code_publish_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-fsanitize=address,undefined",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/0_harmony_publish_rendezvous.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/1_vm.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/2_base.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/3_code_memory_ohos.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline-objects/4_baseline_code_publish_ohos.o",
+          "-Wl,--gc-sections",
+          "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap,--wrap=mprotect",
+          "-pthread",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline"
+        ],
+        "exit": 0,
+        "output": ""
+      }
+    ],
+    "exit": 0,
+    "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  },
+  "negative_baseline": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/baseline",
+      "normal"
+    ],
+    "exit": 1,
+    "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0\nFAIL: capability mask selects the correct publication strategy\nprepare: OHOS code publish task.open failed: errno=22 (Invalid argument), signal=0, tid=0, acknowledged=0, Threads=0; code is not published\ntarget file ABI: task_opens=0 status_opens=0 rejected=1 last_flags=0x90000 expected=0x84000\n",
+    "adapter": {
+      "task_opens": 0,
+      "status_opens": 0,
+      "rejected": 1,
+      "last_flags": 589824,
+      "expected_flags": 540672
+    },
+    "expected_failure": true
+  },
+  "fixed_compile": {
+    "steps": [
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "tests/harmony_publish_rendezvous.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/0_harmony_publish_rendezvous.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/platform/vm.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/1_vm.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/utilities/base.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/2_base.o"
+        ],
+        "exit": 0,
+        "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/3_code_memory_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/cpu/recompiler/loader/code_publish_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/4_code_publish_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-fsanitize=address,undefined",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/0_harmony_publish_rendezvous.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/1_vm.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/2_base.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/3_code_memory_ohos.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous-objects/4_code_publish_ohos.o",
+          "-Wl,--gc-sections",
+          "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap,--wrap=mprotect",
+          "-pthread",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.7/rendezvous"
+        ],
+        "exit": 0,
+        "output": ""
+      }
+    ],
+    "exit": 0,
+    "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  }
+}

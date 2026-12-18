@@ -1,0 +1,254 @@
+
+/workspace/scratch/2bcebaed64a4/release011/ScarletNX-Harmony-0.1.11-DevEco/entry/libs/arm64-v8a/libmain.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000002562db0 <snx_ohos_code_publish_probe>:
+ 2562db0:      	sub	sp, sp, #400
+ 2562db4:      	stp	x29, x30, [sp, #304]
+ 2562db8:      	str	x28, [sp, #320]
+ 2562dbc:      	stp	x26, x25, [sp, #336]
+ 2562dc0:      	stp	x24, x23, [sp, #352]
+ 2562dc4:      	stp	x22, x21, [sp, #368]
+ 2562dc8:      	stp	x20, x19, [sp, #384]
+ 2562dcc:      	add	x29, sp, #304
+ 2562dd0:      	adrp	x8, 0x393a000 <snx_xelf_write+0x11dc>
+ 2562dd4:      	mov	x19, x1
+ 2562dd8:      	mov	x20, x0
+ 2562ddc:      	ldr	x8, [x8, #3152]
+ 2562de0:      	ldr	x8, [x8]
+ 2562de4:      	stur	x8, [x29, #-8]
+ 2562de8:      	bl	0x2561610 <snx_ohos_code_publish_prepare>
+ 2562dec:      	cbz	w0, 0x2562e9c <snx_ohos_code_publish_probe+0xec>
+ 2562df0:      	movi	v0.2d, #0000000000000000
+ 2562df4:      	mov	w23, w0
+ 2562df8:      	mov	w0, #30
+ 2562dfc:      	str	xzr, [sp, #288]
+ 2562e00:      	stp	q0, q0, [sp]
+ 2562e04:      	stp	q0, q0, [sp, #32]
+ 2562e08:      	stp	q0, q0, [sp, #64]
+ 2562e0c:      	stp	q0, q0, [sp, #96]
+ 2562e10:      	stp	q0, q0, [sp, #128]
+ 2562e14:      	stp	q0, q0, [sp, #160]
+ 2562e18:      	stp	q0, q0, [sp, #192]
+ 2562e1c:      	stp	q0, q0, [sp, #224]
+ 2562e20:      	stp	q0, q0, [sp, #256]
+ 2562e24:      	bl	0x38074b0 <sysconf@plt>
+ 2562e28:      	cmp	x0, #1
+ 2562e2c:      	b.lt	0x2562e6c <snx_ohos_code_publish_probe+0xbc>
+ 2562e30:      	mov	x21, x0
+ 2562e34:      	mov	x0, xzr
+ 2562e38:      	mov	w2, wzr
+ 2562e3c:      	mov	x1, x21
+ 2562e40:      	mov	w3, #34
+ 2562e44:      	mov	w4, #-1
+ 2562e48:      	mov	x5, xzr
+ 2562e4c:      	bl	0x3808250 <mmap@plt>
+ 2562e50:      	cmn	x0, #1
+ 2562e54:      	b.ne	0x2562ed8 <snx_ohos_code_publish_probe+0x128>
+ 2562e58:      	bl	0x3806ef0 <__errno_location@plt>
+ 2562e5c:      	ldr	w8, [x0]
+ 2562e60:      	adrp	x9, 0x409000 <snx_elf_relocate+0x478>
+ 2562e64:      	add	x9, x9, #1439
+ 2562e68:      	b	0x2562e78 <snx_ohos_code_publish_probe+0xc8>
+ 2562e6c:      	mov	w8, #22
+ 2562e70:      	adrp	x9, 0x3cb000 <snx_elf_relocate+0x390>
+ 2562e74:      	add	x9, x9, #360
+ 2562e78:      	str	x9, [sp]
+ 2562e7c:      	stp	w8, wzr, [sp, #8]
+ 2562e80:      	strb	wzr, [sp, #216]
+ 2562e84:      	str	wzr, [sp, #24]
+ 2562e88:      	str	xzr, [sp, #32]
+ 2562e8c:      	mov	x0, sp
+ 2562e90:      	mov	x1, x20
+ 2562e94:      	mov	x2, x19
+ 2562e98:      	bl	0x2561940 <describe>
+ 2562e9c:      	mov	w0, #-1
+ 2562ea0:      	adrp	x8, 0x393a000 <snx_xelf_write+0x12ac>
+ 2562ea4:      	ldr	x8, [x8, #3152]
+ 2562ea8:      	ldur	x9, [x29, #-8]
+ 2562eac:      	ldr	x8, [x8]
+ 2562eb0:      	cmp	x8, x9
+ 2562eb4:      	b.ne	0x2563030 <snx_ohos_code_publish_probe+0x280>
+ 2562eb8:      	ldp	x20, x19, [sp, #384]
+ 2562ebc:      	ldr	x28, [sp, #320]
+ 2562ec0:      	ldp	x22, x21, [sp, #368]
+ 2562ec4:      	ldp	x24, x23, [sp, #352]
+ 2562ec8:      	ldp	x26, x25, [sp, #336]
+ 2562ecc:      	ldp	x29, x30, [sp, #304]
+ 2562ed0:      	add	sp, sp, #400
+ 2562ed4:      	ret
+ 2562ed8:      	adrp	x8, 0x393a000 <snx_xelf_write+0x12e4>
+ 2562edc:      	adrp	x1, 0x38a000 <snx_elf_relocate+0x2f8>
+ 2562ee0:      	add	x1, x1, #1538
+ 2562ee4:      	ldr	x8, [x8, #3168]
+ 2562ee8:      	mov	x24, x0
+ 2562eec:      	mov	x2, x21
+ 2562ef0:      	ldr	x8, [x8]
+ 2562ef4:      	mov	x0, x8
+ 2562ef8:      	bl	0x3806f10 <fprintf@plt>
+ 2562efc:      	mov	x0, x24
+ 2562f00:      	mov	x1, x21
+ 2562f04:      	mov	x2, x20
+ 2562f08:      	mov	x3, x19
+ 2562f0c:      	mov	x22, x24
+ 2562f10:      	bl	0x2564d10 <snx_ohos_code_memory_begin>
+ 2562f14:      	cbz	w0, 0x2562f24 <snx_ohos_code_publish_probe+0x174>
+ 2562f18:      	mov	w24, #-1
+ 2562f1c:      	mov	w25, #1
+ 2562f20:      	b	0x2562f84 <snx_ohos_code_publish_probe+0x1d4>
+ 2562f24:      	adrp	x9, 0x1726000 <snx_code_load_coff+0x102c>
+ 2562f28:      	add	x9, x9, #576
+ 2562f2c:      	mov	w8, #960
+ 2562f30:      	ldr	x9, [x9]
+ 2562f34:      	movk	w8, #54879, lsl #16
+ 2562f38:      	mov	x0, x22
+ 2562f3c:      	mov	x1, x21
+ 2562f40:      	mov	w2, #1
+ 2562f44:      	mov	x3, x20
+ 2562f48:      	mov	x4, x19
+ 2562f4c:      	str	w8, [x22, #8]
+ 2562f50:      	mov	w25, #1
+ 2562f54:      	str	x9, [x22]
+ 2562f58:      	bl	0x2564e50 <snx_ohos_code_memory_seal>
+ 2562f5c:      	cbnz	w0, 0x2562f80 <snx_ohos_code_publish_probe+0x1d0>
+ 2562f60:      	mov	w0, w23
+ 2562f64:      	mov	x1, x22
+ 2562f68:      	mov	x2, x22
+ 2562f6c:      	mov	w3, #12
+ 2562f70:      	mov	x4, x20
+ 2562f74:      	mov	x5, x19
+ 2562f78:      	bl	0x2562058 <snx_ohos_code_publish>
+ 2562f7c:      	cbz	w0, 0x2562fec <snx_ohos_code_publish_probe+0x23c>
+ 2562f80:      	mov	w24, #-1
+ 2562f84:      	bl	0x3806ef0 <__errno_location@plt>
+ 2562f88:      	mov	x23, x0
+ 2562f8c:      	ldr	w26, [x0]
+ 2562f90:      	mov	x0, x22
+ 2562f94:      	mov	x1, x21
+ 2562f98:      	bl	0x38082b0 <munmap@plt>
+ 2562f9c:      	tbnz	w25, #0, 0x2562fd4 <snx_ohos_code_publish_probe+0x224>
+ 2562fa0:      	mov	w8, w0
+ 2562fa4:      	mov	w0, w24
+ 2562fa8:      	cbz	w8, 0x2562fd8 <snx_ohos_code_publish_probe+0x228>
+ 2562fac:      	ldr	w8, [x23]
+ 2562fb0:      	adrp	x9, 0x36b000 <snx_elf_relocate+0x350>
+ 2562fb4:      	add	x9, x9, #632
+ 2562fb8:      	mov	w0, #-1
+ 2562fbc:      	str	x9, [sp]
+ 2562fc0:      	stp	w8, wzr, [sp, #8]
+ 2562fc4:      	strb	wzr, [sp, #216]
+ 2562fc8:      	str	wzr, [sp, #24]
+ 2562fcc:      	str	xzr, [sp, #32]
+ 2562fd0:      	b	0x2562fd8 <snx_ohos_code_publish_probe+0x228>
+ 2562fd4:      	mov	w0, w24
+ 2562fd8:      	str	w26, [x23]
+ 2562fdc:      	cbz	w0, 0x2562ea0 <snx_ohos_code_publish_probe+0xf0>
+ 2562fe0:      	ldr	x8, [sp]
+ 2562fe4:      	cbnz	x8, 0x2562e8c <snx_ohos_code_publish_probe+0xdc>
+ 2562fe8:      	b	0x2562ea0 <snx_ohos_code_publish_probe+0xf0>
+ 2562fec:      	blr	x22
+ 2562ff0:      	cmp	w0, #42
+ 2562ff4:      	b.ne	0x2563004 <snx_ohos_code_publish_probe+0x254>
+ 2562ff8:      	mov	w25, wzr
+ 2562ffc:      	mov	w24, wzr
+ 2563000:      	b	0x2562f84 <snx_ohos_code_publish_probe+0x1d4>
+ 2563004:      	adrp	x8, 0x422000 <snx_elf_relocate+0x67c>
+ 2563008:      	add	x8, x8, #1084
+ 256300c:      	mov	w24, #-1
+ 2563010:      	str	x8, [sp]
+ 2563014:      	adrp	x8, 0x426000 <snx_elf_relocate+0x69c>
+ 2563018:      	ldr	d0, [x8, #3640]
+ 256301c:      	strb	wzr, [sp, #216]
+ 2563020:      	str	wzr, [sp, #24]
+ 2563024:      	str	d0, [sp, #8]
+ 2563028:      	str	xzr, [sp, #32]
+ 256302c:      	b	0x2562f84 <snx_ohos_code_publish_probe+0x1d4>
+ 2563030:      	bl	0x3806f40 <__stack_chk_fail@plt>
+
+0000000002564d30 <memory_protect>:
+ 2564d30:      	cbz	x2, 0x2564da0 <memory_protect+0x70>
+ 2564d34:      	sub	sp, sp, #96
+ 2564d38:      	stp	x29, x30, [sp, #16]
+ 2564d3c:      	stp	x26, x25, [sp, #32]
+ 2564d40:      	stp	x24, x23, [sp, #48]
+ 2564d44:      	stp	x22, x21, [sp, #64]
+ 2564d48:      	stp	x20, x19, [sp, #80]
+ 2564d4c:      	add	x29, sp, #16
+ 2564d50:      	mov	x23, x5
+ 2564d54:      	mov	x25, x4
+ 2564d58:      	mov	w20, w3
+ 2564d5c:      	mov	x21, x2
+ 2564d60:      	mov	x22, x1
+ 2564d64:      	mov	x24, x0
+ 2564d68:      	bl	0x3806ef0 <__errno_location@plt>
+ 2564d6c:      	mov	x19, x0
+ 2564d70:      	str	wzr, [x0]
+ 2564d74:      	mov	w0, #30
+ 2564d78:      	bl	0x38074b0 <sysconf@plt>
+ 2564d7c:      	cmp	x0, #0
+ 2564d80:      	b.le	0x2564da8 <memory_protect+0x78>
+ 2564d84:      	cbz	x22, 0x2564d94 <memory_protect+0x64>
+ 2564d88:      	udiv	x8, x22, x0
+ 2564d8c:      	msub	x8, x8, x0, x22
+ 2564d90:      	cbz	x8, 0x2564e1c <memory_protect+0xec>
+ 2564d94:      	mov	w26, #22
+ 2564d98:      	cbnz	x25, 0x2564dbc <memory_protect+0x8c>
+ 2564d9c:      	b	0x2564df8 <memory_protect+0xc8>
+ 2564da0:      	mov	w0, wzr
+ 2564da4:      	ret
+ 2564da8:      	ldr	w8, [x19]
+ 2564dac:      	mov	w9, #22
+ 2564db0:      	cmp	w8, #0
+ 2564db4:      	csel	w26, w9, w8, eq
+ 2564db8:      	cbz	x25, 0x2564df8 <memory_protect+0xc8>
+ 2564dbc:      	cbz	x23, 0x2564df8 <memory_protect+0xc8>
+ 2564dc0:      	mov	w0, w26
+ 2564dc4:      	bl	0x3806f00 <strerror@plt>
+ 2564dc8:      	mov	w7, wzr
+ 2564dcc:      	str	x0, [sp, #8]
+ 2564dd0:      	adrp	x2, 0x409000 <snx_code_need+0x304>
+ 2564dd4:      	add	x2, x2, #1469
+ 2564dd8:      	mov	x0, x25
+ 2564ddc:      	mov	x1, x23
+ 2564de0:      	mov	x3, x24
+ 2564de4:      	mov	x4, x22
+ 2564de8:      	mov	x5, x21
+ 2564dec:      	mov	w6, w20
+ 2564df0:      	str	w26, [sp]
+ 2564df4:      	bl	0x3806f70 <snprintf@plt>
+ 2564df8:      	mov	w0, #-1
+ 2564dfc:      	str	w26, [x19]
+ 2564e00:      	ldp	x20, x19, [sp, #80]
+ 2564e04:      	ldp	x22, x21, [sp, #64]
+ 2564e08:      	ldp	x24, x23, [sp, #48]
+ 2564e0c:      	ldp	x26, x25, [sp, #32]
+ 2564e10:      	ldp	x29, x30, [sp, #16]
+ 2564e14:      	add	sp, sp, #96
+ 2564e18:      	ret
+ 2564e1c:      	cmn	x22, x21
+ 2564e20:      	b.hs	0x2564d94 <memory_protect+0x64>
+ 2564e24:      	udiv	x8, x21, x0
+ 2564e28:      	msub	x8, x8, x0, x21
+ 2564e2c:      	cbnz	x8, 0x2564d94 <memory_protect+0x64>
+ 2564e30:      	mov	x0, x22
+ 2564e34:      	mov	x1, x21
+ 2564e38:      	mov	w2, w20
+ 2564e3c:      	bl	0x38074c0 <mprotect@plt>
+ 2564e40:      	cbz	w0, 0x2564e00 <memory_protect+0xd0>
+ 2564e44:      	ldr	w26, [x19]
+ 2564e48:      	cbnz	x25, 0x2564dbc <memory_protect+0x8c>
+ 2564e4c:      	b	0x2564df8 <memory_protect+0xc8>
+
+0000000002564e50 <snx_ohos_code_memory_seal>:
+ 2564e50:      	mov	x8, x1
+ 2564e54:      	cmp	w2, #0
+ 2564e58:      	mov	w9, #5
+ 2564e5c:      	mov	x5, x4
+ 2564e60:      	mov	x4, x3
+ 2564e64:      	mov	x1, x0
+ 2564e68:      	csinc	w3, w9, wzr, ne
+ 2564e6c:      	adrp	x0, 0x330000 <snx_code_need+0x3c>
+ 2564e70:      	add	x0, x0, #4052
+ 2564e74:      	mov	x2, x8
+ 2564e78:      	b	0x2564d30 <memory_protect>

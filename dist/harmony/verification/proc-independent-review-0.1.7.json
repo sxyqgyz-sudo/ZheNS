@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "kind": "independent read-only source review",
+  "date_asia_shanghai": "2026-11-29",
+  "phone_execution": false,
+  "dynamic_validation": "Separate regression agent and root build reports; not claimed by this source review",
+  "source_sha256": {
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123"
+  },
+  "checks": [
+    {
+      "name": "proc_and_syscall_identity",
+      "status": "PASS",
+      "reason": "Directory paths retain proc IDs. Signals, slot identities and live checks use normalized syscall IDs. Every target remains constrained by current raw getpid as tgid."
+    },
+    {
+      "name": "namespace_parser",
+      "status": "PASS",
+      "reason": "Bounded positive integer parsing; at most 64 namespace IDs; duplicate/malformed fields, absent required identity or selected namespace column, ambiguous matches, depth and process/thread inconsistencies reject. NSpid can be absent only in the constrained identity case; a matching process column must be unique."
+    },
+    {
+      "name": "caller_identity",
+      "status": "PASS",
+      "reason": "Uses /proc/thread-self/status to identify the actual caller. Normalized caller TID must equal raw gettid. No-NSpid identity fallback requires equal process IDs and actual caller validation; closure proof is still required."
+    },
+    {
+      "name": "unique_ack_contributors",
+      "status": "PASS",
+      "reason": "Each current scan de-duplicates normalized TIDs; skipped disappearing entries are zeroed first. Across rounds a syscall TID has at most one slot. TID reuse cannot create a second ACK slot; it may conservatively time out."
+    },
+    {
+      "name": "handler_identity_and_epoch",
+      "status": "PASS",
+      "reason": "Retains SI_QUEUE, sender, active epoch, token, slot state and actual gettid checks; ACK uses compare-exchange. Old delayed tokens cannot replace new slot state or park on a newer release gate."
+    },
+    {
+      "name": "completion_proof",
+      "status": "PASS",
+      "reason": "Counts acknowledged current tokens before freshly opening process status. Accepts only Threads == ACK + 1; verifies process status Pid/Tgid identity. No exemption for ESRCH or unseen threads."
+    },
+    {
+      "name": "release_on_failure",
+      "status": "PASS",
+      "reason": "All failures after active_epoch publication converge on release. Early identity failure occurs before active_epoch and clears the I/O deadline. Wake failure remains failure; handlers observe monotonic released_epoch with bounded timed wait."
+    },
+    {
+      "name": "handler_diagnostics",
+      "status": "PASS",
+      "reason": "Lifetime atomic counters avoid reset races. Rejection record uses a nonblocking CAS claim, writes at most once per epoch and publishes its epoch with release semantics. No printf, allocation, directory streams or locks in handler."
+    },
+    {
+      "name": "diagnostic_snapshot",
+      "status": "PASS",
+      "reason": "Snapshot occurs after release while g_publish_lock remains held; no future epoch can replace current first-rejection fields. Formatting occurs after unlock. Proc path/operation, pending TID and counters preserve causes hidden in 0.1.6."
+    },
+    {
+      "name": "authorization_and_scope",
+      "status": "PASS",
+      "reason": "No process-wide PID scan, policy bypass, arbitrary thread exclusion, forced signal mask changes, relaxed publication success condition or timeout-only fix. Public ABI and granted operations continue to be checked."
+    }
+  ],
+  "blockers": [],
+  "limitations": [
+    "Latest phone log proves progress into publication, not the namespace hypothesis.",
+    "Public OpenHarmony musl/faultloggerd are reference implementations, not an identification of the installed proprietary HongMeng libc/kernel.",
+    "Diagnostic ACK is refreshed after release; Threads/live_pending may be from the last completed observation. These diagnostic values must not be reinterpreted as the successful closure proof.",
+    "Ambiguous or unavailable proc identity can still reject a device until adequate evidence exists. This is intentional fail-closed behavior."
+  ]
+}

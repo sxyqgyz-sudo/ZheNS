@@ -1,0 +1,31 @@
+{
+  "input_name": "ScarletNX-20261128T220528.txt",
+  "input_sha256": "5ded6ef0b72036786b1495a8aff2c0bc5fe52d0fea43834951ca16e3637a52a1",
+  "version": "0.1.3",
+  "native_commit": "bb73065",
+  "current_session_only": true,
+  "evidence": [
+    "HarmonyOS launch: stage=menu.enter",
+    "HarmonyOS launch: stage=menu_cleanup.begin",
+    "HarmonyOS launch: stage=menu_cleanup.done",
+    "HarmonyOS launch: stage=menu.returned; result=0; game_selected=1",
+    "HarmonyOS launch: stage=runtime.takeover; argc=5",
+    "HarmonyOS launch: stage=runtime.enter",
+    "memory startup: RLIMIT_AS soft=unlimited hard=unlimited",
+    "memory startup: VmRSS=238836 kB",
+    "memory: 128 GiB of address space reserved, of the console's 512: the game's address space ends there",
+    "memory startup: RLIMIT_AS soft=unlimited hard=unlimited",
+    "memory startup: VmRSS=238944 kB",
+    "HarmonyOS launch: stage=module_load.begin",
+    "memory startup: RLIMIT_AS soft=unlimited hard=unlimited",
+    "memory startup: VmRSS=238944 kB",
+    "HarmonyOS code pack: stage=read.begin; input_bytes=0; objects=0; need_code=0; need_rodata=0; need_data=0; used_bytes=0",
+    "HarmonyOS code pack: stage=reserve.begin; input_bytes=320470976; objects=87; need_code=242514769; need_rodata=11465438; need_data=20018174; used_bytes=0",
+    "HarmonyOS code publish: membarrier QUERY mask=0x19, SYNC_CORE=0, REGISTER_SYNC_CORE=0",
+    "memory startup: RLIMIT_AS soft=unlimited hard=unlimited",
+    "memory startup: VmRSS=238580 kB",
+    "FATAL: The game's object pack could not be loaded: /data/storage/el2/base/haps/entry/files/.scarletnx/recompiled/010047700D540000/010047700D540000_code.snxobj: reserve-arena: membarrier REGISTER_SYNC_CORE failed: command=64, flags=0, errno=22 (Invalid argument); code is not published"
+  ],
+  "conclusion": "The current failure is before arena allocation, in publication preparation: QUERY=0x19 has neither SYNC_CORE(32) nor REGISTER_SYNC_CORE(64); registration returns EINVAL. This log does not show a file permission or GPU/window failure.",
+  "limits": "The previous session belongs to 0.1.2. Compiler success is not game execution evidence."
+}

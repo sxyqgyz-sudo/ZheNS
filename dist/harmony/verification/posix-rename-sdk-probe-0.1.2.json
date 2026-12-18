@@ -1,0 +1,27 @@
+{
+  "scope": "Compile/link against actual HarmonyOS SDK 26.0.0.105 only; no phone execution",
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/ohos-clang",
+    "--target=aarch64-linux-ohos",
+    "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+    "-fuse-ld=lld",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared",
+    "-Wl,--no-undefined",
+    "/workspace/scratch/2bcebaed64a4/verification/linkat-fix/posix-rename-sdk-probe.c",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/linkat-fix/posix-rename-sdk-probe.so"
+  ],
+  "exit_code": 0,
+  "output": "",
+  "needed_function_imports": [
+    "5: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND renameat2",
+    "6: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND renameat",
+    "7: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND mkdirat"
+  ],
+  "sha256": "3edd52d42880a63d70b3c2d8b6a39c2bc9e2fac20ed26e51c274218321a3038c"
+}

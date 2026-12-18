@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/toolchains/hdc",
+    "list",
+    "targets"
+  ],
+  "exit": 0,
+  "output": "[Empty]",
+  "stderr": ""
+}

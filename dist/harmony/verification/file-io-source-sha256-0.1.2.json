@@ -1,0 +1,7 @@
+{
+  "src/common/utilities/common.c": "a9ea415747bc933961e0bf50ac34c0acf4e935e4f44feb4aa508e6dc93f76eb2",
+  "src/common/utilities/common.h": "9654db2be7965034f0356a7fc10d6f82b622180a8dc77a1f58c4f90bee524600",
+  "src/nx/runtime/driver/recompile.c": "bdee9ba797fc31a60e88ba3b83cc59d265b610184e7e10d0d1f645086118f4d3",
+  "src/nx/runtime/platform/plat_sdl.c": "287a751ea5eb09417878d17f4c89ca05ec11f31c2c2369814fc96bfe75404063",
+  "tests/harmony_file_io.c": "6db96f7ff2ec5336d8561676df9003d4f9e484e0031990b58546680c172a91f0"
+}

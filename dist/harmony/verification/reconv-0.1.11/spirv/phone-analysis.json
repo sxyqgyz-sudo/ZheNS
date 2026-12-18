@@ -1,0 +1,1792 @@
+{
+  "source_sha256": "27cd1b9aed58590b35542650b5566fb73c5c4b01a29518e7a87e6aa7ad0eeb20",
+  "unique_modules": 23,
+  "all_vulkan13_structurally_valid": true,
+  "capture_count": 64,
+  "graphics_count": 41,
+  "unreturned": [
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-005.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "aa86350225dde607",
+      "sequence": 70,
+      "slot": 5,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": false,
+      "shaders": [
+        {
+          "sha256": "f3fffc2c7fbf92051a3c42f1f8994ee5f1cc94cfb97b9ebe323499189ef4f26b",
+          "bytes": 11520,
+          "fnv1a64": "280cac5d284a46c1",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473d4a8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 1
+        },
+        {
+          "sha256": "ca144d758b8e693fb55f01371c75ec802e073677ce83de1dab26dee5a166815c",
+          "bytes": 26672,
+          "fnv1a64": "6693890a6f6d2e80",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473d540 entry=main",
+          "maximal_reconvergence": true,
+          "implicit_samples": 3,
+          "loops": 2
+        }
+      ]
+    }
+  ],
+  "graphics_with_maximal_reconvergence": [
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-005.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "aa86350225dde607",
+      "sequence": 70,
+      "slot": 5,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": false,
+      "shaders": [
+        {
+          "sha256": "f3fffc2c7fbf92051a3c42f1f8994ee5f1cc94cfb97b9ebe323499189ef4f26b",
+          "bytes": 11520,
+          "fnv1a64": "280cac5d284a46c1",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473d4a8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 1
+        },
+        {
+          "sha256": "ca144d758b8e693fb55f01371c75ec802e073677ce83de1dab26dee5a166815c",
+          "bytes": 26672,
+          "fnv1a64": "6693890a6f6d2e80",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473d540 entry=main",
+          "maximal_reconvergence": true,
+          "implicit_samples": 3,
+          "loops": 2
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-000.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "e457f59ab0fced26",
+      "sequence": 65,
+      "slot": 0,
+      "tid": 57313,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a6ecae01e002cf65925bf22d819d0c1613a7bc693394355e9679afb18210935e",
+          "bytes": 7256,
+          "fnv1a64": "f85670bb1d257b5f",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473beb0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-001.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "d0755c6ef9b96b1c",
+      "sequence": 66,
+      "slot": 1,
+      "tid": 57311,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "fdc18b05150c84e6268d01f860a0d3628e35ffc74da0416460c04d26e60608f5",
+          "bytes": 7516,
+          "fnv1a64": "fb189383817d19c1",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c5d0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "fa1fa0dbfccc227b5b6dc4fde48fc141383865d293b5d665d5a88ccf81867969",
+          "bytes": 3840,
+          "fnv1a64": "940ae25582ec9170",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c668 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 1,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-002.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 67,
+      "slot": 2,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "f3fffc2c7fbf92051a3c42f1f8994ee5f1cc94cfb97b9ebe323499189ef4f26b",
+          "bytes": 11520,
+          "fnv1a64": "280cac5d284a46c1",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 1
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-003.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "052af7775e652427",
+      "sequence": 68,
+      "slot": 3,
+      "tid": 57316,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a3528ff51b5aff0066a1ff853e134c0af2b81a46759d572f0b2921c3e8f05d35",
+          "bytes": 10012,
+          "fnv1a64": "1aae6da99a616e72",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473ca90 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "324594103415a14f76751b3ba5356ad34fb1531e8c281bea1afecfec8d3415b1",
+          "bytes": 24868,
+          "fnv1a64": "c16a42f56cb15390",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473cb28 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 1
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-004.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 69,
+      "slot": 4,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "ca144d758b8e693fb55f01371c75ec802e073677ce83de1dab26dee5a166815c",
+          "bytes": 26672,
+          "fnv1a64": "6693890a6f6d2e80",
+          "stage": null,
+          "maximal_reconvergence": true,
+          "implicit_samples": 3,
+          "loops": 2
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-005.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "aa86350225dde607",
+      "sequence": 70,
+      "slot": 5,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": false,
+      "shaders": [
+        {
+          "sha256": "f3fffc2c7fbf92051a3c42f1f8994ee5f1cc94cfb97b9ebe323499189ef4f26b",
+          "bytes": 11520,
+          "fnv1a64": "280cac5d284a46c1",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473d4a8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 1
+        },
+        {
+          "sha256": "ca144d758b8e693fb55f01371c75ec802e073677ce83de1dab26dee5a166815c",
+          "bytes": 26672,
+          "fnv1a64": "6693890a6f6d2e80",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473d540 entry=main",
+          "maximal_reconvergence": true,
+          "implicit_samples": 3,
+          "loops": 2
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-006.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 71,
+      "slot": 6,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "93eaf441d92604588e6eb87e264be9e91ffc09af4e88f28d012f1b0ef40e580b",
+          "bytes": 13588,
+          "fnv1a64": "ee1bd99c3a747999",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 2
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-007.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 72,
+      "slot": 7,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "9d7274f2c5df27c586cfd6704d9ca520ec7b2e1e977bf279e8e16e72def1191e",
+          "bytes": 30956,
+          "fnv1a64": "2ea9b00ed69ca22b",
+          "stage": null,
+          "maximal_reconvergence": true,
+          "implicit_samples": 4,
+          "loops": 2
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-008.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 9,
+      "slot": 8,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a9fdf2b5ecda711eec13df59896b83a82c96c2d222458adff7c2c030be54f423",
+          "bytes": 3296,
+          "fnv1a64": "82d730b32b482100",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 1,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-009.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "a46073fdddc1ebdd",
+      "sequence": 10,
+      "slot": 9,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "db9482a57ae4c3fb28fba32c08ed7535e3594632bcfebd36764c91fdfea77355",
+          "bytes": 28060,
+          "fnv1a64": "4bfee144a12e3e6c",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473afd8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 4
+        },
+        {
+          "sha256": "a9fdf2b5ecda711eec13df59896b83a82c96c2d222458adff7c2c030be54f423",
+          "bytes": 3296,
+          "fnv1a64": "82d730b32b482100",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473b070 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 1,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-010.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 11,
+      "slot": 10,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "9bae09dc30c8f9e20b7cf041521d3e9268959eac72ef09c71d1fcb525797e753",
+          "bytes": 2720,
+          "fnv1a64": "c72e94122fe6c4b6",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 1,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-011.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "bc743f2a6c615b3e",
+      "sequence": 12,
+      "slot": 11,
+      "tid": 57306,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "db9482a57ae4c3fb28fba32c08ed7535e3594632bcfebd36764c91fdfea77355",
+          "bytes": 28060,
+          "fnv1a64": "4bfee144a12e3e6c",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473afd8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 4
+        },
+        {
+          "sha256": "9bae09dc30c8f9e20b7cf041521d3e9268959eac72ef09c71d1fcb525797e753",
+          "bytes": 2720,
+          "fnv1a64": "c72e94122fe6c4b6",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473a068 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 1,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-012.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 13,
+      "slot": 12,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "bd738d6da456dad00a4c9b5abd702997f4eb4a960d78eb0b26c87f135ef64584",
+          "bytes": 7256,
+          "fnv1a64": "adbccc80d65959b2",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-013.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 14,
+      "slot": 13,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-014.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "ab196ceb8ac35339",
+      "sequence": 15,
+      "slot": 14,
+      "tid": 57308,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "bd738d6da456dad00a4c9b5abd702997f4eb4a960d78eb0b26c87f135ef64584",
+          "bytes": 7256,
+          "fnv1a64": "adbccc80d65959b2",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473bce8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-015.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 16,
+      "slot": 15,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e786ea0edd7074622e7057aff8c21fbfba2f6bccea2035f58d209a38d3afc9e2",
+          "bytes": 7256,
+          "fnv1a64": "c55e74239df54aed",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-016.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "14c5d5d4439bf100",
+      "sequence": 17,
+      "slot": 16,
+      "tid": 57309,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e786ea0edd7074622e7057aff8c21fbfba2f6bccea2035f58d209a38d3afc9e2",
+          "bytes": 7256,
+          "fnv1a64": "c55e74239df54aed",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473be18 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-017.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 18,
+      "slot": 17,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a6ecae01e002cf65925bf22d819d0c1613a7bc693394355e9679afb18210935e",
+          "bytes": 7256,
+          "fnv1a64": "f85670bb1d257b5f",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-018.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "b02cfb25adcbc532",
+      "sequence": 19,
+      "slot": 18,
+      "tid": 57311,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a6ecae01e002cf65925bf22d819d0c1613a7bc693394355e9679afb18210935e",
+          "bytes": 7256,
+          "fnv1a64": "f85670bb1d257b5f",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473beb0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-019.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 20,
+      "slot": 19,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "c94f401933e6e2eeac5bc50dd030d94e08a8588d14c6e7a561c9f04a9b3e5318",
+          "bytes": 7256,
+          "fnv1a64": "33d410103209650e",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-020.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "12485926c6a9e660",
+      "sequence": 21,
+      "slot": 20,
+      "tid": 57313,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "c94f401933e6e2eeac5bc50dd030d94e08a8588d14c6e7a561c9f04a9b3e5318",
+          "bytes": 7256,
+          "fnv1a64": "33d410103209650e",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473bf48 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-021.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "b9b9f324e4792790",
+      "sequence": 22,
+      "slot": 21,
+      "tid": 57314,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a6ecae01e002cf65925bf22d819d0c1613a7bc693394355e9679afb18210935e",
+          "bytes": 7256,
+          "fnv1a64": "f85670bb1d257b5f",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473beb0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-022.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 23,
+      "slot": 22,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-023.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 24,
+      "slot": 23,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-024.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "b5dc377ec3b1344e",
+      "sequence": 25,
+      "slot": 24,
+      "tid": 57315,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "bd738d6da456dad00a4c9b5abd702997f4eb4a960d78eb0b26c87f135ef64584",
+          "bytes": 7256,
+          "fnv1a64": "adbccc80d65959b2",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473bce8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-025.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "ca77f6286ce360d8",
+      "sequence": 26,
+      "slot": 25,
+      "tid": 57316,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e786ea0edd7074622e7057aff8c21fbfba2f6bccea2035f58d209a38d3afc9e2",
+          "bytes": 7256,
+          "fnv1a64": "c55e74239df54aed",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473be18 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-026.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "d7452ec1bfcb19db",
+      "sequence": 27,
+      "slot": 26,
+      "tid": 57307,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e786ea0edd7074622e7057aff8c21fbfba2f6bccea2035f58d209a38d3afc9e2",
+          "bytes": 7256,
+          "fnv1a64": "c55e74239df54aed",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473be18 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-027.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 28,
+      "slot": 27,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e7b8c65dd43487f5ea124fd52400201db0bc9d016951d29a2ad60d1e85f447a1",
+          "bytes": 7256,
+          "fnv1a64": "d94a8359d253725d",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-028.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "59e8d5c77abbef1f",
+      "sequence": 29,
+      "slot": 28,
+      "tid": 57317,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e7b8c65dd43487f5ea124fd52400201db0bc9d016951d29a2ad60d1e85f447a1",
+          "bytes": 7256,
+          "fnv1a64": "d94a8359d253725d",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c240 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-029.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 30,
+      "slot": 29,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a99fdeca0f991276950ad7dd16190f3d18646bb2402184994bdce41588b37460",
+          "bytes": 7256,
+          "fnv1a64": "2f4b41b5a28edf69",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-030.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "4a272bfe1f819114",
+      "sequence": 31,
+      "slot": 30,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a99fdeca0f991276950ad7dd16190f3d18646bb2402184994bdce41588b37460",
+          "bytes": 7256,
+          "fnv1a64": "2f4b41b5a28edf69",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c2d8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-031.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "b1efc742cbb6a0b0",
+      "sequence": 32,
+      "slot": 31,
+      "tid": 57305,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "bd738d6da456dad00a4c9b5abd702997f4eb4a960d78eb0b26c87f135ef64584",
+          "bytes": 7256,
+          "fnv1a64": "adbccc80d65959b2",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473bce8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-032.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 33,
+      "slot": 32,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "66528de699b56b373df6163657eeb77ad8b1437d9f20f23e7eff9fa6f422a21e",
+          "bytes": 7256,
+          "fnv1a64": "cbe132152a37788b",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-033.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "011ad91f1655e2cf",
+      "sequence": 34,
+      "slot": 33,
+      "tid": 57306,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "66528de699b56b373df6163657eeb77ad8b1437d9f20f23e7eff9fa6f422a21e",
+          "bytes": 7256,
+          "fnv1a64": "cbe132152a37788b",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c370 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-034.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "fc10f0535fdf4876",
+      "sequence": 35,
+      "slot": 34,
+      "tid": 57308,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a6ecae01e002cf65925bf22d819d0c1613a7bc693394355e9679afb18210935e",
+          "bytes": 7256,
+          "fnv1a64": "f85670bb1d257b5f",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473beb0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-035.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 36,
+      "slot": 35,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "2812919cbeb867422b13debde4c1a8695101c92b7ff1b7b1ce2fb9f004c152bc",
+          "bytes": 7256,
+          "fnv1a64": "e5142b06a16bd2de",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-036.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "93ecb4f5cb280bbe",
+      "sequence": 37,
+      "slot": 36,
+      "tid": 57311,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "2812919cbeb867422b13debde4c1a8695101c92b7ff1b7b1ce2fb9f004c152bc",
+          "bytes": 7256,
+          "fnv1a64": "e5142b06a16bd2de",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c408 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-037.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "361025c90a4803aa",
+      "sequence": 38,
+      "slot": 37,
+      "tid": 57314,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a99fdeca0f991276950ad7dd16190f3d18646bb2402184994bdce41588b37460",
+          "bytes": 7256,
+          "fnv1a64": "2f4b41b5a28edf69",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c2d8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-038.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 39,
+      "slot": 38,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a94783bf9cd0c20dc7e5bf657fe0da6ac57bd8b1306f667db751c324c7a9a20a",
+          "bytes": 9700,
+          "fnv1a64": "231c270972d4726a",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-039.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "f3d5978fc6fd8e30",
+      "sequence": 40,
+      "slot": 39,
+      "tid": 57309,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a94783bf9cd0c20dc7e5bf657fe0da6ac57bd8b1306f667db751c324c7a9a20a",
+          "bytes": 9700,
+          "fnv1a64": "231c270972d4726a",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c4a0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-040.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 41,
+      "slot": 40,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "d0f4f99ba5c6153f603d48f2b54bf55a953174d734a96043efc32ab4ba66b550",
+          "bytes": 7288,
+          "fnv1a64": "f2cc26b14e4465c4",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-041.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "0caa465f55ae62be",
+      "sequence": 42,
+      "slot": 41,
+      "tid": 57313,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "d0f4f99ba5c6153f603d48f2b54bf55a953174d734a96043efc32ab4ba66b550",
+          "bytes": 7288,
+          "fnv1a64": "f2cc26b14e4465c4",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c538 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-042.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "b4a0ae6b4f12c467",
+      "sequence": 43,
+      "slot": 42,
+      "tid": 57316,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a99fdeca0f991276950ad7dd16190f3d18646bb2402184994bdce41588b37460",
+          "bytes": 7256,
+          "fnv1a64": "2f4b41b5a28edf69",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c2d8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-043.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "99fcf96827c40776",
+      "sequence": 44,
+      "slot": 43,
+      "tid": 57305,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a94783bf9cd0c20dc7e5bf657fe0da6ac57bd8b1306f667db751c324c7a9a20a",
+          "bytes": 9700,
+          "fnv1a64": "231c270972d4726a",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c4a0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-044.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 45,
+      "slot": 44,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "fdc18b05150c84e6268d01f860a0d3628e35ffc74da0416460c04d26e60608f5",
+          "bytes": 7516,
+          "fnv1a64": "fb189383817d19c1",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-045.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 46,
+      "slot": 45,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "fa1fa0dbfccc227b5b6dc4fde48fc141383865d293b5d665d5a88ccf81867969",
+          "bytes": 3840,
+          "fnv1a64": "940ae25582ec9170",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 1,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-046.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 47,
+      "slot": 46,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a3528ff51b5aff0066a1ff853e134c0af2b81a46759d572f0b2921c3e8f05d35",
+          "bytes": 10012,
+          "fnv1a64": "1aae6da99a616e72",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-047.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "ee4d24e53b7d1c2b",
+      "sequence": 48,
+      "slot": 47,
+      "tid": 57317,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "fdc18b05150c84e6268d01f860a0d3628e35ffc74da0416460c04d26e60608f5",
+          "bytes": 7516,
+          "fnv1a64": "fb189383817d19c1",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c5d0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "fa1fa0dbfccc227b5b6dc4fde48fc141383865d293b5d665d5a88ccf81867969",
+          "bytes": 3840,
+          "fnv1a64": "940ae25582ec9170",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c668 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 1,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-048.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "8620d175c107d0f7",
+      "sequence": 49,
+      "slot": 48,
+      "tid": 57307,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "d0f4f99ba5c6153f603d48f2b54bf55a953174d734a96043efc32ab4ba66b550",
+          "bytes": 7288,
+          "fnv1a64": "f2cc26b14e4465c4",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c538 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-049.txt -----",
+      "operation": "vkCreateShaderModule",
+      "pipeline_hash": "0000000000000000",
+      "sequence": 50,
+      "slot": 49,
+      "tid": 57208,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "324594103415a14f76751b3ba5356ad34fb1531e8c281bea1afecfec8d3415b1",
+          "bytes": 24868,
+          "fnv1a64": "c16a42f56cb15390",
+          "stage": null,
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 1
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-050.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "1cd0bbaf10bece6a",
+      "sequence": 51,
+      "slot": 50,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "2812919cbeb867422b13debde4c1a8695101c92b7ff1b7b1ce2fb9f004c152bc",
+          "bytes": 7256,
+          "fnv1a64": "e5142b06a16bd2de",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c408 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-051.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "6fb9bd6f879d6ed3",
+      "sequence": 52,
+      "slot": 51,
+      "tid": 57315,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "bd738d6da456dad00a4c9b5abd702997f4eb4a960d78eb0b26c87f135ef64584",
+          "bytes": 7256,
+          "fnv1a64": "adbccc80d65959b2",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473bce8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-052.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "7c3e7e158fcf08c3",
+      "sequence": 53,
+      "slot": 52,
+      "tid": 57306,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "bd738d6da456dad00a4c9b5abd702997f4eb4a960d78eb0b26c87f135ef64584",
+          "bytes": 7256,
+          "fnv1a64": "adbccc80d65959b2",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473bce8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-053.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "ef61a85842806b14",
+      "sequence": 54,
+      "slot": 53,
+      "tid": 57315,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e786ea0edd7074622e7057aff8c21fbfba2f6bccea2035f58d209a38d3afc9e2",
+          "bytes": 7256,
+          "fnv1a64": "c55e74239df54aed",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473be18 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-054.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "011264bb7d021e0d",
+      "sequence": 55,
+      "slot": 54,
+      "tid": 57311,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a99fdeca0f991276950ad7dd16190f3d18646bb2402184994bdce41588b37460",
+          "bytes": 7256,
+          "fnv1a64": "2f4b41b5a28edf69",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c2d8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-055.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "ba8046405f8bb00c",
+      "sequence": 56,
+      "slot": 55,
+      "tid": 57306,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e7b8c65dd43487f5ea124fd52400201db0bc9d016951d29a2ad60d1e85f447a1",
+          "bytes": 7256,
+          "fnv1a64": "d94a8359d253725d",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c240 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-056.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "7d7fbd5e8b7ad700",
+      "sequence": 57,
+      "slot": 56,
+      "tid": 57308,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a99fdeca0f991276950ad7dd16190f3d18646bb2402184994bdce41588b37460",
+          "bytes": 7256,
+          "fnv1a64": "2f4b41b5a28edf69",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c2d8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-057.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "1e120f674fc2576a",
+      "sequence": 58,
+      "slot": 57,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e786ea0edd7074622e7057aff8c21fbfba2f6bccea2035f58d209a38d3afc9e2",
+          "bytes": 7256,
+          "fnv1a64": "c55e74239df54aed",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473be18 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-058.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "00335b615a5dfb31",
+      "sequence": 59,
+      "slot": 58,
+      "tid": 57315,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a99fdeca0f991276950ad7dd16190f3d18646bb2402184994bdce41588b37460",
+          "bytes": 7256,
+          "fnv1a64": "2f4b41b5a28edf69",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c2d8 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-059.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "b170bd4da75af59c",
+      "sequence": 60,
+      "slot": 59,
+      "tid": 57306,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "e786ea0edd7074622e7057aff8c21fbfba2f6bccea2035f58d209a38d3afc9e2",
+          "bytes": 7256,
+          "fnv1a64": "c55e74239df54aed",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473be18 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-060.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "ee7b50b9203646be",
+      "sequence": 61,
+      "slot": 60,
+      "tid": 57304,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a6ecae01e002cf65925bf22d819d0c1613a7bc693394355e9679afb18210935e",
+          "bytes": 7256,
+          "fnv1a64": "f85670bb1d257b5f",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473beb0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "f47baa950a29a67dafdd3c1d823050a4bb82197bdcfcea48f8811a47a8ae0888",
+          "bytes": 7212,
+          "fnv1a64": "c721a5540f628083",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473c078 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 5
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-061.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "6669effc8631a220",
+      "sequence": 62,
+      "slot": 61,
+      "tid": 57306,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "66528de699b56b373df6163657eeb77ad8b1437d9f20f23e7eff9fa6f422a21e",
+          "bytes": 7256,
+          "fnv1a64": "cbe132152a37788b",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c370 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-062.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "dd1d56b220c754e2",
+      "sequence": 63,
+      "slot": 62,
+      "tid": 57314,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a6ecae01e002cf65925bf22d819d0c1613a7bc693394355e9679afb18210935e",
+          "bytes": 7256,
+          "fnv1a64": "f85670bb1d257b5f",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473beb0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-063.txt -----",
+      "operation": "vkCreateGraphicsPipelines",
+      "pipeline_hash": "24701d74b8262d99",
+      "sequence": 64,
+      "slot": 63,
+      "tid": 57308,
+      "capture_complete": true,
+      "driver_returned": true,
+      "shaders": [
+        {
+          "sha256": "a94783bf9cd0c20dc7e5bf657fe0da6ac57bd8b1306f667db751c324c7a9a20a",
+          "bytes": 9700,
+          "fnv1a64": "231c270972d4726a",
+          "stage": "STAGE index=0 stage=1 module=0000005b1473c4a0 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        },
+        {
+          "sha256": "7ad51891615115fae37cead9ca65a95696596e23054553784ff3b5460d38f807",
+          "bytes": 1432,
+          "fnv1a64": "16a66fec73355f6e",
+          "stage": "STAGE index=1 stage=16 module=0000005b1473bd80 entry=main",
+          "maximal_reconvergence": false,
+          "implicit_samples": 0,
+          "loops": 0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "SPIR-V validation does not validate full pipeline/device state or prove shader rendering correctness.",
+    "The Maleoon driver was not run on this host.",
+    "An advertised maximal-reconvergence feature used by the first failed pipeline is a candidate driver workaround, not yet a causally proven root cause.",
+    "No raw phone shader is added to source test fixtures."
+  ]
+}

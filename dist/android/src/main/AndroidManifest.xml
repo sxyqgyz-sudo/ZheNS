@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x403000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- dumps and keys are read by their path, the driver's process included: all files from Android 11, the shared
+         storage before it, which Android 10 leaves whole only when asked (requestLegacyExternalStorage) -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <!-- a run keeps going behind other apps (RecompileService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- back goes to SDL as a key (the menu's ESC), not to Android's predictive back. The menu is singleTop: its icon
+         brings the task back with a game on top, where singleTask would clear the game away -->
+    <!-- a game to the system: Android's game mode and the makers' game launchers (HyperOS Game Turbo) list it, close
+         what runs behind it and offer their performance mode; isGame for the launchers from before API 26's appCategory -->
+    <application
+        android:appCategory="game"
+        android:isGame="true"
+        android:label="ScarletNX"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/ScarletNX"
+        android:hardwareAccelerated="true"
+        android:requestLegacyExternalStorage="true"
+        android:hasFragileUserData="true"
+        android:enableOnBackInvokedCallback="false">
+        <!-- the menu and the games are laid out wide; SDL frees a resizable window's orientation without this -->
+        <meta-data android:name="SDL_ENV.SDL_ORIENTATIONS" android:value="LandscapeLeft LandscapeRight" />
+        <!-- the data folder, the app's own storage, in the system's Files app and its pickers (DataProvider) -->
+        <provider
+            android:name=".DataProvider"
+            android:authorities="${applicationId}.data"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- a game by its title ID (org.scarletnx.action.PLAY, extra title_id), from adb and the shortcuts: it hands the
+             ID to the menu and ends, showing nothing, in a task of its own, so the menu's is never cleared for it -->
+        <activity
+            android:name=".PlayActivity"
+            android:exported="true"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="org.scarletnx.action.PLAY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".GameActivity"
+            android:process=":game"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:preferMinimalPostProcessing="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode" />
+        <!-- dataSync covers local file processing: extracting a dump and compiling it -->
+        <service
+            android:name=".RecompileService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>

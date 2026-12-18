@@ -1,0 +1,20 @@
+{
+  "scope": "Offline user log analysis and host regression; no phone run for0.1.11",
+  "actual_log": {
+    "extracted_blobs": 105,
+    "unique_modules": 23,
+    "byte_hashes_unchanged": true,
+    "errors": 0,
+    "old_spurious_incomplete_markers": 2,
+    "fixed_incomplete_markers": 0
+  },
+  "regression": {
+    "exit_code": 0,
+    "scenarios": 9,
+    "stdout": "extractor-tests.txt"
+  },
+  "source_hashes": {
+    "scripts/extract-harmony-gpu-captures.py": "8470efc41dcc6419edff8deeccf05f250343b3772f3396df13f3781c71985081",
+    "tests/harmony_capture_extract.py": "e85295852c7c7860b93aa63258e7f372f02b2c27f1c815809785a4228e2c4fd7"
+  }
+}

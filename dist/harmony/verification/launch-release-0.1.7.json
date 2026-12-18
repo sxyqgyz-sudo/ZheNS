@@ -1,0 +1,117 @@
+{
+  "release": "0.1.7",
+  "date_asia_shanghai": "2026-11-29",
+  "compiled_code_commit": "f5f2da5268ce1ac9228bd891123eb23481cdf3d3",
+  "publisher_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123",
+  "phone_execution": false,
+  "signed": false,
+  "bundle_name": "org.scarletnx.harmony",
+  "hap": {
+    "hap": "ScarletNX-Harmony-0.1.7-arm64-unsigned.hap",
+    "bytes": 74520978,
+    "sha256": "479ff76cd5ce6e6673d88e1d7725e6f89a1b5561e5441c166686ab0c0fdf0c30",
+    "status": "PASS"
+  },
+  "native_build_exit": 0,
+  "native_build_clean_tree": true,
+  "hap_build_exit": 0,
+  "hap_tasks": 34,
+  "device_evidence": {
+    "current_log_version": "0.1.6",
+    "anonymous_RW_to_RX": "accepted before entering publication",
+    "generated_probe_called": false,
+    "publication_failure": "proc.deadline errno=110, elapsed_ms=1007.666, last ACK=0, last Threads=49",
+    "device_root_cause_uniquely_confirmed": false,
+    "device_namespace_difference_confirmed": false,
+    "prior_0_1_5_memfd_EACCES_is_historical": true
+  },
+  "repair": {
+    "strict_proc_syscall_identity_mapping": true,
+    "unique_NSpid_column": true,
+    "thread_self_identity_check": true,
+    "per_thread_pid_tgid_depth_and_duplicate_validation": true,
+    "same_namespace_without_NSpid_validated": true,
+    "detailed_queue_and_handler_diagnostics": true,
+    "failure_ACK_snapshot_refreshed_after_release": true,
+    "success_identity_diagnostics": true,
+    "one_second_publication_deadline_retained": true,
+    "full_ACK_then_Threads_proof_retained": true,
+    "anonymous_code_memory_from_0_1_6_retained": true
+  },
+  "tests": {
+    "proc-identity-0.1.7": {
+      "passed": true,
+      "scenarios": 18,
+      "checks": 435,
+      "diagnostic_scenarios": 14,
+      "all_diagnostics_passed": true,
+      "source_files": 7,
+      "hash_mismatches": [],
+      "backend_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123"
+    },
+    "rendezvous-0.1.7-host": {
+      "passed": true,
+      "scenarios": 42,
+      "checks": 997,
+      "diagnostic_scenarios": 14,
+      "all_diagnostics_passed": true,
+      "source_files": 5,
+      "hash_mismatches": [],
+      "backend_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123"
+    },
+    "file-abi-0.1.7": {
+      "passed": true,
+      "scenarios": 42,
+      "checks": 1039,
+      "diagnostic_scenarios": 14,
+      "all_diagnostics_passed": true,
+      "source_files": 8,
+      "hash_mismatches": [],
+      "backend_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123"
+    }
+  },
+  "test_overlap": "The 18 proc identity scenarios are also included in each 42-scenario suite; counts must not be summed as distinct scenarios or defects.",
+  "negative_baselines": {
+    "0.1.6_proc_identity": {
+      "expected_failure": true,
+      "source_sha256": "74f2267ac6902dee965090f680a6258c86fa7a9cd3c243d5a589a0d1461c586b"
+    },
+    "0.1.4_file_flags": {
+      "expected_failure": true,
+      "source_sha256": "53240cce1dd074f5daa0f8e7518bb671e09268f2731281ce9804590becf124f8"
+    }
+  },
+  "sanitizers": {
+    "address": "passed targeted host suites",
+    "undefined_behavior": "passed targeted host suites",
+    "leak": "disabled; not claimed"
+  },
+  "package_checks": [
+    "ZIP CRC and duplicate members",
+    "bundle/version/buildVersion",
+    "ArkTS exportLogs markers",
+    "exactly three ARM64 libraries",
+    "all allocated ELF sections match native build",
+    "clean native commit marker",
+    "anonymous-wx and 0.1.7 identity/diagnostic markers",
+    "35 license contents"
+  ],
+  "warnings": [
+    "> hvigor WARN: The version number of the 'entry' module does not comply with the SemVer specification.",
+    "> hvigor WARN: No signingConfig found for product default"
+  ],
+  "limitations": [
+    "No 0.1.7 execution on the user phone; hdc list targets returned Empty in this environment.",
+    "The namespace model proves a real compatibility defect and its repair, not that it is the unique cause of the observed phone timeout.",
+    "Host tests execute x86-64 functions with injected OHOS capability results and a host fence in place of ARM64 ISB. SDK build is not HongMeng runtime validation.",
+    "Post-release ACK, last observed Threads and live_pending are diagnostic observations, not a new success proof.",
+    "Unchanged 0.1.6 loader memory tests and older GUI/native-pack suites were not rerun or added to this turn's check counts.",
+    "Full game loading, relocation, graphics, audio, old-code hot-patching paths and first frame remain unverified on the phone.",
+    "Unsigned HAP requires the existing valid device signing process."
+  ],
+  "independent_hap_check": {
+    "passed": true,
+    "report": "hap-independent-0.1.7.json",
+    "independent_memory_elf_parser": true
+  }
+}

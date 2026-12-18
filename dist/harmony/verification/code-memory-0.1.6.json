@@ -1,0 +1,139 @@
+{
+  "scope": "Run the actual OHOS loader's anonymous W^X regression and its known-bad file-backed baseline.\n\nReal Linux x86-64 mapping, ELF relocation, generated-function execution and concurrent old code; injected\nmapping policy/failures and publication outcomes. This is not an ARM64/HongMeng device or game test.\n",
+  "passed": true,
+  "phone_execution": false,
+  "source_sha256": {
+    "tests/harmony_code_publish.c": "19f85cd2b5b1359b5a44fc6113705f0f9a155934233a8b67eb54128bc338438e",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+    "src/common/cpu/recompiler/object/elf_object.c": "e51eb610563e48ac78d2ccbfd414490a1511c5bd46333cffaaad214f4c33fe66",
+    "src/common/cpu/recompiler/object/link.c": "add6f597f0f5393512d0ff6fc77c54827396fb4973dbcfe2a110322306587cfe",
+    "src/common/cpu/recompiler/object/link_coff.c": "1d3963b69b0a0fc69749d99e8afb6d2022a22ba63018bd146cd94a6cb3bde417",
+    "src/common/cpu/recompiler/loader/code_loader_coff.c": "c14d9f3be8391cf9c3fb8be77e4cdb28093c5647804267a781c2b41d0ae7cc48",
+    "src/common/cpu/recompiler/loader/gdb_jit.c": "219de30fa55be26acdd264280cb201144b2e66cf79d0843ab1a06ce5f40cfdc1",
+    "src/common/platform/vm.c": "a9c52e72600520335ce7b1b01d2a6a45a92b2569b1b7a7b08f91d1459aa71f52",
+    "src/common/utilities/base.c": "31f21cc30ead2f1dfd0a5aa03563db3d4f70c0d60ea8589d673baf1ecf72a351",
+    "src/common/cpu/recompiler/loader/code_loader.c": "b157a141ebfb191203b949bf7267e84be632d9c9663ff79913903d596bea8697",
+    "src/common/cpu/recompiler/loader/code_loader_int.h": "3c3364bd6c8eacf2800c1200129b2ab302ffc645cc6d88868685e8914bcc9753",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.h": "ccefa78474d8c96d6864bec1f7a30a1f17acf98ab8e242dd4ea0ac1abdb0a546",
+    "tests/harmony_code_memory.py": "5aa16803e78d4fdcf014e8f3192b7565f69bcd722aa354a384ada7d1e622b194"
+  },
+  "sanitizers": {
+    "address": true,
+    "undefined_behavior": true,
+    "leak": false
+  },
+  "faults": [
+    "prepare",
+    "reserve",
+    "begin-code with partial protection change",
+    "begin-rodata with partial protection change",
+    "seal-code",
+    "seal-rodata",
+    "data-protect",
+    "publish",
+    "publish plus rollback failure",
+    "all-execution denied"
+  ],
+  "behavior": [
+    "file-backed executable requests denied",
+    "real relocated ELF function executes",
+    "cross-load call and read-only-data reference",
+    "concurrent old-code execution",
+    "no WRITE or removed EXEC on old pages",
+    "no RWX",
+    "page-separated tiny batches",
+    "no output address/symbol/used on failed load",
+    "unpublished-page rollback and retry",
+    "rollback-failure disables future loads",
+    "capacity boundary",
+    "separately measured runtime/main exceeds 64 KiB with padding",
+    "RODATA-only and empty loads",
+    "descriptor/mapping cleanup"
+  ],
+  "baseline_ref": "4919e58",
+  "baseline_sha256": "70ca520f47c9acde57ad1ff2900464b507ccce7200f43675db8b06df45b3afb9",
+  "baseline_compile": {
+    "command": [
+      "cc",
+      "-std=gnu2x",
+      "-O1",
+      "-g",
+      "-Isrc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-error=format-truncation",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-DSNX_CODE_LOADER_SOURCE=\"/workspace/scratch/2bcebaed64a4/verification/code-memory-0.1.6/legacy_code_loader.c\"",
+      "tests/harmony_code_publish.c",
+      "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+      "src/common/cpu/recompiler/object/elf_object.c",
+      "src/common/cpu/recompiler/object/link.c",
+      "src/common/cpu/recompiler/object/link_coff.c",
+      "src/common/cpu/recompiler/loader/code_loader_coff.c",
+      "src/common/cpu/recompiler/loader/gdb_jit.c",
+      "src/common/platform/vm.c",
+      "src/common/utilities/base.c",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=syscall,--wrap=mmap,--wrap=mprotect,--wrap=munmap,--wrap=close,--wrap=snx_vm_flush_code",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/code-memory-0.1.6/baseline"
+    ],
+    "exit": 0,
+    "output": "tests/harmony_code_publish.c: In function ‘main’:\ntests/harmony_code_publish.c:382:60: warning: ‘%zu’ directive output may be truncated writing between 1 and 20 bytes into a region of size 19 [-Wformat-truncation=]\n  382 |             char name[24]; snprintf(name,sizeof name,\"page_%zu\",i); Fixture f; fixture(&f,name,0); SnxU64 address=0;\n      |                                                            ^~~\ntests/harmony_code_publish.c:382:54: note: directive argument in the range [0, 18446744073709551614]\n  382 |             char name[24]; snprintf(name,sizeof name,\"page_%zu\",i); Fixture f; fixture(&f,name,0); SnxU64 address=0;\n      |                                                      ^~~~~~~~~~\ntests/harmony_code_publish.c:382:28: note: ‘snprintf’ output between 7 and 26 bytes into a destination of size 24\n  382 |             char name[24]; snprintf(name,sizeof name,\"page_%zu\",i); Fixture f; fixture(&f,name,0); SnxU64 address=0;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsrc/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  },
+  "negative_baseline": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/verification/code-memory-0.1.6/baseline",
+      "legacy-memfd-baseline"
+    ],
+    "exit": 0,
+    "output": "PASS: legacy baseline: 6 checks, 0 failures; code arena mmap executable view failed: bytes=65536, prot=0x5, errno=13 (Permission denied)\n",
+    "expected_refusal_verified": true
+  },
+  "fixed_compile": {
+    "command": [
+      "cc",
+      "-std=gnu2x",
+      "-O1",
+      "-g",
+      "-Isrc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-error=format-truncation",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "tests/harmony_code_publish.c",
+      "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+      "src/common/cpu/recompiler/object/elf_object.c",
+      "src/common/cpu/recompiler/object/link.c",
+      "src/common/cpu/recompiler/object/link_coff.c",
+      "src/common/cpu/recompiler/loader/code_loader_coff.c",
+      "src/common/cpu/recompiler/loader/gdb_jit.c",
+      "src/common/platform/vm.c",
+      "src/common/utilities/base.c",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=syscall,--wrap=mmap,--wrap=mprotect,--wrap=munmap,--wrap=close,--wrap=snx_vm_flush_code",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/code-memory-0.1.6/code-memory"
+    ],
+    "exit": 0,
+    "output": "tests/harmony_code_publish.c: In function ‘main’:\ntests/harmony_code_publish.c:382:60: warning: ‘%zu’ directive output may be truncated writing between 1 and 20 bytes into a region of size 19 [-Wformat-truncation=]\n  382 |             char name[24]; snprintf(name,sizeof name,\"page_%zu\",i); Fixture f; fixture(&f,name,0); SnxU64 address=0;\n      |                                                            ^~~\ntests/harmony_code_publish.c:382:54: note: directive argument in the range [0, 18446744073709551614]\n  382 |             char name[24]; snprintf(name,sizeof name,\"page_%zu\",i); Fixture f; fixture(&f,name,0); SnxU64 address=0;\n      |                                                      ^~~~~~~~~~\ntests/harmony_code_publish.c:382:28: note: ‘snprintf’ output between 7 and 26 bytes into a destination of size 24\n  382 |             char name[24]; snprintf(name,sizeof name,\"page_%zu\",i); Fixture f; fixture(&f,name,0); SnxU64 address=0;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsrc/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  },
+  "fixed_run": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/verification/code-memory-0.1.6/code-memory"
+    ],
+    "exit": 0,
+    "output": "HarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nOHOS code memory failed: backend=anonymous-wx, operation=discard.mprotect, address=0x7f0624678000, bytes=4096, prot=0, flags=0, errno=5 (Input/output error); loader disabled after rollback failure\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=327680, page=4096, published_pages=immutable\nHarmonyOS code memory: backend=anonymous-wx, reserve=196608, page=4096, published_pages=immutable\nPASS: 685 checks, 0 failures; actual host ELF, anonymous W^X, concurrent old code, injected publication; no phone execution\n"
+  },
+  "checks": 685
+}

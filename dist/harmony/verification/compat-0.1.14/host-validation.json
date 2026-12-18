@@ -1,0 +1,70 @@
+{
+  "version": "0.1.14-diag",
+  "phone_execution": false,
+  "checks": {
+    "memory_fallback": {
+      "optimized_checks": 29,
+      "debug_checks": 29,
+      "real_host_mmap_mprotect_signals": true,
+      "OHOS_branch": true,
+      "actual_phone_OS": false
+    },
+    "bc_progress": {
+      "checks": 86,
+      "failures": 0,
+      "pre_fix_regression_fails": true
+    },
+    "system_events": {
+      "invocations": 26,
+      "unique_scenarios": 25,
+      "failures": 0
+    },
+    "log_export": {
+      "checks": 115,
+      "failures": 0
+    },
+    "buffer_coherence": [
+      {
+        "test": "ohos",
+        "compile": 0,
+        "exit": 0
+      },
+      {
+        "test": "native-owner",
+        "compile": 0,
+        "exit": 0
+      },
+      {
+        "test": "pre-fix-buffer",
+        "compile": 0,
+        "exit": 1,
+        "expected_failure": true
+      }
+    ],
+    "texture_coherence": [
+      {
+        "test": "current",
+        "exit": 0
+      },
+      {
+        "test": "pre-fix",
+        "exit": 1
+      }
+    ],
+    "render_target_release": [
+      {
+        "test": "current",
+        "exit": 0
+      },
+      {
+        "test": "pre-fix",
+        "exit": 1
+      }
+    ]
+  },
+  "source_sha256": {
+    "src/nx/runtime/platform/plat_posix.c": "c0a64b47ef3a89ead06634f89ee28d51ad792fa1c9c4cf4c4d7db9daafd92fc7",
+    "src/nx/runtime/main.c": "6462ee40dcf4da6c7feb1eef0ab8b11c877bf190c816e4fc7103a88f5603bbcf",
+    "tests/harmony_memory_no_fault.c": "d4371beb6d69af34fd650a60c74c5d4f35f59a416c36964ec22fa6ffdf9cede5"
+  }
+}

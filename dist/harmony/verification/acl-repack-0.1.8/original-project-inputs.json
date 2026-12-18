@@ -1,0 +1,42 @@
+[
+  {
+    "path": "oh-package.json5",
+    "sha256": "d35b04a79bb3d9f7af19b1c5225cfe3a038727e5835f233c29682d777082ea89",
+    "bytes": 189
+  },
+  {
+    "path": "build-profile.json5",
+    "sha256": "6a8aa9d763554d1df9e95ffe93dcbba79ebd769bf6e4ac0581f7ccb3a0014c1f",
+    "bytes": 735
+  },
+  {
+    "path": "entry/oh-package.json5",
+    "sha256": "6215dbc3ab311bed07a96b7bbede66bdba0dd9f2ce94bccd925525394ddab17f",
+    "bytes": 324
+  },
+  {
+    "path": "entry/build-profile.json5",
+    "sha256": "0db37fb927db054f2c3dd6629130685053a532ddbc1a63a7f046917d42ec211b",
+    "bytes": 583
+  },
+  {
+    "path": "AppScope/app.json5",
+    "sha256": "716cb78f2d464a82691cb51f089edecad4ed338407a745b83d311409ead7bafc",
+    "bytes": 244
+  },
+  {
+    "path": "entry/src/main/module.json5",
+    "sha256": "fbf23875f306c3af9b22785c7c81dbc8b0bf3144624152d9bd5889f1a23d3fa3",
+    "bytes": 983
+  },
+  {
+    "path": "entry/src/main/ets/pages/Index.ets",
+    "sha256": "2724e4947d3f177a8a53f4c52262413637fcce32764381bff2c786b5da9f8b6e",
+    "bytes": 7143
+  },
+  {
+    "path": "entry/src/main/ets/entryability/EntryAbility.ets",
+    "sha256": "eae59a68ddf208ec6965aa745e422a1668db531608f35bbfcc3a45e347a9286c",
+    "bytes": 7530
+  }
+]

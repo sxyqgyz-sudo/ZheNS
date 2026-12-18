@@ -1,0 +1,383 @@
+Final native-library independent ELF verification
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-11-28T22:31:02.939412+00:00",
+  "artifacts": [
+    {
+      "file": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libmain.so",
+      "bytes": 84568320,
+      "sha256": "781c823a63785381d55b3271fddc6b6c8514e40c7f4413545c1dee638fff0d91",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libmain.so"
+      ],
+      "needed": [
+        "libhilog_ndk.z.so",
+        "libace_napi.z.so",
+        "libSDL3.so",
+        "libc++_shared.so",
+        "libc.so"
+      ],
+      "strong_imports": 747,
+      "unresolved_strong_imports_in_sdk_closure": [],
+      "load_alignments": [
+        4096
+      ],
+      "rwx_load": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_tls_segment": false,
+      "relocation_types": [
+        "R_AARCH64_ABS64",
+        "R_AARCH64_GLOB_DAT",
+        "R_AARCH64_JUMP_SLOT",
+        "R_AARCH64_RELATIVE"
+      ]
+    },
+    {
+      "file": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libSDL3.so",
+      "bytes": 2289608,
+      "sha256": "00b73deaa82d5f19220d921b24d4db5abe5ba5c6ca6841513ae5c1c39de45f14",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libSDL3.so"
+      ],
+      "needed": [
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libdeviceinfo_ndk.z.so",
+        "librawfile.z.so",
+        "libhilog_ndk.z.so",
+        "libohcommonevent.so",
+        "libability_runtime.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohimage.so",
+        "libimage_receiver.so",
+        "libnative_image.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libpasteboard.so",
+        "libudmf.so",
+        "libc.so"
+      ],
+      "strong_imports": 353,
+      "unresolved_strong_imports_in_sdk_closure": [],
+      "load_alignments": [
+        4096
+      ],
+      "rwx_load": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_tls_segment": false,
+      "relocation_types": [
+        "R_AARCH64_GLOB_DAT",
+        "R_AARCH64_JUMP_SLOT",
+        "R_AARCH64_RELATIVE"
+      ]
+    },
+    {
+      "file": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libc++_shared.so",
+      "bytes": 1262504,
+      "sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libc++_shared.so"
+      ],
+      "needed": [
+        "libc.so"
+      ],
+      "strong_imports": 167,
+      "unresolved_strong_imports_in_sdk_closure": [],
+      "load_alignments": [
+        4096
+      ],
+      "rwx_load": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_tls_segment": false,
+      "relocation_types": [
+        "R_AARCH64_ABS64",
+        "R_AARCH64_GLOB_DAT",
+        "R_AARCH64_JUMP_SLOT",
+        "R_AARCH64_RELATIVE"
+      ]
+    }
+  ],
+  "required_defined_functions": [
+    "SDL_main",
+    "snx_switch_main",
+    "snx_main",
+    "snx_driver",
+    "gui_harmony_played",
+    "gui_harmony_game_log",
+    "gui_harmony_logs_export",
+    "snx_jit_service_new",
+    "snx_code_load",
+    "snx_code_publish",
+    "snx_build_module_a64"
+  ],
+  "dependency_closure": {
+    "libSDL3.so": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libSDL3.so",
+    "libability_runtime.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libability_runtime.so",
+    "libace_napi.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libace_napi.z.so",
+    "libace_ndk.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libace_ndk.z.so",
+    "libc++_shared.so": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libc++_shared.so",
+    "libc.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libc.so",
+    "libdeviceinfo_ndk.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libdeviceinfo_ndk.z.so",
+    "libhilog_ndk.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libhilog_ndk.z.so",
+    "libimage_receiver.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libimage_receiver.so",
+    "libmain.so": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libmain.so",
+    "libnative_buffer.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_buffer.so",
+    "libnative_display_manager.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_display_manager.so",
+    "libnative_image.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_image.so",
+    "libohbattery_info.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohbattery_info.so",
+    "libohcamera.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohcamera.so",
+    "libohcommonevent.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohcommonevent.so",
+    "libohimage.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohimage.so",
+    "libpasteboard.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libpasteboard.so",
+    "librawfile.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/librawfile.z.so",
+    "libudmf.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libudmf.so"
+  },
+  "emutls_provider": [
+    [
+      "libc++_shared.so",
+      null
+    ]
+  ],
+  "module_abi": 19,
+  "embedded_rtlib": {
+    "bytes": 61536,
+    "format": "ELF64 LE AArch64 ET_REL",
+    "sha256": "080a761a8d5e90ce21d40aef9481d4f9d716af262c49ec2e2ddfc963e0ae57a6",
+    "matches_build": true,
+    "undefined_symbols": []
+  },
+  "log_napi_strings_found": [
+    "exportLogs",
+    "configure",
+    "setFilePicker",
+    "importFd",
+    "cancelPicker",
+    "ScarletNX HarmonyOS diagnostic export"
+  ],
+  "sdl_early_unpublish": {
+    "symbol": "OPENHARMONY_BeginWindowDestroy",
+    "address": "000000000019d208",
+    "final_code_matches_unstripped_build": true,
+    "called_before_is_destroying_store_and_teardown": true,
+    "helper_sha256": "fb89fe87caa23bde10ca7ec4a0d6770b81041943d886f88e627cc730262a6f08"
+  },
+  "scope": "Static ELF, SDK dependency export/version, code identity and disassembly checks only. No phone loader, JIT, game or HAP-signing execution is claimed."
+}
+
+SDL_DestroyWindow disassembly from matching unstripped code:
+
+/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/libSDL3.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000017a2b4 <SDL_DestroyWindow>:
+  17a2b4: a9be7bfd     	stp	x29, x30, [sp, #-32]!
+  17a2b8: a9014ff4     	stp	x20, x19, [sp, #16]
+  17a2bc: 910003fd     	mov	x29, sp
+  17a2c0: 900002f4     	adrp	x20, 0x1d6000 <SDL_DestroyWindow+0x17c>
+  17a2c4: f9451a88     	ldr	x8, [x20, #2608]
+  17a2c8: b40009a8     	cbz	x8, 0x17a3fc <SDL_DestroyWindow+0x148>
+  17a2cc: aa0003f3     	mov	x19, x0
+  17a2d0: b40009c0     	cbz	x0, 0x17a408 <SDL_DestroyWindow+0x154>
+  17a2d4: d503201f     	nop
+  17a2d8: 102a8849     	adr	x9, #348424
+  17a2dc: 39400129     	ldrb	w9, [x9]
+  17a2e0: 7100053f     	cmp	w9, #1
+  17a2e4: 540000c1     	b.ne	0x17a2fc <SDL_DestroyWindow+0x48>
+  17a2e8: aa1303e0     	mov	x0, x19
+  17a2ec: 52800021     	mov	w1, #1
+  17a2f0: 97fc590c     	bl	0x90720 <SDL_FindObject>
+  17a2f4: 360008a0     	tbz	w0, #0, 0x17a408 <SDL_DestroyWindow+0x154>
+  17a2f8: f9451a88     	ldr	x8, [x20, #2608]
+  17a2fc: d0000289     	adrp	x9, 0x1cc000 <SDL_DestroyWindow+0x190>
+  17a300: f940a108     	ldr	x8, [x8, #320]
+  17a304: f9429929     	ldr	x9, [x9, #1328]
+  17a308: eb09011f     	cmp	x8, x9
+  17a30c: 54000061     	b.ne	0x17a318 <SDL_DestroyWindow+0x64>
+  17a310: aa1303e0     	mov	x0, x19
+  17a314: 94008bbd     	bl	0x19d208 <OPENHARMONY_BeginWindowDestroy>
+  17a318: f940da60     	ldr	x0, [x19, #432]
+  17a31c: 52800028     	mov	w8, #1
+  17a320: 39043e68     	strb	w8, [x19, #271]
+  17a324: b4000080     	cbz	x0, 0x17a334 <SDL_DestroyWindow+0x80>
+  17a328: 9401284a     	bl	0x1c4450 <SDL_DestroyWindow@plt>
+  17a32c: f940da60     	ldr	x0, [x19, #432]
+  17a330: b5ffffc0     	cbnz	x0, 0x17a328 <SDL_DestroyWindow+0x74>
+  17a334: aa1303e0     	mov	x0, x19
+  17a338: 52804321     	mov	w1, #537
+  17a33c: 2a1f03e2     	mov	w2, wzr
+  17a340: 2a1f03e3     	mov	w3, wzr
+  17a344: 97fce494     	bl	0xb3594 <SDL_SendWindowEvent>
+  17a348: aa1303e0     	mov	x0, x19
+  17a34c: 9401284d     	bl	0x1c4480 <SDL_DestroyWindowSurface@plt>
+  17a350: aa1303e0     	mov	x0, x19
+  17a354: 9401286b     	bl	0x1c4500 <SDL_GetRenderer@plt>
+  17a358: b4000040     	cbz	x0, 0x17a360 <SDL_DestroyWindow+0xac>
+  17a35c: 97fd6f6e     	bl	0xd6114 <SDL_DestroyRendererWithoutFreeing>
+  17a360: aa1303e0     	mov	x0, x19
+  17a364: 2a1f03e1     	mov	w1, wzr
+  17a368: 52800022     	mov	w2, #1
+  17a36c: 97fff98d     	bl	0x1789a0 <SDL_UpdateFullscreenMode>
+  17a370: 39412668     	ldrb	w8, [x19, #73]
+  17a374: 37180068     	tbnz	w8, #3, 0x17a380 <SDL_DestroyWindow+0xcc>
+  17a378: aa1303e0     	mov	x0, x19
+  17a37c: 94012bd5     	bl	0x1c52d0 <SDL_HideWindow@plt>
+  17a380: b9413660     	ldr	w0, [x19, #308]
+  17a384: 94012293     	bl	0x1c2dd0 <SDL_DestroyProperties@plt>
+  17a388: aa1303e0     	mov	x0, x19
+  17a38c: 94000d33     	bl	0x17d858 <SDL_DestroyWindowTexture>
+  17a390: b9417a60     	ldr	w0, [x19, #376]
+  17a394: 9401228f     	bl	0x1c2dd0 <SDL_DestroyProperties@plt>
+  17a398: f9451a80     	ldr	x0, [x20, #2608]
+  17a39c: f9406008     	ldr	x8, [x0, #192]
+  17a3a0: b40000e8     	cbz	x8, 0x17a3bc <SDL_DestroyWindow+0x108>
+  17a3a4: 39412669     	ldrb	w9, [x19, #73]
+  17a3a8: 362000a9     	tbz	w9, #4, 0x17a3bc <SDL_DestroyWindow+0x108>
+  17a3ac: aa1303e1     	mov	x1, x19
+  17a3b0: 2a1f03e2     	mov	w2, wzr
+  17a3b4: d63f0100     	blr	x8
+  17a3b8: f9451a80     	ldr	x0, [x20, #2608]
+  17a3bc: b9434808     	ldr	w8, [x0, #840]
+  17a3c0: 7100051f     	cmp	w8, #1
+  17a3c4: 540002cb     	b.lt	0x17a41c <SDL_DestroyWindow+0x168>
+  17a3c8: aa1f03e9     	mov	x9, xzr
+  17a3cc: 14000004     	b	0x17a3dc <SDL_DestroyWindow+0x128>
+  17a3d0: 91000529     	add	x9, x9, #1
+  17a3d4: eb28c13f     	cmp	x9, w8, sxtw
+  17a3d8: 5400022a     	b.ge	0x17a41c <SDL_DestroyWindow+0x168>
+  17a3dc: f941a80a     	ldr	x10, [x0, #848]
+  17a3e0: f869794a     	ldr	x10, [x10, x9, lsl #3]
+  17a3e4: f940354b     	ldr	x11, [x10, #104]
+  17a3e8: eb13017f     	cmp	x11, x19
+  17a3ec: 54ffff21     	b.ne	0x17a3d0 <SDL_DestroyWindow+0x11c>
+  17a3f0: f900355f     	str	xzr, [x10, #104]
+  17a3f4: b9434808     	ldr	w8, [x0, #840]
+  17a3f8: 17fffff6     	b	0x17a3d0 <SDL_DestroyWindow+0x11c>
+  17a3fc: d0fff600     	adrp	x0, 0x3c000 <SDL_CreateWindowWithProperties+0x5a4>
+  17a400: 91154c00     	add	x0, x0, #1363
+  17a404: 14000003     	b	0x17a410 <SDL_DestroyWindow+0x15c>
+  17a408: 90fff5a0     	adrp	x0, 0x2e000 <SDL_CreateWindowWithProperties+0x578>
+  17a40c: 9120f400     	add	x0, x0, #2109
+  17a410: a9414ff4     	ldp	x20, x19, [sp, #16]
+  17a414: a8c27bfd     	ldp	x29, x30, [sp], #32
+  17a418: 14012192     	b	0x1c2a60 <SDL_SetError@plt>
+  17a41c: 940124b9     	bl	0x1c3700 <SDL_GetKeyboardFocus@plt>
+  17a420: eb13001f     	cmp	x0, x19
+  17a424: 54000061     	b.ne	0x17a430 <SDL_DestroyWindow+0x17c>
+  17a428: aa1f03e0     	mov	x0, xzr
+  17a42c: 97fcc0bc     	bl	0xaa71c <SDL_SetKeyboardFocus>
+  17a430: 39412668     	ldrb	w8, [x19, #73]
+  17a434: 36300068     	tbz	w8, #6, 0x17a440 <SDL_DestroyWindow+0x18c>
+  17a438: 52800020     	mov	w0, #1
+  17a43c: 97fcd419     	bl	0xaf4a0 <SDL_UpdateMouseCapture>
+  17a440: 940124e4     	bl	0x1c37d0 <SDL_GetMouseFocus@plt>
+  17a444: eb13001f     	cmp	x0, x19
+  17a448: 54000061     	b.ne	0x17a454 <SDL_DestroyWindow+0x1a0>
+  17a44c: aa1f03e0     	mov	x0, xzr
+  17a450: 97fcce6a     	bl	0xaddf8 <SDL_SetMouseFocus>
+  17a454: 39412268     	ldrb	w8, [x19, #72]
+  17a458: f9451a80     	ldr	x0, [x20, #2608]
+  17a45c: 36080108     	tbz	w8, #1, 0x17a47c <SDL_DestroyWindow+0x1c8>
+  17a460: f942b008     	ldr	x8, [x0, #1376]
+  17a464: eb13011f     	cmp	x8, x19
+  17a468: 540000a1     	b.ne	0x17a47c <SDL_DestroyWindow+0x1c8>
+  17a46c: aa1303e0     	mov	x0, x19
+  17a470: aa1f03e1     	mov	x1, xzr
+  17a474: 9401292b     	bl	0x1c4920 <SDL_GL_MakeCurrent@plt>
+  17a478: f9451a80     	ldr	x0, [x20, #2608]
+  17a47c: f940a008     	ldr	x8, [x0, #320]
+  17a480: b4000068     	cbz	x8, 0x17a48c <SDL_DestroyWindow+0x1d8>
+  17a484: aa1303e1     	mov	x1, x19
+  17a488: d63f0100     	blr	x8
+  17a48c: 39412268     	ldrb	w8, [x19, #72]
+  17a490: 360801e8     	tbz	w8, #1, 0x17a4cc <SDL_DestroyWindow+0x218>
+  17a494: f9451a80     	ldr	x0, [x20, #2608]
+  17a498: b4000140     	cbz	x0, 0x17a4c0 <SDL_DestroyWindow+0x20c>
+  17a49c: b9443008     	ldr	w8, [x0, #1072]
+  17a4a0: 71000508     	subs	w8, w8, #1
+  17a4a4: 5400014b     	b.lt	0x17a4cc <SDL_DestroyWindow+0x218>
+  17a4a8: b9043008     	str	w8, [x0, #1072]
+  17a4ac: 54000101     	b.ne	0x17a4cc <SDL_DestroyWindow+0x218>
+  17a4b0: f940e008     	ldr	x8, [x0, #448]
+  17a4b4: b40000c8     	cbz	x8, 0x17a4cc <SDL_DestroyWindow+0x218>
+  17a4b8: d63f0100     	blr	x8
+  17a4bc: 14000004     	b	0x17a4cc <SDL_DestroyWindow+0x218>
+  17a4c0: d0fff600     	adrp	x0, 0x3c000 <SDL_CreateWindowWithProperties+0x668>
+  17a4c4: 91154c00     	add	x0, x0, #1363
+  17a4c8: 94012166     	bl	0x1c2a60 <SDL_SetError@plt>
+  17a4cc: 39412e68     	ldrb	w8, [x19, #75]
+  17a4d0: 362001e8     	tbz	w8, #4, 0x17a50c <SDL_DestroyWindow+0x258>
+  17a4d4: f9451a80     	ldr	x0, [x20, #2608]
+  17a4d8: b4000140     	cbz	x0, 0x17a500 <SDL_DestroyWindow+0x24c>
+  17a4dc: b9459008     	ldr	w8, [x0, #1424]
+  17a4e0: 71000508     	subs	w8, w8, #1
+  17a4e4: 5400014b     	b.lt	0x17a50c <SDL_DestroyWindow+0x258>
+  17a4e8: b9059008     	str	w8, [x0, #1424]
+  17a4ec: 54000101     	b.ne	0x17a50c <SDL_DestroyWindow+0x258>
+  17a4f0: f9410808     	ldr	x8, [x0, #528]
+  17a4f4: b40000c8     	cbz	x8, 0x17a50c <SDL_DestroyWindow+0x258>
+  17a4f8: d63f0100     	blr	x8
+  17a4fc: 14000004     	b	0x17a50c <SDL_DestroyWindow+0x258>
+  17a500: d0fff600     	adrp	x0, 0x3c000 <SDL_CreateWindowWithProperties+0x6a8>
+  17a504: 91154c00     	add	x0, x0, #1363
+  17a508: 94012156     	bl	0x1c2a60 <SDL_SetError@plt>
+  17a50c: f9451a88     	ldr	x8, [x20, #2608]
+  17a510: f941b909     	ldr	x9, [x8, #880]
+  17a514: eb13013f     	cmp	x9, x19
+  17a518: 54000041     	b.ne	0x17a520 <SDL_DestroyWindow+0x26c>
+  17a51c: f901b91f     	str	xzr, [x8, #880]
+  17a520: f942b109     	ldr	x9, [x8, #1376]
+  17a524: eb13013f     	cmp	x9, x19
+  17a528: 54000041     	b.ne	0x17a530 <SDL_DestroyWindow+0x27c>
+  17a52c: f902b11f     	str	xzr, [x8, #1376]
+  17a530: 910d0100     	add	x0, x8, #832
+  17a534: aa1303e1     	mov	x1, x19
+  17a538: aa1f03e2     	mov	x2, xzr
+  17a53c: 9401230d     	bl	0x1c3170 <SDL_CompareAndSwapAtomicPointer@plt>
+  17a540: aa1303e0     	mov	x0, x19
+  17a544: 52800021     	mov	w1, #1
+  17a548: 2a1f03e2     	mov	w2, wzr
+  17a54c: 97fc582c     	bl	0x905fc <SDL_SetObjectValid>
+  17a550: f9400660     	ldr	x0, [x19, #8]
+  17a554: 94012177     	bl	0x1c2b30 <SDL_free@plt>
+  17a558: f9400a60     	ldr	x0, [x19, #16]
+  17a55c: 940122a9     	bl	0x1c3000 <SDL_DestroySurface@plt>
+  17a560: f940d668     	ldr	x8, [x19, #424]
+  17a564: b4000188     	cbz	x8, 0x17a594 <SDL_DestroyWindow+0x2e0>
+  17a568: a95ba269     	ldp	x9, x8, [x19, #440]
+  17a56c: b4000068     	cbz	x8, 0x17a578 <SDL_DestroyWindow+0x2c4>
+  17a570: f900dd09     	str	x9, [x8, #440]
+  17a574: f940e268     	ldr	x8, [x19, #448]
+  17a578: b4000069     	cbz	x9, 0x17a584 <SDL_DestroyWindow+0x2d0>
+  17a57c: 91070129     	add	x9, x9, #448
+  17a580: 14000003     	b	0x17a58c <SDL_DestroyWindow+0x2d8>
+  17a584: f940d669     	ldr	x9, [x19, #424]
+  17a588: 9106c129     	add	x9, x9, #432
+  17a58c: f9000128     	str	x8, [x9]
+  17a590: f900d67f     	str	xzr, [x19, #424]
+  17a594: a959a668     	ldp	x8, x9, [x19, #408]
+  17a598: b4000049     	cbz	x9, 0x17a5a0 <SDL_DestroyWindow+0x2ec>
+  17a59c: f900cd28     	str	x8, [x9, #408]
+  17a5a0: f9451a89     	ldr	x9, [x20, #2608]
+  17a5a4: f940d26a     	ldr	x10, [x19, #416]
+  17a5a8: 9106810b     	add	x11, x8, #416
+  17a5ac: f100011f     	cmp	x8, #0
+  17a5b0: 910da129     	add	x9, x9, #872
+  17a5b4: 9a8b0128     	csel	x8, x9, x11, eq
+  17a5b8: f900010a     	str	x10, [x8]
+  17a5bc: f940c260     	ldr	x0, [x19, #384]
+  17a5c0: 9401215c     	bl	0x1c2b30 <SDL_free@plt>
+  17a5c4: aa1303e0     	mov	x0, x19
+  17a5c8: a9414ff4     	ldp	x20, x19, [sp, #16]
+  17a5cc: a8c27bfd     	ldp	x29, x30, [sp], #32
+  17a5d0: 14012158     	b	0x1c2b30 <SDL_free@plt>

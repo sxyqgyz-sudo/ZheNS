@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang++-19 -resource-dir=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/resource -B/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/bin -L/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/lib/aarch64-linux-ohos -Qunused-arguments -isystem /workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/include/libcxx-ohos/include/c++/v1 "$@"

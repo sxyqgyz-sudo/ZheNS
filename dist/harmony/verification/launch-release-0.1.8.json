@@ -1,0 +1,192 @@
+{
+  "status": "DIAGNOSTIC_SOURCE_CANDIDATE_AND_SEPARATE_ACL_METADATA_HAP",
+  "app_version": "0.1.8",
+  "version_code": 10009,
+  "build_version": "10",
+  "source_baseline": {
+    "local_restored_git_commit": "69e77ba84789e055356e4447792628e5ba337095",
+    "original_archive_commit": "f0450e06ff07e5e86c99bf3dde4e868737e82832",
+    "original_native_commit": "f5f2da5268ce1ac9228bd891123eb23481cdf3d3",
+    "source_archive_sha256": "cb38caac4cb9c463c1182dc639ca5c9473c3f9c11dac2fe058a32be48014207f",
+    "deveco_archive_sha256": "0bfac6b00655aab702ad833812864170a915c3fa273a9f4df674734692ee9744",
+    "verification_archive_sha256": "8b868b7e7f0124bf2736e1484af1f5b5652867433dc9edd44ee924c4dc3dc5ee"
+  },
+  "production_native_changed": false,
+  "sdk_compile": {
+    "performed": false,
+    "reason": "Official CLT/SDK absent after workspace cleanup; official download requires login."
+  },
+  "hap_assembled": false,
+  "hap_signed": false,
+  "phone_execution_performed": false,
+  "input_device_log_version": "0.1.7",
+  "input_device_failure": "seal.mprotect EINVAL before publication",
+  "confirmed_configuration_gap": "Restored 0.1.7 module requestPermissions was empty",
+  "device_root_cause_proven": false,
+  "device_profile_inspected": false,
+  "security_mode_collected": false,
+  "host_policy_checks": {
+    "status": "PASS",
+    "scope": "Node host mocks of stripped standard TypeScript; not Harmony SDK or ArkTS compilation",
+    "source": "/workspace/scratch/2bcebaed64a4/ScarletNX/dist/harmony/entry/src/main/ets/diagnostics/ExecutionPolicy.ets",
+    "source_sha256": "8c04cf4d840aa274d31f29130f7ecd5b9e92ba7779b6f72477975fd5c447620b",
+    "node": "v24.22.3",
+    "cases": 17,
+    "assertions": 271,
+    "max_snapshot_ascii_bytes": 404,
+    "snapshot_budget_bytes": 600,
+    "sdk_compiled": false,
+    "phone_executed": false,
+    "sdk_mocks_use_real_public_enum_encodings": true,
+    "production_permission_requests": 0,
+    "results": [
+      {
+        "name": "Public AtManager encoding is independent of BundleInfo grant states",
+        "status": "PASS"
+      },
+      {
+        "name": "A missing declaration does not overwrite a granted token observation",
+        "status": "PASS"
+      },
+      {
+        "name": "One permission API failure does not suppress the other permission checks",
+        "status": "PASS"
+      },
+      {
+        "name": "Self application lookup failure preserves declaration and signature observations",
+        "status": "PASS"
+      },
+      {
+        "name": "Declaration lookup failure preserves token observations",
+        "status": "PASS"
+      },
+      {
+        "name": "Signature lookup failure does not invalidate permission observations",
+        "status": "PASS"
+      },
+      {
+        "name": "Access manager creation failure leaves declarations and signature available",
+        "status": "PASS"
+      },
+      {
+        "name": "Thrown null, strings and errors without numeric codes are unknown",
+        "status": "PASS"
+      },
+      {
+        "name": "Unexpected raw permission result is not interpreted using another enum",
+        "status": "PASS"
+      },
+      {
+        "name": "Invalid self token does not authorize a query for a different identity",
+        "status": "PASS"
+      },
+      {
+        "name": "Only complete hexadecimal fingerprints and enum provision values are exported",
+        "status": "PASS"
+      },
+      {
+        "name": "Colon-separated SHA-256 normalizes to exactly 64 hexadecimal digits",
+        "status": "PASS"
+      },
+      {
+        "name": "Malformed declaration records cannot establish missing names",
+        "status": "PASS"
+      },
+      {
+        "name": "Bounded declaration scan does not convert an unscanned permission to absent",
+        "status": "PASS"
+      },
+      {
+        "name": "Unavailable public API methods do not throw out of the diagnostic collector",
+        "status": "PASS"
+      },
+      {
+        "name": "Largest accepted numeric values preserve the complete ASCII output budget",
+        "status": "PASS"
+      },
+      {
+        "name": "Repeated calls re-query current state instead of caching the startup observation",
+        "status": "PASS"
+      }
+    ]
+  },
+  "host_text_checks": {
+    "status": "passed",
+    "unicode_samples": 12,
+    "budgets_per_sample": 10,
+    "range_cases": 120,
+    "worst_header_utf8_bytes": 3074,
+    "source": "/workspace/scratch/2bcebaed64a4/ScarletNX/dist/harmony/entry/src/main/ets/diagnostics/DiagnosticText.ets",
+    "boundary": "Host execution of stripped TypeScript only; no SDK build or device result."
+  },
+  "verification_boundary": "New diagnostic ArkTS: host checks only. Separate ACL metadata HAP: official packing tool and payload verification, unchanged 0.1.7 ABC/native; not signed or device tested.",
+  "native_source_diff_empty": true,
+  "declared_permissions": [
+    "ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY"
+  ],
+  "production_inputs": [
+    {
+      "path": "AppScope/app.json5",
+      "bytes": 245,
+      "sha256": "553fa5a0f185c4712b664c84a9923b1f78a2af6d3af0c522b4977e0fbfccb8bf"
+    },
+    {
+      "path": "oh-package.json5",
+      "bytes": 189,
+      "sha256": "7345d2354a279004380051d1ed40d337113291d47f8e77ec86766f5d84e94b66"
+    },
+    {
+      "path": "entry/oh-package.json5",
+      "bytes": 324,
+      "sha256": "75d3b64ba9158e63c21e3e1d5e9865f1291fbadd54fa13aaf944b90917ddbeee"
+    },
+    {
+      "path": "entry/src/main/module.json5",
+      "bytes": 1294,
+      "sha256": "11203a200a22417d75e322a8b0db80a0994ddaf20d0af3cffa13bafd8e484fac"
+    },
+    {
+      "path": "entry/src/main/ets/entryability/EntryAbility.ets",
+      "bytes": 7855,
+      "sha256": "0845a1b07b5d8e3640995465de5c7a2cd04644c1b38b7efd65ba037cc00458dd"
+    },
+    {
+      "path": "entry/src/main/ets/pages/Index.ets",
+      "bytes": 7926,
+      "sha256": "05b18f6f054a246310f35b4e4f2c175766100bc50020da4a5f88c2abea378638"
+    },
+    {
+      "path": "entry/src/main/ets/diagnostics/ExecutionPolicy.ets",
+      "bytes": 6214,
+      "sha256": "8c04cf4d840aa274d31f29130f7ecd5b9e92ba7779b6f72477975fd5c447620b"
+    },
+    {
+      "path": "entry/src/main/ets/diagnostics/DiagnosticText.ets",
+      "bytes": 1240,
+      "sha256": "93c2153dd691b8ea4184c82b1b2439240eeccd371cb032ba4e14bf1c2dddda59"
+    }
+  ],
+  "independent_review": {
+    "path": "policy-integration-review-0.1.8.md",
+    "sha256": "a90180c8e2c196aa7a66cd06851c2f9b841fdbc7add07d068adf212dc9ccb3d4",
+    "conclusion": "No production source blocker found; candidate-only; SDK and phone results unavailable."
+  },
+  "separate_acl_hap": {
+    "status": "ROOT_INDEPENDENT_PACKAGE_CHECK_PASSED",
+    "base_hap": "ScarletNX-Harmony-0.1.7-arm64-unsigned.hap",
+    "output_hap": "ScarletNX-Harmony-0.1.8-acl-arm64-unsigned.hap",
+    "bytes": 74521046,
+    "sha256": "7568a6416cc9eef03e503bab1ac44b009c8522b07f21c496daea665e347c69d0",
+    "entry_count": 46,
+    "payloads_identical": 44,
+    "changed_entries": [
+      "module.json",
+      "pack.info"
+    ],
+    "json_changes_limited_to_declared_permission_and_versions": true,
+    "source_code_recompiled": false,
+    "new_execution_policy_arkts_included": false,
+    "signed": false,
+    "device_tested": false
+  }
+}

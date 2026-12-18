@@ -1,0 +1,24 @@
+{
+  "source_name": "ScarletNX-20261202T234047.txt?source=broker",
+  "source_bytes": 5657758,
+  "source_sha256": "27cd1b9aed58590b35542650b5566fb73c5c4b01a29518e7a87e6aa7ad0eeb20",
+  "source_lines": 75030,
+  "capture_counts": {
+    "vkCreateGraphicsPipelines": 41,
+    "vkCreateShaderModule": 23
+  },
+  "captures": 64,
+  "completed_captures": 63,
+  "unfinished": [
+    {
+      "section": "current-game/gpu-diagnostics/current/capture-005.txt",
+      "sequence": 70,
+      "tid": 57304,
+      "operation": "vkCreateGraphicsPipelines",
+      "hash": "aa86350225dde607",
+      "complete": false,
+      "inputs": "COMPLETE_INPUTS"
+    }
+  ],
+  "analysis_scope": "Offline analysis of supplied phone log; no new phone run"
+}

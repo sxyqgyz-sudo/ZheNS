@@ -1,0 +1,290 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+# appletOE and appletAE: the applet manager, its proxies and storages (am.c)
+
+type nn::am::AppletMessage = u32;
+type nn::am::service::AppletKind = u64;
+type nn::oe::DisplayVersion = bytes<0x10>;
+type nn::oe::ApplicationLicenseType = u8;
+type nn::am::service::LibraryAppletInfo = struct {
+    u32 applet_id;
+    u32 library_applet_mode;
+};
+type nn::pdm::ApplicationPlayStatistics = bytes<0x18, 8>;
+
+interface nn::am::service::IApplicationProxyService is appletOE {
+    [0] OpenApplicationProxy(pid, handle<copy, process> process) -> object<nn::am::service::IApplicationProxy> proxy;
+    # The newer protocol adds a u32 before the reserved PID slot (Switchbrew: OpenApplicationProxy2).
+    [10] OpenApplicationProxy2(u32 version, pid, handle<copy, process> process)
+        -> object<nn::am::service::IApplicationProxy> proxy;
+}
+# 350 opens a system application's proxy, an IApplicationProxy as appletOE's is. The other proxies are the system
+# applets'
+interface nn::am::service::IAllSystemAppletProxiesService is appletAE {
+    [350] OpenSystemApplicationProxy(pid, handle<copy, process> process)
+        -> object<nn::am::service::IApplicationProxy> proxy;
+}
+
+interface nn::am::service::IApplicationProxy {
+    [0] GetCommonStateGetter() -> object<nn::am::service::ICommonStateGetter> getter;
+    [1] GetSelfController() -> object<nn::am::service::ISelfController> controller;
+    [2] GetWindowController() -> object<nn::am::service::IWindowController> controller;
+    [3] GetAudioController() -> object<nn::am::service::IAudioController> controller;
+    [4] GetDisplayController() -> object<nn::am::service::IDisplayController> controller;
+    [10] GetProcessWindingController() -> object<nn::am::service::IProcessWindingController> controller;
+    [11] GetLibraryAppletCreator() -> object<nn::am::service::ILibraryAppletCreator> creator;
+    [20] GetApplicationFunctions() -> object<nn::am::service::IApplicationFunctions> functions;
+    # an Ounce application's proxy: an object whose commands no game seen yet calls
+    [40] GetPerformanceFunctions() -> object<nn::am::service::IPerformanceFunctions> functions;
+    [60] GetGraphicsScalingParametersFunctions()
+        -> object<nn::am::service::IGraphicsScalingParametersFunctions> functions;
+    [1000] GetDebugFunctions() -> object<nn::am::service::IDebugFunctions> functions;
+}
+
+interface nn::am::service::ICommonStateGetter {
+    [0] GetEventHandle() -> handle<copy, event> event;
+    [1] ReceiveMessage() -> nn::am::AppletMessage message;
+    @stub [2] GetThisAppletKind() -> nn::am::service::AppletKind kind;
+    [5] GetOperationMode() -> u8 mode;
+    [6] GetPerformanceMode() -> u32 mode;
+    @stub [8] GetBootMode() -> u8 mode;
+    [9] GetCurrentFocusState() -> u8 state;
+    [10] RequestToAcquireSleepLock();
+    @stub [11] ReleaseSleepLock();
+    @stub [12] ReleaseSleepLockTransiently();
+    [13] GetAcquiredSleepLockEvent() -> handle<copy, event> event;
+    [30] GetHomeButtonReaderLockAccessor() -> object<nn::am::service::ILockAccessor> accessor;
+    [31] GetReaderLockAccessorEx(u32 button_type) -> object<nn::am::service::ILockAccessor> accessor;
+    [32] GetWriterLockAccessorEx(u32 button_type) -> object<nn::am::service::ILockAccessor> accessor;
+    [50] IsVrModeEnabled() -> b8 enabled;
+    [51] SetVrModeEnabled(b8 enabled);
+    @stub [52] SetLcdBacklighOffEnabled(b8 enabled);
+    # 7.0.0+, what libnx turns VR mode with from then
+    [53] BeginVrModeEx();
+    [54] EndVrModeEx();
+    @stub [55] IsInControllerFirmwareUpdateSection() -> b8 in_section;
+    @stub [59] SetVrPositionForDebug(i32 x, i32 y, i32 width, i32 height);
+    [60] GetDefaultDisplayResolution() -> (i32 width, i32 height);
+    [61] GetDefaultDisplayResolutionChangeEvent() -> handle<copy, event> event;
+    [62] GetHdcpAuthenticationState() -> i32 state;
+    [63] GetHdcpAuthenticationStateChangeEvent() -> handle<copy, event> event;
+    [66] SetCpuBoostMode(u32 mode);
+    @stub [67] CancelCpuBoostMode();
+    @stub [68] GetBuiltInDisplayType() -> i32 type;
+    [91] GetCurrentPerformanceConfiguration() -> u32 configuration;
+    # 21.0.0+
+    [130] EnableStartupLogoDisappearedMessage();
+    # 9.0.0+, a nn::settings::system::PlatformRegion
+    [300] GetSettingsPlatformRegion() -> u32 region;
+    @stub [900] SetRequestExitToLibraryAppletAtExecuteNextProgramEnabled();
+    # 19.0.0+
+    [1000] BeginVrMode3d();
+    [1001] EndVrMode3d();
+    [1002] IsVrModeEnabled3d() -> b8 enabled;
+}
+
+# a lock on a system button (the home button's): no home menu here waits for it, so a lock is always granted, and
+# the event is signaled from the start and when it is released
+interface nn::am::service::ILockAccessor {
+    [1] TryLock(b8 return_handle) -> (b8 is_locked, handle<copy, event> event);
+    [2] Unlock();
+    [3] GetEvent() -> handle<copy, event> event;
+    [4] IsLocked() -> b8 is_locked;
+}
+
+interface nn::am::service::ISelfController {
+    [0] Exit();
+    @stub [1] LockExit();
+    @stub [2] UnlockExit();
+    @stub [3] EnterFatalSection();
+    @stub [4] LeaveFatalSection();
+    [9] GetLibraryAppletLaunchableEvent() -> handle<copy, event> event;
+    @stub [10] SetScreenShotPermission(u32 permission);
+    @stub [11] SetOperationModeChangedNotification(b8 enabled);
+    @stub [12] SetPerformanceModeChangedNotification(b8 enabled);
+    @stub [13] SetFocusHandlingMode(b8 notify, b8 background, b8 suspend);
+    @stub [14] SetRestartMessageEnabled(b8 enabled);
+    @stub [16] SetOutOfFocusSuspendingEnabled(b8 enabled);
+    # 3.0.0+. How the album turns the game's screenshots, which are written here as they come
+    @stub [19] SetAlbumImageOrientation(u32 orientation);
+    [40] CreateManagedDisplayLayer() -> u64 layer_id;
+    @stub [41] IsSystemBufferSharingEnabled();
+    [44] CreateManagedDisplaySeparableLayer() -> (u64 layer_id, u64 recording_layer_id);
+    [62] SetIdleTimeDetectionExtension(u32 extension);
+    [63] GetIdleTimeDetectionExtension() -> u32 extension;
+    # 5.0.0+
+    [68] SetAutoSleepDisabled(b8 disabled);
+    [69] IsAutoSleepDisabled() -> b8 disabled;
+    @stub [90] GetAccumulatedSuspendedTickValue() -> u64 tick;
+    [91] GetAccumulatedSuspendedTickChangedEvent() -> handle<copy, event> event;
+    @stub [100] SetAlbumImageTakenNotificationEnabled(b8 enabled);
+    @stub [110] SetApplicationAlbumUserData(buffer<u8, 0x21> data);
+    @stub [120] SaveCurrentScreenshot(i32 option);
+    [2000] GetGraphicsSupervisor() -> handle<copy, session> session;
+    # the Ounce's: whether a chat's screen sharing carries the game's audio, which the host has no use for. Switchbrew's
+    # name. The b8 is the argument of the other Set...Enabled commands, which the stub doesn't read
+    @stub [2400] SetRtcScreenSharingAudioEnabled(b8 enabled);
+}
+
+interface nn::am::service::IWindowController {
+    [1] GetAppletResourceUserId() -> nn::applet::AppletResourceUserId aruid;
+    @stub [10] AcquireForegroundRights();
+    @stub [11] ReleaseForegroundRights();
+    @stub [12] RejectToChangeIntoBackground();
+}
+
+interface nn::am::service::IAudioController {
+    [0] SetExpectedMasterVolume(f32 main_volume, f32 library_volume);
+    [1] GetMainAppletExpectedMasterVolume() -> f32 volume;
+    [2] GetLibraryAppletExpectedMasterVolume() -> f32 volume;
+    [3] ChangeMainAppletMasterVolume(f32 volume, i64 fade_time_ns);
+    @stub [4] SetTransparentVolumeRate(f32 rate);
+}
+
+interface nn::am::service::IDisplayController {
+}
+interface nn::am::service::IPerformanceFunctions {
+}
+@fallback(quiet_ok)
+interface nn::am::service::IProcessWindingController {
+}
+interface nn::am::service::IDebugFunctions {
+}
+
+interface nn::am::service::IGraphicsScalingParametersFunctions {
+    [10] GetGraphicsScalingParameters() -> (u32 graphics_scale, u32 screen_ratio_numerator, u32 screen_ratio_denominator);
+    [1050] SetGraphicsScaleChangedNotificationEnabled(b8 enabled);
+}
+
+interface nn::am::service::IApplicationFunctions {
+    [1] PopLaunchParameter(u32 kind) -> object<nn::am::service::IStorage> storage;
+    @stub [20] EnsureSaveData(nn::account::Uid uid) -> u64 required_size;
+    [21] GetDesiredLanguage() -> nn::settings::LanguageCode code;
+    @stub [22] SetTerminateResult(u32 result);
+    [23] GetDisplayVersion() -> nn::oe::DisplayVersion version;
+    [25] ExtendSaveData(u8 type, nn::account::Uid uid, i64 normal_size, i64 journal_size) -> i64 required_size;
+    [26] GetSaveDataSize(u8 type, nn::account::Uid uid) -> (i64 normal_size, i64 journal_size);
+    [27] CreateCacheStorage(u16 index, i64 normal_size, i64 journal_size)
+        -> (u32 target_media, i64 required_size);
+    [28] GetSaveDataSizeMax() -> (i64 normal_size, i64 journal_size);
+    @stub [32] BeginBlockingHomeButton(i64 timeout_ns);
+    @stub [33] EndBlockingHomeButton();
+    @stub [34] SelectApplicationLicense(array<nn::oe::ApplicationLicenseType, 5> types)
+        -> nn::oe::ApplicationLicenseType type;
+    @stub [35] GetDeviceSaveDataSizeMax() -> (i64 normal_size, i64 journal_size);
+    # 14.0.0+, its signature read from its name
+    [37] GetLimitedApplicationLicenseUpgradableEvent() -> handle<copy, event> event;
+    [40] NotifyRunning() -> b8 became_running;
+    [50] GetPseudoDeviceId() -> nn::util::Uuid id;
+    @stub [60] SetMediaPlaybackStateForApplication(b8 playing);
+    @stub [66] InitializeGamePlayRecording(u64 size, handle<copy, transfer_memory> transfer_memory);
+    @stub [67] SetGamePlayRecordingState(u32 state);
+    @stub [68] RequestFlushGamePlayingMovieForDebug();
+    @stub [90] EnableApplicationCrashReport(b8 enabled);
+    @stub [100] InitializeApplicationCopyrightFrameBuffer(i32 width, i32 height, u64 size,
+                                                          handle<copy, transfer_memory> transfer_memory);
+    @stub [101] SetApplicationCopyrightImage(i32 x, i32 y, i32 width, i32 height, i32 window_origin_mode,
+                                             buffer<u8, 0x45> image);
+    @stub [110] QueryApplicationPlayStatistics(array<nn::pdm::ApplicationPlayStatistics, 6> statistics,
+                                               array<nn::ApplicationId, 5> application_ids) -> i32 count;
+    [120] ExecuteProgram(u32 kind, u64 value);
+    # 6.0.0+: what a program hands the next one it launches, popped as LaunchParameterKind UserChannel
+    [121] ClearUserChannel();
+    [122] UnpopToUserChannel(object<nn::am::service::IStorage> storage);
+    # 5.0.0+
+    [123] GetPreviousProgramIndex() -> i32 index;
+    @stub [124] EnableApplicationAllThreadDumpOnCrash(b8 enabled);
+    [130] GetGpuErrorDetectedSystemEvent() -> handle<copy, event> event;
+    [140] GetFriendInvitationStorageChannelEvent() -> handle<copy, event> event;
+    [141] TryPopFromFriendInvitationStorageChannel() -> object<nn::am::service::IStorage> storage;
+    [150] GetNotificationStorageChannelEvent() -> handle<copy, event> event;
+    [151] TryPopFromNotificationStorageChannel() -> object<nn::am::service::IStorage> storage;
+    [160] GetHealthWarningDisappearedSystemEvent() -> handle<copy, event> event;
+    @stub [170] SetHdcpAuthenticationActivated(b8 activated);
+    # 20.0.0+, unnamed on Switchbrew; Eden's Unknown210 gives an event
+    [210] GetUnknownEvent210() -> handle<copy, event> event;
+    # nn::album::InitializeMovieMaker's: the movie maker, over its work memory
+    [1000] CreateMovieMaker(u64 size, handle<copy, transfer_memory> transfer_memory)
+        -> object<nn::am::service::IMovieMaker> movie_maker;
+}
+
+# CreateMovieMaker's: grc's movie maker, and the offscreen layer am made for the game to draw the movie in
+interface nn::am::service::IMovieMaker {
+    [0] GetGrcMovieMaker() -> object<nn::grcsrv::IMovieMaker> movie_maker;
+    [1] GetLayerHandle() -> u64 layer_handle;
+}
+
+# grc's movie maker: the album's movie of what the game draws in an offscreen layer, a buffer queue of vi's that is
+# never shown, reached through the video proxy's binder. The commands are read from the SDK's nn::grcsrv client. This
+# runtime records no movie: a recording is refused (am.c)
+type nn::grcsrv::OffscreenRecordingParameter = bytes<0x80, 8>;
+interface nn::grcsrv::IMovieMaker {
+    [2] CreateVideoProxy() -> object<nns::hosbinder::IHOSBinderDriver> proxy;
+    [9] SetAlbumShimLibraryVersion(u64 version);
+    [10] OpenOffscreenLayer(u64 layer_handle) -> i32 binder_id;
+    [11] CloseOffscreenLayer(u64 layer_handle);
+    [20] StartOffscreenRecording(u64 layer_handle);
+    [21] AbortOffscreenRecording(u64 layer_handle);
+    [22] RequestOffscreenRecordingFinishReady(u64 layer_handle);
+    [23] CompleteOffscreenRecordingFinish(u64 layer_handle, buffer<u8, 5> data);
+    [24] StartOffscreenRecordingEx(u64 layer_handle, nn::grcsrv::OffscreenRecordingParameter parameter);
+    [25] CompleteOffscreenRecordingFinishEx0(u64 layer_handle, buffer<u8, 5> data, buffer<u8, 5> thumbnail,
+                                             i32 thumbnail_width, i32 thumbnail_height);
+    # the movie's nn::capsrv::ApplicationAlbumEntry
+    [26] CompleteOffscreenRecordingFinishEx1(u64 layer_handle, buffer<u8, 5> data, buffer<u8, 5> thumbnail,
+                                             i32 thumbnail_width, i32 thumbnail_height) -> bytes<0x20, 8> entry;
+    [30] GetOffscreenLayerError(u64 layer_handle);
+    [41] EncodeOffscreenLayerAudioSample(u64 layer_handle, buffer<u8, 5> sample) -> u64 encoded_size;
+    [50] GetOffscreenLayerRecordingFinishReadyEvent(u64 layer_handle) -> handle<copy, event> event;
+    [52] GetOffscreenLayerAudioEncodeReadyEvent(u64 layer_handle) -> handle<copy, event> event;
+}
+
+interface nn::am::service::ILibraryAppletCreator {
+    [0] CreateLibraryApplet(u32 applet_id, u32 library_applet_mode)
+        -> object<nn::am::service::ILibraryAppletAccessor> accessor;
+    [3] CreateLibraryAppletEx(u32 applet_id, u32 library_applet_mode, u64 thread_id)
+        -> object<nn::am::service::ILibraryAppletAccessor> accessor;
+    [10] CreateStorage(i64 size) -> object<nn::am::service::IStorage> storage;
+    [11] CreateTransferMemoryStorage(b8 is_writable, i64 size, handle<copy, transfer_memory> transfer_memory)
+        -> object<nn::am::service::IStorage> storage;
+    [12] CreateHandleStorage(i64 size, handle<copy, transfer_memory> transfer_memory)
+        -> object<nn::am::service::IStorage> storage;
+}
+
+# Library applet lifecycle and storage channels, including inline software keyboard replies.
+interface nn::am::service::ILibraryAppletAccessor {
+    [0] GetAppletStateChangedEvent() -> handle<copy, event> event;
+    [1] IsCompleted() -> b8 completed;
+    @stub [10] Start();
+    [20] RequestExit();
+    [25] Terminate();
+    @stub [30] GetResult();
+    @stub [50] SetOutOfFocusApplicationSuspendingEnabled(b8 enabled);
+    @stub [60] PresetLibraryAppletGpuTimeSliceZero();
+    # SDK 20 and 22: StartLibraryApplet calls 90, then waits on 170's event beside the state's (a WaitAny on both).
+    # What they are for isn't known: 170's event is never signaled here, as in Eglantine
+    @stub [90] Unknown90();
+    [100] PushInData(object<nn::am::service::IStorage> storage);
+    [101] PopOutData() -> object<nn::am::service::IStorage> storage;
+    [103] PushInteractiveInData(object<nn::am::service::IStorage> storage);
+    [104] PopInteractiveOutData() -> object<nn::am::service::IStorage> storage;
+    [105] GetPopOutDataEvent() -> handle<copy, event> event;
+    [106] GetPopInteractiveOutDataEvent() -> handle<copy, event> event;
+    [120] GetLibraryAppletInfo() -> nn::am::service::LibraryAppletInfo info;
+    @stub [150] RequestForAppletToGetForeground();
+    [170] GetUnknown170Event() -> handle<copy, event> event;
+}
+
+interface nn::am::service::IStorage {
+    [0] Open() -> object<nn::am::service::IStorageAccessor> accessor;
+    [1] OpenTransferStorage() -> object<nn::am::service::ITransferStorageAccessor> accessor;
+}
+interface nn::am::service::IStorageAccessor {
+    [0] GetSize() -> i64 size;
+    [10] Write(i64 offset, buffer<u8, 0x21> data);
+    [11] Read(i64 offset, buffer<u8, 0x22> data);
+}
+interface nn::am::service::ITransferStorageAccessor {
+    [0] GetSize() -> i64 size;
+    [1] GetHandle() -> (i64 size, handle<copy, transfer_memory> transfer_memory);
+}

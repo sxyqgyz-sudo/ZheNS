@@ -1,0 +1,24 @@
+[
+  {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/workspace/scratch/2bcebaed64a4/ScarletNX/src",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/bc-report-throttle-production.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/bc-report-throttle"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/bc-report-throttle"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ohos",
+    "exit": 0,
+    "stdout": "PASS: 4342 checks, 0 failed\n",
+    "stderr": ""
+  },
+  {
+    "name": "asan",
+    "exit": 0,
+    "stdout": "PASS: 4342 checks, 0 failed\n",
+    "stderr": ""
+  }
+]

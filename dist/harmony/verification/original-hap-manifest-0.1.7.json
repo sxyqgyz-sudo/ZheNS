@@ -1,0 +1,13 @@
+{
+  "status": "ORIGINAL_UNSIGNED_HAP_CHECKED",
+  "original_hap": "ScarletNX-Harmony-0.1.7-arm64-unsigned.hap",
+  "sha256": "479ff76cd5ce6e6673d88e1d7725e6f89a1b5561e5441c166686ab0c0fdf0c30",
+  "bytes": 74520978,
+  "requestPermissions": [],
+  "app_version": "0.1.7",
+  "version_code": 10007,
+  "target_api_encoded": 50004016,
+  "compile_sdk": "26.0.0.105",
+  "entries": 46,
+  "installed_signed_hap_not_available": true
+}

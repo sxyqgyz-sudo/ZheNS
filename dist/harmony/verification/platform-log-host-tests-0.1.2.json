@@ -1,0 +1,12 @@
+[
+  {
+    "command": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 -std=gnu23 -O1 -g -Isrc -Ibuild-harmony/settingsgen -Ibuild-harmony/generated/include -I.cache/cpm/libdeflate/v1.26 -ffunction-sections -fdata-sections -Wall -Wextra -Werror -pthread tests/platform_log.c src/common/utilities/base.c src/common/utilities/common.c src/common/platform/file.c src/common/platform/file_map.c src/common/platform/file_share.c src/common/platform/file_replace.c src/common/platform/thread.c build-harmony/settingsgen/settings.c -Wl,--gc-sections -o /workspace/scratch/2bcebaed64a4/verification/linkat-fix/platform-log-test",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "/workspace/scratch/2bcebaed64a4/verification/linkat-fix/platform-log-test /workspace/scratch/2bcebaed64a4/verification/linkat-fix/platform-log-fixtures",
+    "exit_code": 0,
+    "output": "47 checks, 0 failed\n"
+  }
+]

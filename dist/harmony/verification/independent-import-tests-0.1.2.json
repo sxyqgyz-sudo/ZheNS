@@ -1,0 +1,63 @@
+{
+  "scope": "Independent host execution using real current and baseline source; no phone execution",
+  "sources": {
+    "src/gui/harmony_import.c": "b88e0dc94db03f755712e5244734f99b8734d195341e6bcdb16cb8012aac2835",
+    "src/gui/harmony_import.h": "bd8a391f78eaa56e33fd4ab89d6f2320a76b379a719d8b96f6b84d261237ac17",
+    "tests/harmony_import.c": "1fcd76f4656595c2208ce71afbf7ca95c19bf2796529977bfa5488cb6bcf925b"
+  },
+  "fixed": {
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Isrc",
+      "-Isrc/gui",
+      "tests/harmony_import.c",
+      "src/gui/harmony_import.c",
+      "-Wl,--wrap=write,--wrap=fsync,--wrap=linkat,--wrap=renameat2",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/fixed"
+    ],
+    "compile_exit": 0,
+    "compile_output": "",
+    "run_args": [],
+    "run_exit": 0,
+    "run_output": "PASS: 88 HarmonyOS file import checks (host execution; no device or game runtime claim)\n"
+  },
+  "baseline": {
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Isrc",
+      "-Isrc/gui",
+      "tests/harmony_import.c",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/harmony_import_baseline.c",
+      "-Wl,--wrap=write,--wrap=fsync,--wrap=linkat,--wrap=renameat2",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/baseline"
+    ],
+    "compile_exit": 0,
+    "compile_output": "",
+    "run_args": [
+      "--expect-link-permission-failure"
+    ],
+    "run_exit": 0,
+    "run_output": "PASS: reproduced baseline linkat EACCES: Cannot commit the imported file: Permission denied (10 checks)\n"
+  },
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0"
+}

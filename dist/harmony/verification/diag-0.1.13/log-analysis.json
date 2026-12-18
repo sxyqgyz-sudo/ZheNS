@@ -1,0 +1,94 @@
+{
+  "input_name": "ScarletNX-20261203T002540.txt",
+  "input_bytes": 11262571,
+  "input_lines": 130312,
+  "input_sha256": "550b77f52d146ad416efc5a5bbaf143329726eba631ddd7f566c4dc8e1b1cff2",
+  "game": {
+    "version": "0.1.12-diag",
+    "commit": "165cb8e24dfd937e466fd78eda81ee56b207ff13",
+    "pid": 39192,
+    "gpu_session": "63010561855452"
+  },
+  "export_pid": 40346,
+  "historical_sessions": [
+    {
+      "section": "session-previous.log",
+      "version": "0.1.11-reconv",
+      "pid": 14007,
+      "failure": "seal.mprotect EINVAL"
+    },
+    {
+      "section": "runtime-previous.log",
+      "version": "0.1.10-gpu",
+      "pid": 56661,
+      "failure": "SIGSEGV in GPU compiler"
+    }
+  ],
+  "execution_preflight": "passed: sealed/published/executed expected=42 returned=42",
+  "preflight_ms": 16.205,
+  "graphics": {
+    "current_captures": 64,
+    "current_operations": {
+      "vkCreateGraphicsPipelines": 28,
+      "vkCreateShaderModule": 36
+    },
+    "current_incomplete_calls": [],
+    "retained_sequence_min": 88,
+    "retained_sequence_max": 151,
+    "current_capture_results": {
+      "0": 64
+    },
+    "runtime_begin_count": 151,
+    "runtime_complete_count": 151,
+    "runtime_missing_complete": [],
+    "runtime_nonzero_results": [],
+    "current_spirv_blobs": 92,
+    "current_unique_modules": 42,
+    "previous_blobs": 105,
+    "previous_unique_modules": 23
+  },
+  "current_runtime_last_timed_line": "[  35.06] IPC nn::hid::IHidServer cmd 206",
+  "frame_progress": [
+    "[  21.29] perf: 0.4 frames a second over 5.0 s (2 shown in all)",
+    "[  26.30] perf: 11.2 frames a second over 5.0 s (58 shown in all)",
+    "[  31.31] perf: 0.2 frames a second over 5.0 s (59 shown in all)"
+  ],
+  "translation_failures": [
+    "[  15.62] vulkan: fragment 2d299056a23f8bda not translated: untracked texture handle R2 of TEX.B at 88: IPA at 60",
+    "[  15.62] vulkan: fragment deaa6692df563c3e not translated: untracked texture handle R6 of TEX.B at a0: IPA at 78",
+    "[  27.95] vulkan: shader 51630a51c00a2f35 (stage 4) not translated: untracked texture handle R10 of TEX.B at 1600: LDG at 15a8",
+    "[  27.95] vulkan: shader e79aa28ff540969b (stage 4) not translated: untracked texture handle R14 of TEX.B at 1118: LDG at 10c0",
+    "[  30.35] vulkan: shader 188e64a7230951a6 (stage 4) not translated: untracked texture handle R10 of TEX.B at 2ce0: LDG at 2c88",
+    "[  33.15] vulkan: shader fdc66357f6246506 (stage 4) not translated: untracked texture handle R10 of TEX.B at 1c00: LDG at 1ba8",
+    "[  33.18] vulkan: shader fb2fdd0a2777e328 (stage 4) not translated: untracked texture handle R10 of TEX.B at 1d68: LDG at 1d18"
+  ],
+  "bc_progress": [
+    "[  21.88] vulkan: BC conversion recorded BC4 UNORM -> ETC2/EAC: selected_format=153, blocks=1, submit=5; GPU completion pending",
+    "[  21.97] vulkan: BC conversion progress BC4 UNORM -> ETC2/EAC: recorded_dispatches=1 recorded_blocks=1 gpu_completed_dispatches=1 gpu_completed_blocks=1 completion_unknown_dispatches=0 completion_unknown_blocks=0 through_submit=5",
+    "[  26.53] vulkan: BC conversion recorded BC3 -> ETC2/EAC: selected_format=152, blocks=4096, submit=124; GPU completion pending",
+    "[  27.75] vulkan: BC conversion recorded BC6H UFLOAT -> decoded pixels: selected_format=97, blocks=256, submit=124; GPU completion pending",
+    "[  27.76] vulkan: BC conversion recorded BC5 SNORM -> ETC2/EAC: selected_format=156, blocks=10880, submit=124; GPU completion pending",
+    "[  27.85] vulkan: BC conversion recorded BC5 UNORM -> ETC2/EAC: selected_format=155, blocks=5376, submit=125; GPU completion pending",
+    "[  27.85] vulkan: BC conversion recorded BC1 -> ETC2/EAC: selected_format=150, blocks=16256, submit=127; GPU completion pending",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 4992 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 4096 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 1024 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 256 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 64 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 16 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 4 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.21] vulkan: BC conversion diagnostics queue full or out of order: 1 blocks in submit 188 have unknown completion (conversion still recorded; rendering is not blocked)",
+    "[  32.26] vulkan: BC conversion recorded BC6H SFLOAT -> decoded pixels: selected_format=97, blocks=1024, submit=199; GPU completion pending",
+    "[  33.20] vulkan: BC conversion recorded BC7 -> ETC2/EAC: selected_format=152, blocks=10112, submit=243; GPU completion pending"
+  ],
+  "system_termination_reason": "not recorded in current session",
+  "conclusions_not_established": [
+    "black screen sole root cause",
+    "exit root cause",
+    "GPU execution correctness",
+    "OOM kill",
+    "game compatibility",
+    "displayed pixels from internal frame count"
+  ],
+  "new_release_scope": "bounded native diagnostics only; no shader execution semantics, GPU feature selection, waits, or file-import policy changes"
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "exact-source function control-flow probe, not device dlopen",
+  "official_source_url": "https://raw.githubusercontent.com/openharmony/third_party_musl/master/ldso/linux/namespace.c",
+  "official_source_sha256": "952717116214b58ad5791b8f8c0a6029a7088e1e59cd97c4441f82ddf9d26a66",
+  "results": [
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "../verification/elf-loader-0.1.3/namespace_errno_probe.c",
+        "-o",
+        "../verification/elf-loader-0.1.3/namespace-errno-probe"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "../verification/elf-loader-0.1.3/namespace-errno-probe"
+      ],
+      "exit": 0,
+      "output": "existing_path=1 namespace_denied=1 file_open_attempted=0 seed_errno=12 resulting_errno=12\nexisting_path=1 namespace_denied=1 file_open_attempted=0 seed_errno=2 resulting_errno=2\nexisting_path=1 namespace_denied=1 file_open_attempted=0 seed_errno=0 resulting_errno=0\n"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "scope": "Selected final-source evidence; diagnostics-only, no phone execution",
+  "files": [
+    {
+      "path": "011-vs010-install-metadata.json",
+      "bytes": 1733,
+      "sha256": "579c8ffc2e07360d795dae86fcfcfc2bfc396f01882cfdbcbc383a699e2210f8"
+    },
+    {
+      "path": "PHONE_LOG_ANALYSIS_ZH.md",
+      "bytes": 8170,
+      "sha256": "8b31f76fc432bc3093f197a12471caaeb5e44366c1f89ffd79d7c6fcebb3f173"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1179,
+      "sha256": "7004dd0ceeb5b9a3fdf5f8b4cd5701d91b98813cea7b420367941d8f524f7be8"
+    },
+    {
+      "path": "execution-environment/harmony.c.command.json",
+      "bytes": 2076,
+      "sha256": "66e670c7990195fa3a87f6a600139e3d26d8c742a7b9c48f4508eb225597dd57"
+    },
+    {
+      "path": "execution-environment/harmony.c.compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution-environment/harmony_execution.c.command.json",
+      "bytes": 2096,
+      "sha256": "5bb473d225c113d222a6bee49228cc50487cd3ae73fb47daae7c44fd561ffacd"
+    },
+    {
+      "path": "execution-environment/harmony_execution.c.compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution-environment/harmony_launch.c.command.json",
+      "bytes": 2090,
+      "sha256": "0de20bb463f3938ef240aeb7a59412406e67c48febb99a4c6993a9c2104bcc16"
+    },
+    {
+      "path": "execution-environment/harmony_launch.c.compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution-environment/host-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution-environment/host-results.json",
+      "bytes": 1663,
+      "sha256": "3fe98674f1d9088ddc14a5cb78c11bcd5b99826b514328f56fd3587d05fc2540"
+    },
+    {
+      "path": "execution-environment/host-test.log",
+      "bytes": 458,
+      "sha256": "19cb19cc03013b0cfd965284f70af6fe01ab8646968dc64513505c09d1476d18"
+    },
+    {
+      "path": "execution-environment/read-only-audit.json",
+      "bytes": 3937,
+      "sha256": "4aed1e53a989f30805cd66456be8910b0f92c316f0f049b860b213dcf131f8bc"
+    },
+    {
+      "path": "execution-environment/symbols.txt",
+      "bytes": 3217,
+      "sha256": "ef9264f92ae616a575642640bfdbd466e4583176278a0193cb6a26a24165327b"
+    },
+    {
+      "path": "execution-environment/verification.json",
+      "bytes": 1532,
+      "sha256": "c4a9989ec0f67116d573c4dd4ff0a3de679bf413f4a0834526b0b934b5700b41"
+    },
+    {
+      "path": "launch-preflight/0-harmony_launch_preflight.o.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launch-preflight/1-harmony_launch.o.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launch-preflight/2-model.o.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launch-preflight/3-i18n.o.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launch-preflight/4-gui_cn.o.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launch-preflight/catalog.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launch-preflight/link.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launch-preflight/report.json",
+      "bytes": 10067,
+      "sha256": "9c95b1d938b3b40bd620c45b3f40e9674b004b8838917cf17a00b38c2c16bf23"
+    },
+    {
+      "path": "launch-preflight/run.txt",
+      "bytes": 1218,
+      "sha256": "53d8803f4a2a2cf1540af9ecfb86a0c96f208f23b7cbc079e342a1c969e6ce90"
+    },
+    {
+      "path": "log-analysis.json",
+      "bytes": 2619,
+      "sha256": "f9df5f68bae0983230308014db278d5806cec79b85dd845b9b63e11dc15ddf8d"
+    },
+    {
+      "path": "session-current-excerpt.txt",
+      "bytes": 2687,
+      "sha256": "24d0e57623949bccdc0aaad71b630a6cf80a199a4afde6f75649a5f37afd406c"
+    },
+    {
+      "path": "toolchain/package_final.py",
+      "bytes": 9386,
+      "sha256": "3234ecd91f3f7d6a04cbdb41e210b175a39e3def5da586f7928228846e61fec1"
+    },
+    {
+      "path": "toolchain/run_native_build.py",
+      "bytes": 2471,
+      "sha256": "a92a58e9f70b518c0392dc39230ae5ea05467baa369b4c96cf26d0c2ab11f840"
+    },
+    {
+      "path": "toolchain/stage_release.py",
+      "bytes": 5040,
+      "sha256": "9f18ce30ebf2efa39652650ba0022879171ffe9509fba0727958febfb82ddb19"
+    },
+    {
+      "path": "toolchain/verify-final-package.py",
+      "bytes": 9660,
+      "sha256": "823fe971033ca3053c0e62ceeca90b8f588b3dde2c5d6d8cc17453a91bd962d9"
+    },
+    {
+      "path": "wx-memory/binary-comparison.json",
+      "bytes": 2884,
+      "sha256": "1c7a8ce6a67506c39c6d9092c0111578c11992457cc8b70ffe301a07db87f34d"
+    },
+    {
+      "path": "wx-memory/diagnostics-build.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wx-memory/diagnostics-results.json",
+      "bytes": 7103,
+      "sha256": "cbb8fdf30e00c4d91ec55ad3314a4f9394ccda6bfdf49852b4e94b6d9af1338c"
+    },
+    {
+      "path": "wx-memory/diagnostics-run.txt",
+      "bytes": 77,
+      "sha256": "87c136aa1aac474066866bb23f1ab300b2e57e39760d41ab2196e03a8453d0ef"
+    },
+    {
+      "path": "wx-memory/libmain-0.1.10-memory.txt",
+      "bytes": 9592,
+      "sha256": "34dee68297e4ce685294177927601597b82c1482b33bcefe82bdb5ea6263153c"
+    },
+    {
+      "path": "wx-memory/libmain-0.1.11-memory.txt",
+      "bytes": 9594,
+      "sha256": "f8636bf57891ee451bbd5478b95722d8bfd76f3f396ec84ac583c0dd3b1e8456"
+    },
+    {
+      "path": "wx-memory/ohos-code_memory_ohos.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wx-memory/ohos-code_publish_ohos.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wx-memory/probe-build.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wx-memory/probe.txt",
+      "bytes": 2682,
+      "sha256": "a0163d23d7a153febffdca740d7e202407a87cce6f80a1f3804ac761c57f8d92"
+    },
+    {
+      "path": "wx-memory/probe_execute_denied.txt",
+      "bytes": 2404,
+      "sha256": "aa4a6675d74655bf875c85eee0a03605c1ad176f586b48426ca01531049dd51c"
+    },
+    {
+      "path": "wx-memory/probe_file_execute_denied.txt",
+      "bytes": 1598,
+      "sha256": "01eb17e29fea2a43268b6049cf5808c4bd348f7333275661de60d8ecf055bb62"
+    }
+  ]
+}

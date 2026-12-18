@@ -1,0 +1,498 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+# The smaller services (misc.c): apm, lm, friend, ns, psm, fatal, csrng, mm, nfp, caps, bcat, nim, aoc,
+# irs, mii, ectx, spl, btm, audin, olsc. Names and argument types from Switchbrew, libnx and the SDK's own symbols
+
+# ================================================================ apm
+type nn::apm::PerformanceMode = i32;
+type nn::apm::PerformanceConfiguration = u32;
+
+# apm:p is nn::apm::IManagerPrivileged on the console, with the same command 0
+interface nn::apm::IManager is apm, apm:p, apm:am {
+    [0] OpenSession() -> object<nn::apm::ISession> session;
+    [1] GetPerformanceMode() -> nn::apm::PerformanceMode mode;
+    @stub [6] IsCpuOverclockEnabled() -> b8 enabled;
+}
+@fallback(quiet_ok)
+interface nn::apm::ISession {
+    [0] SetPerformanceConfiguration(nn::apm::PerformanceMode mode, nn::apm::PerformanceConfiguration config);
+    [1] GetPerformanceConfiguration(nn::apm::PerformanceMode mode) -> nn::apm::PerformanceConfiguration config;
+}
+
+# ================================================================ lm
+@fallback(quiet_ok)
+interface nn::lm::ILogService is lm {
+    [0] OpenLogger(pid) -> object<nn::lm::ILogger> logger;
+}
+@fallback(quiet_ok)
+interface nn::lm::ILogger {
+    [0] Log(buffer<u8, 0x21> message);
+}
+
+# ================================================================ friend
+type nn::friends::detail::ipc::SizedFriendFilter = bytes<0x10, 8>;
+type nn::friends::detail::ipc::SizedNotificationInfo = bytes<0x10, 8>;
+type nn::friends::detail::FriendImpl = bytes<0x200>;
+type nn::friends::PlayHistoryRegistrationKey = bytes<0x40>;
+
+# GameChat, which an Ounce game's SDK starts at boot (Switchbrew's Switch 2: Chat services). No chat runs: what else a
+# game asks of these answers as an undeclared command does
+@fallback(stub_ok)
+interface nn::chat::IUserService is chat:u {
+    [0] OpenUserShim() -> object<nn::chat::IUserShimScopedObject> shim;
+}
+@fallback(stub_ok)
+interface nn::chat::IUserShimScopedObject {
+    # the event official software's IsChatting uses
+    [1] GetChattingEvent() -> handle<copy, event> event;
+}
+
+# ntc, the network clock (Switchbrew's NTC services). Nothing goes on the network: the task that makes the network clock
+# available is done as it is asked for, its event signaled from the start, and the server's time is the host's. One
+# Ounce game opens it from its menus and used the object command 0 gave back
+interface nn::ntc::detail::service::IStaticService is ntc {
+    [0] OpenEnsureNetworkClockAvailabilityService(u32 event_clear_mode, u32 mode)
+        -> object<nn::ntc::detail::service::IEnsureNetworkClockAvailabilityService> service;
+    [100] SuspendAutonomicTimeCorrection();
+    [101] ResumeAutonomicTimeCorrection();
+}
+interface nn::ntc::detail::service::IEnsureNetworkClockAvailabilityService {
+    [0] StartTask();
+    [1] GetFinishNotificationEvent() -> handle<copy, event> event;
+    [2] GetResult();
+    [3] Cancel();
+    [4] IsProcessing() -> b8 processing;
+    [5] GetServerTime() -> i64 time;
+}
+
+# GameShare, which the console's chat module hosts too. A game can ask for its sizes at boot whether it shares or not, and
+# the SDK takes the object from command 0 and the memory from command 300 before any of it. No session ever starts:
+# what else a game asks of these answers as an undeclared command does. The names are guesses from the SDK's callers
+type nn::streamplay::HidSharedMemoryConfig = bytes<0x10, 8>; # the size to map, and where the data starts in it
+
+@fallback(stub_ok)
+interface nn::streamplay::IUserService is stpl:u {
+    [0] OpenUserShim(u32 version) -> object<nn::streamplay::IUserShimScopedObject> shim;
+}
+@fallback(stub_ok)
+interface nn::streamplay::IUserShimScopedObject {
+    [1] GetRequiredMemorySize(u8 type, u8 mode, i32 guests) -> u32 size;
+    # what GetRequiredMemorySize adds up: once, and three for each guest
+    [9] GetWorkBufferSizes(u8 type, u8 mode) -> (u64 common, u64 first, u64 second, u64 third);
+    [300] GetHidSharedMemory() -> (nn::streamplay::HidSharedMemoryConfig config, handle<copy, shared_memory> memory);
+}
+
+interface nn::friends::detail::ipc::IServiceCreator is friend:u, friend:v, friend:a {
+    [0] CreateFriendService() -> object<nn::friends::detail::ipc::IFriendService> service;
+    [1] CreateNotificationService(nn::account::Uid uid)
+        -> object<nn::friends::detail::ipc::INotificationService> service;
+    [2] CreateDaemonSuspendSessionService()
+        -> object<nn::friends::detail::ipc::IDaemonSuspendSessionService> service;
+}
+# no friends, and no network to fetch any
+interface nn::friends::detail::ipc::IFriendService {
+    [0] GetCompletionEvent() -> handle<copy, event> event;
+    @stub [10100] GetFriendListIds(i32 offset, nn::account::Uid uid, nn::friends::detail::ipc::SizedFriendFilter filter,
+                                   pid, array<nn::account::NetworkServiceAccountId, 0xa> ids) -> i32 count;
+    @stub [10101] GetFriendList(i32 offset, nn::account::Uid uid, nn::friends::detail::ipc::SizedFriendFilter filter,
+                                pid, array<nn::friends::detail::FriendImpl, 6> friends) -> i32 count;
+    @stub [10102] UpdateFriendInfo(nn::account::Uid uid, pid, array<nn::account::NetworkServiceAccountId, 9> ids,
+                                   array<nn::friends::detail::FriendImpl, 6> friends);
+    # nobody is a friend, and the list of none is always there to read
+    [10120] CheckFriendListAvailability(nn::account::Uid uid) -> b8 available;
+    # nobody blocked: a count of 0, and the list as the game sent it
+    @stub [10400] GetBlockedUserListIds(i32 offset, nn::account::Uid uid,
+                                        array<nn::account::NetworkServiceAccountId, 0xa> ids) -> i32 count;
+    # the user playing online, or no longer: no friend server to tell
+    @stub [10600] DeclareOpenOnlinePlaySession(nn::account::Uid uid);
+    @stub [10601] DeclareCloseOnlinePlaySession(nn::account::Uid uid);
+    # the key another console adds a play history with, which only the friend server makes: zeros, with no network
+    [10700] GetPlayHistoryRegistrationKey(b8 include_local, nn::account::Uid uid,
+                                          buffer<nn::friends::PlayHistoryRegistrationKey, 0x1a> key);
+}
+interface nn::friends::detail::ipc::INotificationService {
+    [0] GetEvent() -> handle<copy, event> event;
+    [2] Pop() -> nn::friends::detail::ipc::SizedNotificationInfo info;
+}
+interface nn::friends::detail::ipc::IDaemonSuspendSessionService {
+}
+
+# ================================================================ ns
+interface nn::ns::detail::IServiceGetterInterface is ns:am2, ns:ec, ns:rid, ns:rt, ns:web, ns:ro {
+    [7988] GetDynamicRightsInterface() -> object<nn::ns::detail::IDynamicRightsInterface> iface;
+    [7989] GetReadOnlyApplicationControlDataInterface()
+        -> object<nn::ns::detail::IReadOnlyApplicationControlDataInterface> iface;
+    [7991] GetReadOnlyApplicationRecordInterface() -> object<nn::ns::detail::IReadOnlyApplicationRecordInterface> iface;
+    [7992] GetECommerceInterface() -> object<nn::ns::detail::IECommerceInterface> iface;
+    [7993] GetApplicationVersionInterface() -> object<nn::ns::detail::IApplicationVersionInterface> iface;
+    [7994] GetFactoryResetInterface() -> object<nn::ns::detail::IFactoryResetInterface> iface;
+    [7995] GetAccountProxyInterface() -> object<nn::ns::detail::IAccountProxyInterface> iface;
+    [7996] GetApplicationManagerInterface() -> object<nn::ns::detail::IApplicationManagerInterface> iface;
+    [7997] GetDownloadTaskInterface() -> object<nn::ns::detail::IDownloadTaskInterface> iface;
+    [7998] GetContentManagementInterface() -> object<nn::ns::detail::IContentManagementInterface> iface;
+    [7999] GetDocumentInterface() -> object<nn::ns::detail::IDocumentInterface> iface;
+}
+# what ns hands out: each command succeeds
+@fallback(quiet_ok) interface nn::ns::detail::IDynamicRightsInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IReadOnlyApplicationControlDataInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IReadOnlyApplicationRecordInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IECommerceInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IApplicationVersionInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IFactoryResetInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IAccountProxyInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IApplicationManagerInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IDownloadTaskInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IContentManagementInterface {}
+@fallback(quiet_ok) interface nn::ns::detail::IDocumentInterface {}
+
+# ================================================================ caps, ectx: nothing served
+# caps:u, caps:a and caps:ss are three interfaces on the console
+interface nn::capsrv::sf::IAlbumApplicationService is caps:u, caps:a, caps:ss {
+}
+
+# ================================================================ caps:su
+# the pictures a game saves to the album, 1280x720 RGBA: written as PPM files in the game's captures folder, where F3
+# puts the window's (misc.c's caps_save). The layouts are the SDK's nn::capsrv client's
+type nn::capsrv::ScreenShotAttribute = bytes<0x40, 4>;
+type nn::capsrv::ApplicationData = bytes<0x404, 4>;
+type nn::capsrv::UserIdList = bytes<0x88, 8>;
+type nn::capsrv::AlbumFileDateTime = struct {
+    i16 year;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 minute;
+    u8 second;
+    u8 unique_id;
+};
+type nn::capsrv::ApplicationAlbumEntry = struct {
+    u64 size;
+    u64 hash;
+    nn::capsrv::AlbumFileDateTime datetime;
+    u8 storage;
+    u8 contents;
+    bytes<5> reserved;
+    u8 flags;
+};
+
+interface nn::capsrv::sf::IScreenShotApplicationService is caps:su {
+    @stub [32] SetShimLibraryVersion(u64 version, aruid);
+    [203] SaveScreenShotEx0(nn::capsrv::ScreenShotAttribute attribute, u32 report_option, aruid, buffer<u8, 0x45> image)
+        -> nn::capsrv::ApplicationAlbumEntry entry;
+    [205] SaveScreenShotEx1(nn::capsrv::ScreenShotAttribute attribute, u32 report_option, aruid,
+                            buffer<nn::capsrv::ApplicationData, 0x15> data, buffer<u8, 0x45> image)
+        -> nn::capsrv::ApplicationAlbumEntry entry;
+    # the applet resource user id without the client's pid, as the SDK sends this one
+    [210] SaveScreenShotEx2(nn::capsrv::ScreenShotAttribute attribute, u32 report_option, u64 applet_resource_user_id,
+                            buffer<nn::capsrv::UserIdList, 0x15> users, buffer<u8, 0x45> image)
+        -> nn::capsrv::ApplicationAlbumEntry entry;
+}
+interface nn::err::context::IWriterForApplication is ectx:aw {
+    [0] CreateContextRegistrar() -> object<nn::err::context::IContextRegistrar> registrar;
+}
+@fallback(quiet_ok) interface nn::err::context::IContextRegistrar {}
+
+# ================================================================ psm
+type nn::psm::ChargerType = u32;
+
+interface nn::psm::IPsmServer is psm {
+    [0] GetBatteryChargePercentage() -> u32 percentage;
+    [1] GetChargerType() -> nn::psm::ChargerType charger_type;
+    @stub [4] IsBatteryChargingEnabled() -> b8 enabled;
+    @stub [5] AcquireControllerPowerSupply();
+    [7] OpenSession() -> object<nn::psm::IPsmSession> session;
+}
+interface nn::psm::IPsmSession {
+    [0] BindStateChangeEvent() -> handle<copy, event> event;
+}
+
+# ================================================================ fatal:u
+type nn::fatalsrv::CpuContext = bytes<0x248, 8>;
+
+# a game that calls it is done
+interface nn::fatalsrv::IService is fatal:u {
+    [0] ThrowFatal(u32 result, pid);
+    [1] ThrowFatalWithPolicy(u32 result, u32 policy, pid);
+    [2] ThrowFatalWithCpuContext(u32 result, u32 policy, pid, buffer<nn::fatalsrv::CpuContext, 0x15> context);
+}
+
+# ================================================================ csrng, spl
+interface nn::spl::detail::IRandomInterface is csrng {
+    [0] GenerateRandomBytes(buffer<u8, 6> data);
+}
+# spl:mig is nn::spl::detail::ICryptoInterface on the console, with the same ids
+interface nn::spl::detail::IGeneralInterface is spl:, spl:mig {
+    @stub [0] GetConfig(u32 config_item) -> u64 value;
+    [7] GenerateRandomBytes(buffer<u8, 0xa> data);
+}
+
+# ================================================================ mm:u
+type nn::mmnv::Module = u32;
+type nn::mmnv::Priority = u32;
+type nn::mmnv::Setting = u32;
+
+# multimedia clock requests. The old forms name the module instead of a request id
+interface nn::mmnv::IRequest is mm:u {
+    [0] InitializeOld(nn::mmnv::Module module, nn::mmnv::Priority priority, u32 event_clear_mode);
+    [1] FinalizeOld(nn::mmnv::Module module);
+    [2] SetAndWaitOld(nn::mmnv::Module module, nn::mmnv::Setting min, nn::mmnv::Setting max);
+    [3] GetOld(nn::mmnv::Module module) -> nn::mmnv::Setting current;
+    [4] Initialize(nn::mmnv::Module module, nn::mmnv::Priority priority, u32 event_clear_mode) -> u32 request_id;
+    [5] Finalize(u32 request_id);
+    [6] SetAndWait(u32 request_id, nn::mmnv::Setting min, nn::mmnv::Setting max);
+    [7] Get(u32 request_id) -> nn::mmnv::Setting current;
+}
+
+# ================================================================ nfp:user, nfc:user
+type nn::nfc::DeviceHandle = bytes<8, 4>;
+
+@fallback(quiet_ok)
+interface nn::nfp::detail::IUserManager is nfp:user {
+    [0] CreateUserInterface() -> object<nn::nfp::detail::IUser> user;
+}
+@fallback(quiet_ok)
+interface nn::nfc::detail::IUserManager is nfc:user {
+    [0] CreateUserInterface() -> object<nn::nfc::detail::IUser> user;
+}
+# nfp as on a console with no NFC device available: amiibo aren't read here. The layouts are the SDK's (a game's
+# IUser proxy)
+type nn::nfp::TagInfo = bytes<0x58>;
+type nn::nfp::RegisterInfo = bytes<0x100>;
+type nn::nfp::CommonInfo = bytes<0x40>;
+type nn::nfp::ModelInfo = bytes<0x40>;
+interface nn::nfp::detail::IUser {
+    [0] Initialize(u64 applet_resource_user_id, pid, buffer<u8, 5> mcu_version_data);
+    [1] Finalize();
+    [2] ListDevices(array<nn::nfc::DeviceHandle, 0xa> devices) -> i32 count;
+    [3] StartDetection(nn::nfc::DeviceHandle device_handle);
+    [4] StopDetection(nn::nfc::DeviceHandle device_handle);
+    [5] Mount(nn::nfc::DeviceHandle device_handle, u32 model_type, u32 mount_target);
+    [6] Unmount(nn::nfc::DeviceHandle device_handle);
+    [7] OpenApplicationArea(nn::nfc::DeviceHandle device_handle, u32 access_id);
+    [8] GetApplicationArea(nn::nfc::DeviceHandle device_handle, buffer<u8, 6> data) -> u32 size;
+    [9] SetApplicationArea(nn::nfc::DeviceHandle device_handle, buffer<u8, 5> data);
+    [10] Flush(nn::nfc::DeviceHandle device_handle);
+    [11] Restore(nn::nfc::DeviceHandle device_handle);
+    [12] CreateApplicationArea(nn::nfc::DeviceHandle device_handle, u32 access_id, buffer<u8, 5> data);
+    [13] GetTagInfo(nn::nfc::DeviceHandle device_handle, buffer<nn::nfp::TagInfo, 0x1a> info);
+    [14] GetRegisterInfo(nn::nfc::DeviceHandle device_handle, buffer<nn::nfp::RegisterInfo, 0x1a> info);
+    [15] GetCommonInfo(nn::nfc::DeviceHandle device_handle, buffer<nn::nfp::CommonInfo, 0x1a> info);
+    [16] GetModelInfo(nn::nfc::DeviceHandle device_handle, buffer<nn::nfp::ModelInfo, 0x1a> info);
+    [17] AttachActivateEvent(nn::nfc::DeviceHandle device_handle) -> handle<copy, event> event;
+    [18] AttachDeactivateEvent(nn::nfc::DeviceHandle device_handle) -> handle<copy, event> event;
+    [19] GetState() -> u32 state;
+    [20] GetDeviceState(nn::nfc::DeviceHandle device_handle) -> u32 state;
+    [21] GetNpadId(nn::nfc::DeviceHandle device_handle) -> u32 npad_id;
+    [22] GetApplicationAreaSize(nn::nfc::DeviceHandle device_handle) -> u32 size;
+    [23] AttachAvailabilityChangeEvent() -> handle<copy, event> event;
+    [24] RecreateApplicationArea(nn::nfc::DeviceHandle device_handle, u32 access_id, buffer<u8, 5> data);
+    # 23.0.0+, which a game built for it sends instead of 3; the filter after the device is not read
+    [25] StartDetectionWithFilter(nn::nfc::DeviceHandle device_handle);
+}
+# nfc's own IUser: the commands before 400 are the old numbers of 400 to 403. The Mifare and pass-through commands
+# need a device, and there is none
+interface nn::nfc::detail::IUser {
+    [0] InitializeOld(u64 applet_resource_user_id, pid, buffer<u8, 5> mcu_version_data);
+    [1] FinalizeOld();
+    [2] GetStateOld() -> u32 state;
+    [3] IsNfcEnabledOld() -> b8 enabled;
+    [400] Initialize(u64 applet_resource_user_id, pid, buffer<u8, 5> mcu_version_data);
+    [401] Finalize();
+    [402] GetState() -> u32 state;
+    [403] IsNfcEnabled() -> b8 enabled;
+    [404] ListDevices(array<nn::nfc::DeviceHandle, 0xa> devices) -> i32 count;
+    [405] GetDeviceState(nn::nfc::DeviceHandle device_handle) -> u32 state;
+    [406] GetNpadId(nn::nfc::DeviceHandle device_handle) -> u32 npad_id;
+    [407] AttachAvailabilityChangeEvent() -> handle<copy, event> event;
+    [408] StartDetection(nn::nfc::DeviceHandle device_handle, u32 protocol);
+    [409] StopDetection(nn::nfc::DeviceHandle device_handle);
+    [410] GetTagInfo(nn::nfc::DeviceHandle device_handle, buffer<nn::nfp::TagInfo, 0x1a> info);
+    [411] AttachActivateEvent(nn::nfc::DeviceHandle device_handle) -> handle<copy, event> event;
+    [412] AttachDeactivateEvent(nn::nfc::DeviceHandle device_handle) -> handle<copy, event> event;
+}
+
+# ================================================================ bcat
+# an offline console: sync done at once, the cache empty
+type nn::bcat::DirectoryName = bytes<0x20>;
+type nn::bcat::FileName = bytes<0x20>;
+type nn::bcat::Digest = bytes<0x10>;
+type nn::bcat::DeliveryCacheDirectoryEntry = struct {
+    nn::bcat::FileName name;
+    i64 size;
+    nn::bcat::Digest digest;
+};
+type nn::bcat::detail::DeliveryCacheProgressImpl = bytes<0x200, 8>;
+
+interface nn::bcat::detail::ipc::IServiceCreator is bcat:u, bcat:a {
+    [0] CreateBcatService(pid) -> object<nn::bcat::detail::ipc::IBcatService> service;
+    [1] CreateDeliveryCacheStorageService(pid) -> object<nn::bcat::detail::ipc::IDeliveryCacheStorageService> service;
+    [2] CreateDeliveryCacheStorageServiceWithApplicationId(nn::ApplicationId application_id)
+        -> object<nn::bcat::detail::ipc::IDeliveryCacheStorageService> service;
+}
+interface nn::bcat::detail::ipc::IBcatService {
+    [10100] RequestSyncDeliveryCache() -> object<nn::bcat::detail::ipc::IDeliveryCacheProgressService> progress;
+    [10101] RequestSyncDeliveryCacheWithDirectoryName(nn::bcat::DirectoryName directory_name)
+        -> object<nn::bcat::detail::ipc::IDeliveryCacheProgressService> progress;
+    [20100] RequestSyncDeliveryCacheWithApplicationId(nn::ApplicationId application_id, u32 unknown)
+        -> object<nn::bcat::detail::ipc::IDeliveryCacheProgressService> progress;
+    [20101] RequestSyncDeliveryCacheWithApplicationIdAndDirectoryName(nn::ApplicationId application_id, u32 unknown,
+                                                                      nn::bcat::DirectoryName directory_name)
+        -> object<nn::bcat::detail::ipc::IDeliveryCacheProgressService> progress;
+    [20300] GetDeliveryCacheStorageUpdateNotifier(nn::ApplicationId application_id)
+        -> object<nn::bcat::detail::ipc::INotifierService> notifier;
+    [20301] RequestSuspendDeliveryTask(nn::ApplicationId application_id)
+        -> object<nn::bcat::detail::ipc::IDeliveryTaskSuspensionService> suspension;
+}
+interface nn::bcat::detail::ipc::IDeliveryCacheProgressService {
+    [0] GetEvent() -> handle<copy, event> event;
+    [1] GetImpl(buffer<nn::bcat::detail::DeliveryCacheProgressImpl, 0x1a> impl);
+}
+interface nn::bcat::detail::ipc::IDeliveryCacheStorageService {
+    [0] CreateFileService() -> object<nn::bcat::detail::ipc::IDeliveryCacheFileService> file;
+    [1] CreateDirectoryService() -> object<nn::bcat::detail::ipc::IDeliveryCacheDirectoryService> directory;
+    @stub [10] EnumerateDeliveryCacheDirectory(array<nn::bcat::DirectoryName, 6> directories) -> i32 count;
+}
+interface nn::bcat::detail::ipc::IDeliveryCacheFileService {
+    [0] Open(nn::bcat::DirectoryName directory_name, nn::bcat::FileName file_name);
+    @stub [1] Read(i64 offset, buffer<u8, 6> data) -> u64 size;
+    @stub [2] GetSize() -> i64 size;
+    @stub [3] GetDigest() -> nn::bcat::Digest digest;
+}
+interface nn::bcat::detail::ipc::IDeliveryCacheDirectoryService {
+    @stub [0] Open(nn::bcat::DirectoryName directory_name);
+    @stub [1] Read(array<nn::bcat::DeliveryCacheDirectoryEntry, 6> entries) -> i32 count;
+    @stub [2] GetCount() -> i32 count;
+}
+# the storage is never updated
+interface nn::bcat::detail::ipc::INotifierService {
+    [0] GetEvent() -> handle<copy, event> event;
+}
+# holding it suspends the delivery task, which never runs here
+interface nn::bcat::detail::ipc::IDeliveryTaskSuspensionService {
+}
+
+# ================================================================ nim:eca: the shop, with no server behind it
+interface nn::nim::detail::IShopServiceAccessServerInterface is nim:eca {
+    [0] CreateServerInterface(pid, u64 size, handle<copy, transfer_memory> transfer_memory)
+        -> object<nn::nim::detail::IShopServiceAccessServer> server;
+    @stub [4] IsLargeResourceAvailable(pid) -> b8 available;
+    # the same server, with the same arguments: SDK 19.3 opens it with this command for one of its proxy's two
+    # request cancel policies and with command 0 for the other
+    [5] CreateServerInterface2(pid, u64 size, handle<copy, transfer_memory> transfer_memory)
+        -> object<nn::nim::detail::IShopServiceAccessServer> server;
+}
+interface nn::nim::detail::IShopServiceAccessServer {
+    [0] CreateAccessorInterface(u8 type) -> object<nn::nim::detail::IShopServiceAccessor> accessor;
+}
+# its requests go to the shop's server, which nothing here stands in for
+interface nn::nim::detail::IShopServiceAccessor {
+}
+
+# ================================================================ aoc:u: the add-on content in system/archives
+type nn::ec::srv::detail::PurchasedProductInfo = bytes<0x80, 8>;
+
+interface nn::aocsrv::detail::IAddOnContentManager is aoc:u {
+    [0] CountAddOnContentByApplicationId(nn::ncm::ApplicationId application_id) -> i32 count;
+    [1] ListAddOnContentByApplicationId(i32 offset, i32 count, nn::ncm::ApplicationId application_id,
+                                        array<i32, 6> indices) -> i32 out_count;
+    [2] CountAddOnContent(pid) -> i32 count;
+    [3] ListAddOnContent(i32 offset, i32 count, pid, array<i32, 6> indices) -> i32 out_count;
+    [4] GetAddOnContentBaseIdByApplicationId(nn::ncm::ApplicationId application_id) -> u64 base_id;
+    [5] GetAddOnContentBaseId(pid) -> u64 base_id;
+    [6] PrepareAddOnContentByApplicationId(i32 index, nn::ncm::ApplicationId application_id);
+    [7] PrepareAddOnContent(i32 index, pid);
+    [8] GetAddOnContentListChangedEvent() -> handle<copy, event> event;
+    # 9 and 11 to 50: answered with nothing (as Eden does), declared as the SDK's client sends them
+    @stub [9] GetAddOnContentLostErrorCode(array<i32, 5> indices, pid) -> bytes<8, 4> error_code;
+    [10] GetAddOnContentListChangedEventWithProcessId(pid) -> handle<copy, event> event;
+    @stub [11] NotifyMountAddOnContent(nn::ncm::DataId data_id, pid);
+    @stub [12] NotifyUnmountAddOnContent(nn::ncm::DataId data_id, pid);
+    @stub [13] IsAddOnContentMountedForDebug(nn::ncm::DataId data_id, pid) -> b8 mounted;
+    @stub [50] CheckAddOnContentMountStatus(pid);
+    [100] CreateEcPurchasedEventManager() -> object<nn::ec::IPurchaseEventManager> manager;
+    [101] CreatePermanentEcPurchasedEventManager(pid) -> object<nn::ec::IPurchaseEventManager> manager;
+    [110] CreateContentsServiceManager() -> object<nn::ec::IContentsServiceManager> manager;
+    @stub [200] SetRequiredAddOnContentsOnContentsAvailabilityTransition(array<i32, 5> indices, pid);
+}
+# a token from the network, which an offline console can't get
+interface nn::ec::IContentsServiceManager {
+    [0] RequestContentsAuthorizationToken(bytes<0x41> nonce, pid, buffer<u8, 5> data)
+        -> (handle<copy, event> event, object<nn::ec::detail::IAsyncData> async);
+}
+# never made: the token request that gives it fails offline. The SDK's commands are 0 GetSize, 1 Get and 2 Cancel
+interface nn::ec::detail::IAsyncData {
+}
+interface nn::ec::IPurchaseEventManager {
+    @stub [0] SetDefaultDeliveryTarget(array<i32, 5> indices, pid);
+    @stub [1] SetDeliveryTarget(u64 unknown, array<i32, 5> indices);
+    [2] GetPurchasedEventReadableHandle() -> handle<copy, event> event;
+    [3] PopPurchasedProductInfo() -> nn::ec::srv::detail::PurchasedProductInfo info;
+    [4] PopPurchasedProductInfoWithUid(nn::account::Uid uid) -> nn::ec::srv::detail::PurchasedProductInfo info;
+}
+
+# ================================================================ irs
+type nn::irsensor::IrCameraHandle = bytes<4>;
+
+interface nn::irsensor::IIrSensorServer is irs {
+    @stub [303] DeactivateIrsensor(aruid aruid);
+    [304] GetIrsensorSharedMemoryHandle(aruid aruid) -> handle<copy, shared_memory> shared_memory;
+    @stub [311] GetNpadIrCameraHandle(u32 npad_id) -> nn::irsensor::IrCameraHandle handle;
+}
+
+# ================================================================ mii: a fixed database of eight pre-baked Miis
+type nn::mii::CharInfoElement = bytes<0x5c, 4>;
+type nn::mii::CharInfo = bytes<0x58, 4>;
+type nn::mii::StoreDataElement = bytes<0x48, 4>;
+type nn::mii::StoreData = bytes<0x44, 4>;
+
+@fallback(quiet_ok)
+interface nn::mii::detail::IStaticService is mii:e, mii:u {
+    [0] GetDatabaseService(i32 key_code) -> object<nn::mii::detail::IDatabaseService> database;
+}
+# the database (source flag 1) holds eight pre-baked Miis that never change, so it is never updated or full, and the
+# six defaults (source flag 2) follow them
+interface nn::mii::detail::IDatabaseService {
+    @stub [0] IsUpdated(i32 source_flag) -> b8 updated;
+    @stub [1] IsFullDatabase() -> b8 full;
+    [2] GetCount(i32 source_flag) -> i32 count;
+    [3] Get(i32 source_flag, array<nn::mii::CharInfoElement, 6> elements) -> i32 count;
+    [4] Get1(i32 source_flag, array<nn::mii::CharInfo, 6> infos) -> i32 count;
+    [5] UpdateLatest(nn::mii::CharInfo info, i32 source_flag) -> nn::mii::CharInfo latest;
+    [6] BuildRandom(u32 age, u32 gender, u32 race) -> nn::mii::CharInfo info;
+    [7] BuildDefault(u32 index) -> nn::mii::CharInfo info;
+    # the same Miis as Get and Get1, as nn::mii::StoreData: packed, with its checksums
+    [8] Get2(i32 source_flag, array<nn::mii::StoreDataElement, 6> elements) -> i32 count;
+    [9] Get3(i32 source_flag, array<nn::mii::StoreData, 6> infos) -> i32 count;
+    [21] GetIndex(nn::mii::CharInfo info) -> i32 index;
+    [22] SetInterfaceVersion(u32 version);
+}
+
+# ================================================================ btm:u: BLE is not emulated, its events never signal
+interface nn::btm::IBtmUser is btm:u {
+    [0] GetCore() -> object<nn::btm::IBtmUserCore> core;
+}
+interface nn::btm::IBtmUserCore {
+    [0] AcquireBleScanEvent() -> (b8 success, handle<copy, event> event);
+    [17] AcquireBleConnectionEvent() -> (b8 success, handle<copy, event> event);
+    [21] AcquireBlePairingEvent() -> (b8 success, handle<copy, event> event);
+    [26] AcquireBleServiceDiscoveryEvent() -> (b8 success, handle<copy, event> event);
+    [33] AcquireBleMtuConfigEvent() -> (b8 success, handle<copy, event> event);
+}
+
+# ================================================================ olsc:u: the save data cloud
+# each user's backup setting for the game, and the license check before a game turns backups on, which needs the
+# online service: never there (misc.c's olsc). The layouts are the SDK's nn::olsc client's
+type nn::olsc::SaveDataBackupSetting = u8;
+interface nn::olsc::srv::IOlscServiceForApplication is olsc:u {
+    [0] Initialize(pid);
+    [10] VerifySaveDataBackupLicenseAsync(nn::account::Uid uid) -> object<nn::olsc::srv::IAsyncResult> result;
+    [13] GetSaveDataBackupSetting(nn::account::Uid uid) -> nn::olsc::SaveDataBackupSetting setting;
+    [14] SetSaveDataBackupSettingEnabled(nn::account::Uid uid, b8 enabled);
+}
+# an operation on the online service, done when it is made: its event signaled, and its result the one it ended with
+interface nn::olsc::srv::IAsyncResult {
+    [0] GetResult();
+    [1] Cancel();
+    [2] IsAvailable() -> b8 available;
+    [3] GetSystemEvent() -> handle<copy, event> event;
+}

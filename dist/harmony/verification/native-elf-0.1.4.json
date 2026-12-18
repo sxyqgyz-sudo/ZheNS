@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-11-28T22:31:02.939412+00:00",
+  "artifacts": [
+    {
+      "file": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libmain.so",
+      "bytes": 84568320,
+      "sha256": "781c823a63785381d55b3271fddc6b6c8514e40c7f4413545c1dee638fff0d91",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libmain.so"
+      ],
+      "needed": [
+        "libhilog_ndk.z.so",
+        "libace_napi.z.so",
+        "libSDL3.so",
+        "libc++_shared.so",
+        "libc.so"
+      ],
+      "strong_imports": 747,
+      "unresolved_strong_imports_in_sdk_closure": [],
+      "load_alignments": [
+        4096
+      ],
+      "rwx_load": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_tls_segment": false,
+      "relocation_types": [
+        "R_AARCH64_ABS64",
+        "R_AARCH64_GLOB_DAT",
+        "R_AARCH64_JUMP_SLOT",
+        "R_AARCH64_RELATIVE"
+      ]
+    },
+    {
+      "file": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libSDL3.so",
+      "bytes": 2289608,
+      "sha256": "00b73deaa82d5f19220d921b24d4db5abe5ba5c6ca6841513ae5c1c39de45f14",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libSDL3.so"
+      ],
+      "needed": [
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libdeviceinfo_ndk.z.so",
+        "librawfile.z.so",
+        "libhilog_ndk.z.so",
+        "libohcommonevent.so",
+        "libability_runtime.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohimage.so",
+        "libimage_receiver.so",
+        "libnative_image.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libpasteboard.so",
+        "libudmf.so",
+        "libc.so"
+      ],
+      "strong_imports": 353,
+      "unresolved_strong_imports_in_sdk_closure": [],
+      "load_alignments": [
+        4096
+      ],
+      "rwx_load": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_tls_segment": false,
+      "relocation_types": [
+        "R_AARCH64_GLOB_DAT",
+        "R_AARCH64_JUMP_SLOT",
+        "R_AARCH64_RELATIVE"
+      ]
+    },
+    {
+      "file": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libc++_shared.so",
+      "bytes": 1262504,
+      "sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libc++_shared.so"
+      ],
+      "needed": [
+        "libc.so"
+      ],
+      "strong_imports": 167,
+      "unresolved_strong_imports_in_sdk_closure": [],
+      "load_alignments": [
+        4096
+      ],
+      "rwx_load": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_tls_segment": false,
+      "relocation_types": [
+        "R_AARCH64_ABS64",
+        "R_AARCH64_GLOB_DAT",
+        "R_AARCH64_JUMP_SLOT",
+        "R_AARCH64_RELATIVE"
+      ]
+    }
+  ],
+  "required_defined_functions": [
+    "SDL_main",
+    "snx_switch_main",
+    "snx_main",
+    "snx_driver",
+    "gui_harmony_played",
+    "gui_harmony_game_log",
+    "gui_harmony_logs_export",
+    "snx_jit_service_new",
+    "snx_code_load",
+    "snx_code_publish",
+    "snx_build_module_a64"
+  ],
+  "dependency_closure": {
+    "libSDL3.so": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libSDL3.so",
+    "libability_runtime.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libability_runtime.so",
+    "libace_napi.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libace_napi.z.so",
+    "libace_ndk.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libace_ndk.z.so",
+    "libc++_shared.so": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libc++_shared.so",
+    "libc.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libc.so",
+    "libdeviceinfo_ndk.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libdeviceinfo_ndk.z.so",
+    "libhilog_ndk.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libhilog_ndk.z.so",
+    "libimage_receiver.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libimage_receiver.so",
+    "libmain.so": "/workspace/scratch/2bcebaed64a4/native-0.1.4/libmain.so",
+    "libnative_buffer.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_buffer.so",
+    "libnative_display_manager.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_display_manager.so",
+    "libnative_image.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libnative_image.so",
+    "libohbattery_info.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohbattery_info.so",
+    "libohcamera.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohcamera.so",
+    "libohcommonevent.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohcommonevent.so",
+    "libohimage.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libohimage.so",
+    "libpasteboard.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libpasteboard.so",
+    "librawfile.z.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/librawfile.z.so",
+    "libudmf.so": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/libudmf.so"
+  },
+  "emutls_provider": [
+    [
+      "libc++_shared.so",
+      null
+    ]
+  ],
+  "module_abi": 19,
+  "embedded_rtlib": {
+    "bytes": 61536,
+    "format": "ELF64 LE AArch64 ET_REL",
+    "sha256": "080a761a8d5e90ce21d40aef9481d4f9d716af262c49ec2e2ddfc963e0ae57a6",
+    "matches_build": true,
+    "undefined_symbols": []
+  },
+  "log_napi_strings_found": [
+    "exportLogs",
+    "configure",
+    "setFilePicker",
+    "importFd",
+    "cancelPicker",
+    "ScarletNX HarmonyOS diagnostic export"
+  ],
+  "sdl_early_unpublish": {
+    "symbol": "OPENHARMONY_BeginWindowDestroy",
+    "address": "000000000019d208",
+    "final_code_matches_unstripped_build": true,
+    "called_before_is_destroying_store_and_teardown": true,
+    "helper_sha256": "fb89fe87caa23bde10ca7ec4a0d6770b81041943d886f88e627cc730262a6f08"
+  },
+  "scope": "Static ELF, SDK dependency export/version, code identity and disassembly checks only. No phone loader, JIT, game or HAP-signing execution is claimed."
+}

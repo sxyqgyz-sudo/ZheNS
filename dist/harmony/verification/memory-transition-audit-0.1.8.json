@@ -1,0 +1,150 @@
+{
+  "status": "SOURCE_AUDIT_COMPLETE_PHONE_ROOT_CAUSE_UNRESOLVED",
+  "checked_at_utc": "2026-11-29T05:06:12.896430+00:00",
+  "scope": "Read-only restored source, retained evidence, packaged ELF identity, supplied phone log; no production edits, no phone execution",
+  "input_log": {
+    "path": "/workspace/scratch/2bcebaed64a4/upload/1795928273689_1_ScarletNX-20261129T045741.txt",
+    "bytes": 25816,
+    "sha256": "cd46cc393009b3b657e71fd84bedadd27c2d74b41bc5e8604d402ceee56e9bfd",
+    "seal_failure_lines": [
+      40,
+      41
+    ],
+    "previous_publication_timeout_lines": [
+      62,
+      63
+    ]
+  },
+  "source_hash_baseline": {
+    "path": "dist/harmony/verification/code-memory-independent-0.1.6.json",
+    "sha256": "cd06a25bc465739e40d93ae34e8a5a53ef25e3f35b636c61614f8f074696a3e0"
+  },
+  "source_comparisons": [
+    {
+      "path": "src/common/cpu/recompiler/loader/code_loader.c",
+      "bytes": 74362,
+      "sha256_0_1_6_report": "b157a141ebfb191203b949bf7267e84be632d9c9663ff79913903d596bea8697",
+      "sha256_restored_0_1_7": "b157a141ebfb191203b949bf7267e84be632d9c9663ff79913903d596bea8697",
+      "identical_to_0_1_6_hash": true
+    },
+    {
+      "path": "src/common/cpu/recompiler/loader/code_loader_int.h",
+      "bytes": 3877,
+      "sha256_0_1_6_report": "3c3364bd6c8eacf2800c1200129b2ab302ffc645cc6d88868685e8914bcc9753",
+      "sha256_restored_0_1_7": "3c3364bd6c8eacf2800c1200129b2ab302ffc645cc6d88868685e8914bcc9753",
+      "identical_to_0_1_6_hash": true
+    },
+    {
+      "path": "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+      "bytes": 2732,
+      "sha256_0_1_6_report": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+      "sha256_restored_0_1_7": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+      "identical_to_0_1_6_hash": true
+    },
+    {
+      "path": "src/common/cpu/recompiler/loader/code_memory_ohos.h",
+      "bytes": 2865,
+      "sha256_0_1_6_report": "ccefa78474d8c96d6864bec1f7a30a1f17acf98ab8e242dd4ea0ac1abdb0a546",
+      "sha256_restored_0_1_7": "ccefa78474d8c96d6864bec1f7a30a1f17acf98ab8e242dd4ea0ac1abdb0a546",
+      "identical_to_0_1_6_hash": true
+    },
+    {
+      "path": "src/common/cpu/recompiler/loader/code_publish_ohos.c",
+      "bytes": 57399,
+      "sha256_0_1_6_report": "74f2267ac6902dee965090f680a6258c86fa7a9cd3c243d5a589a0d1461c586b",
+      "sha256_restored_0_1_7": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123",
+      "identical_to_0_1_6_hash": false
+    },
+    {
+      "path": "src/common/cpu/recompiler/loader/pack_loader.c",
+      "bytes": 7673,
+      "sha256_0_1_6_report": "13cfbb11675b5c4b6d648ff9b951073df8a84b99414b7f31eae896839131fb79",
+      "sha256_restored_0_1_7": "13cfbb11675b5c4b6d648ff9b951073df8a84b99414b7f31eae896839131fb79",
+      "identical_to_0_1_6_hash": true
+    }
+  ],
+  "publisher_baseline_copy": {
+    "path": "dist/harmony/verification/baselines-0.1.7/baseline_code_publish_ohos_0.1.6.c",
+    "sha256": "74f2267ac6902dee965090f680a6258c86fa7a9cd3c243d5a589a0d1461c586b",
+    "matches_0_1_6_report": true
+  },
+  "function_comparisons": [
+    {
+      "function": "snx_ohos_code_publish_prepare",
+      "scope": "function body through closing brace",
+      "baseline_line": 527,
+      "current_line": 770,
+      "baseline_bytes": 2013,
+      "current_bytes": 2013,
+      "baseline_sha256": "4b5d55bd9279e79ec9c7a73b818b21170d6c333896d3cc32eb357b6468279d80",
+      "current_sha256": "4b5d55bd9279e79ec9c7a73b818b21170d6c333896d3cc32eb357b6468279d80",
+      "byte_identical": true
+    },
+    {
+      "function": "snx_ohos_code_publish_probe",
+      "scope": "function to EOF, including trailing newlines",
+      "baseline_line": 760,
+      "current_line": 1059,
+      "baseline_bytes": 1997,
+      "current_bytes": 1997,
+      "baseline_sha256": "cea981d9f26f2da9331ffb5e1c17728c5f7578f66b2ede53f11f66bd1cb23283",
+      "current_sha256": "cea981d9f26f2da9331ffb5e1c17728c5f7578f66b2ede53f11f66bd1cb23283",
+      "byte_identical": true
+    }
+  ],
+  "packaged_native": {
+    "path": "/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-0.1.7-DevEco/entry/libs/arm64-v8a/libmain.so",
+    "bytes": 84574504,
+    "sha256": "dab3b70899b2ad9c16286ada18df051cf8354a5a8dc058fbd72c231081ef2b04",
+    "matches_retained_0_1_7_native_elf_evidence": true,
+    "mprotect_dynamic_import_observed": true,
+    "mmap_dynamic_import_observed": true,
+    "phone_installed_file_hash_available": false
+  },
+  "restored_source_manifest": {
+    "path": "dist/harmony/entry/src/main/module.json5",
+    "sha256": "fbf23875f306c3af9b22785c7c81dbc8b0bf3144624152d9bd5889f1a23d3fa3",
+    "request_permissions_empty": true,
+    "phone_installed_manifest_checked": false
+  },
+  "logged_parameters": {
+    "address": "0x5abd7e9000",
+    "bytes": 4096,
+    "logged_page_size": 4096,
+    "address_mod_logged_page": 0,
+    "bytes_mod_logged_page": 0,
+    "end_address": "0x5abd7ea000",
+    "protection": 5,
+    "flags_diagnostic_placeholder": 0,
+    "pointer_nonzero": true,
+    "range_overflows_uint64": false,
+    "errno": 22,
+    "validation_vs_libc_error_distinguished_by_existing_log": false
+  },
+  "control_flow": {
+    "current_reached_seal": true,
+    "current_reached_publication": false,
+    "current_executed_probe": false,
+    "previous_reached_publication": true,
+    "previous_seal_success_inferred_from_matching_source_control_flow": true,
+    "previous_executed_probe": false,
+    "current_input_proves_missing_jit_authorization": false,
+    "query_mask_is_jit_permission_query": false
+  },
+  "existing_header_limits": {
+    "arkts_final_utf16_units": 1000,
+    "native_buffer_bytes": 4096,
+    "native_max_utf8_payload_bytes": 4095
+  },
+  "production_source_modified_by_this_audit": false,
+  "phone_execution_performed": false,
+  "subsequent_authorized_arkts_diagnostic": {
+    "path": "/workspace/scratch/2bcebaed64a4/ScarletNX/dist/harmony/entry/src/main/ets/diagnostics/ExecutionPolicy.ets",
+    "sha256": "8c04cf4d840aa274d31f29130f7ecd5b9e92ba7779b6f72477975fd5c447620b",
+    "native_sources_changed": false,
+    "manifest_changed_by_this_agent": false,
+    "host_check_results": "execution-policy-host-results-0.1.8.json",
+    "sdk_compiled": false,
+    "phone_executed": false
+  }
+}

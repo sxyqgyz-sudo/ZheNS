@@ -1,0 +1,48 @@
+{
+  "release": "0.1.2",
+  "root_cause": "The supplied device logs identify the pre-0.1.2 linkat commit after successful temporary copy/fsync/close as the EACCES failure.",
+  "change": "Use SDK renameat2(..., RENAME_NOREPLACE). No hard-link operation, no plain-rename fallback, no second data copy or visible destination placeholder.",
+  "baseline": {
+    "checks": 10,
+    "exit_code": 0,
+    "fault": "linkat always returns -1/EACCES",
+    "message": "Cannot commit the imported file: Permission denied",
+    "source_sha256": "33894e0e6fa5498cc818f2bc39b93c64d75d9e86623e3d8ce16ba82a6d16e9a0"
+  },
+  "fixed": {
+    "checks": 88,
+    "exit_code": 0,
+    "faults": [
+      "linkat always denied; no calls expected",
+      "renameat2 EACCES",
+      "renameat2 EPERM",
+      "renameat2 ENOSYS",
+      "renameat2 EOPNOTSUPP",
+      "renameat2 EINVAL",
+      "write ENOSPC",
+      "file fsync EIO",
+      "directory fsync EIO",
+      "copy cancellation"
+    ],
+    "covers": [
+      "exact streamed byte count; one source copy",
+      "no replacement of pre-existing files, directories or symlinks",
+      "two same-name commits rendezvous at renameat2 and receive distinct complete outputs",
+      "source FD remains open and original offset unchanged",
+      "all partial files removed when cleanup filesystem calls succeed"
+    ]
+  },
+  "host_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "sanitizers": "ASan + UBSan; ASAN_OPTIONS=detect_leaks=0; LSan unsupported under this ptrace container",
+  "boundaries": [
+    "Host execution and injected syscall failures only",
+    "No phone execution or game compatibility result",
+    "No claim every HarmonyOS device denies every hard link",
+    "Unsupported/denied renameat2 remains a clear error instead of risking an overwrite"
+  ],
+  "source_sha256": {
+    "src/gui/harmony_import.c": "b88e0dc94db03f755712e5244734f99b8734d195341e6bcdb16cb8012aac2835",
+    "src/gui/harmony_import.h": "bd8a391f78eaa56e33fd4ab89d6f2320a76b379a719d8b96f6b84d261237ac17",
+    "tests/harmony_import.c": "1fcd76f4656595c2208ce71afbf7ca95c19bf2796529977bfa5488cb6bcf925b"
+  }
+}

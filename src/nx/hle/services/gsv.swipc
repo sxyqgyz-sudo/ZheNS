@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+# The Ounce graphics supervisor's TIPC bootstrap. The returned nvdrv2 session is separate from the older nvdrv.
+type nn::gsv::DisplayName = bytes<0xc>;
+
+@fallback(gsv_user_unknown)
+interface nn::gsv::UserSession {
+    [4] BootWithRemoteMemory(u64 aruid, u64 version, u64 reserved0, u64 reserved1, u64 reserved2, u64 usage,
+                             handle<copy, process> process);
+    [11] SetCurrentProcessHandle(handle<copy, process> process);
+    [101] CreateContext();
+    [111] CreateNativeMemory(bytes<0xc> request) -> u32 memory_handle;
+    [112] DestroyNativeMemory(u32 memory_handle);
+    # nn::gs::sdk::CreateNativeMemory's second step (after 111): the memory bound to the game's CPU pages. flags: 2
+    # when bit 1 of 115's answer is set (the SDK then marks the pages uncached first), else 0. offset: always 0
+    [114] BindNativeMemoryToCpu(u32 memory_handle, bytes<8, 4> address, bytes<8, 4> size, bytes<8, 4> flags,
+                                bytes<8, 4> offset);
+    # the SDK keeps the answer for CreateNativeMemory (114's flags above)
+    [115] BootNativeMemoryManagement(u64 mode) -> u64 attributes;
+    # SDK 22's BootWithRemoteMemory (version 7) asks it right after the boot, with no request: an answer of 1 makes the
+    # SDK send command 120 next, anything else boots on without it. What the mode is isn't known
+    [126] GetPostBootMode() -> u32 mode;
+    [201] CreateSyncptContext();
+    [202] InitializeSyncptContext() -> handle<copy, session> session;
+    # request: one game's SDK sends 0x24 bytes, another's 0x18 (u32 1, u32 0x1ff, u64 rw's size, u64 ro's size). The
+    # dispatcher wants at least the bytes declared, and the handler reads none of them
+    [204] BindSyncpointMemory(handle<copy, transfer_memory> rw, handle<copy, transfer_memory> ro, bytes<0x18> request)
+        -> (handle<move, event> request_event, handle<move, event> completed_event);
+    [301] CreateDisplayContext();
+    [303] FinalizeDisplayContext();
+    [305] InitializeDisplayContext(u64 version) -> handle<copy, session> session;
+    [315] SetDisplayLayerImage(u32 layer_id, u32 image_handle);
+    [401] CreateGpuContext();
+    [402] InitializeGpuContext();
+    [423] BindNativeMemory(bytes<0x30> request);
+    # nn::gpu::sdk::MapNativeImage, UnmapNativeImage and QueryNativeImage, for the video images (native_video.c).
+    # mode: 1 for read-only, 3 for read-write. first and last: the GPU addresses of the mapping
+    @unsorted [426] MapNativeImage(u32 image, u32 one, u32 address_space, u8 mode)
+        -> (u64 first, u64 last, nn::gsv::VideoDescriptor descriptor, u32 flags);
+    [427] UnmapNativeImage(u32 image, u32 address_space, u64 first, u64 last);
+    @unsorted [428] QueryNativeImage(u32 image) -> (u64 first, u64 last, nn::gsv::VideoDescriptor descriptor, u32 flags);
+    [429] CreateNativeImage(bytes<0x48> request) -> u32 image_handle;
+    [434] ExistsAddressSpace(u32 address_space);
+    [435] CalculateNativeImageSize(bytes<0x44> preference) -> u64 size;
+    [497] CreateGpuSessionWithRemoteMemory(u64 version) -> handle<copy, session> session;
+    [601] CreateCameraContext();
+    [602] InitializeCameraContext(u64 version) -> handle<copy, session> session;
+    [603] DestroyCameraContext();
+    # nn::codec::video::detail::ipc::Initialize and Finalize (native_video.c): the decoder's and the encoder's contexts.
+    # 905 takes Initialize's bool (the unlimited resolution mode)
+    [901] InitializeVideoDecoder();
+    [902] OpenVideoDecoderContext() -> handle<move, session> context;
+    [903] FinalizeVideoDecoder();
+    [905] OpenVideoDecoderContextWithFlag(u8 flag) -> handle<move, session> context;
+    # SDK 22's nn::codec::video::detail::InitializeServerContext: the same, with the decoder library's version after
+    # the flag in the next word (one game sends flag 0, version 0x3'00030000)
+    [906] OpenVideoDecoderContextWithVersion(u8 flag, bytes<8, 4> version) -> handle<move, session> context;
+    # the decoder's image pools: the images are native images, count of them numbered from image on
+    [911] CreateVideoImagePool(nn::gsv::VideoImagePreference preference, u32 count, u32 memory_handle) -> u32 image;
+    [912] DestroyVideoImagePool(u32 image);
+    [961] QueryVideoImage(u32 image) -> nn::gsv::VideoDescriptor descriptor;
+    [991] CalculateVideoImageRequirements(nn::gsv::VideoImagePreference preference, u32 count)
+        -> (u64 size, u64 alignment);
+    [1001] InitializeVideoEncoder();
+    [1002] OpenVideoEncoderContext() -> handle<move, session> context;
+    [1003] FinalizeVideoEncoder();
+    [1201] CreateChatContext();
+    [1202] InitializeChatContext() -> handle<copy, session> session;
+    [1203] DestroyChatContext();
+    # nn::chat::gsv's image pools: GameChat's camera video storage, which one game's SDK makes at boot. Its
+    # CreateImagePool, DestroyImagePool and CalculateRequiredBufferMemory send what the decoder's 911, 912 and 991 send,
+    # and read the same answers, so the pools are the video service's (native_video.c)
+    [1211] CreateChatImagePool(nn::gsv::VideoImagePreference preference, u32 count, u32 memory_handle) -> u32 image;
+    [1212] DestroyChatImagePool(u32 image);
+    [1291] CalculateChatImageRequirements(nn::gsv::VideoImagePreference preference, u32 count)
+        -> (u64 size, u64 alignment);
+    [1101] CreateGraphicsFrameContext();
+    [1102] InitializeGraphicsFrameContext();
+    # how the console's GPU schedules a frame, which the host's doesn't take
+    @stub [1111] SetGraphicsFrameLengthMode(u32 mode);
+    @stub [1112] SetGraphicsFrameRestartMode(u32 mode);
+    @stub [1113] SetGraphicsFrameGpuTimesliceMode(u32 mode);
+    # nn::gs::sdk::QueryApplicationGpuTimeSpan's session
+    [1121] OpenGraphicsFrameSession() -> handle<move, session> session;
+    [1402] CreateNvDrv2UserSessionWithRemoteMemory() -> handle<copy, session> session;
+    # Switchbrew's names. gsv1's 1501 tests bit 6 of the session's permissions (byte 0x10) and does no more. Its 1502 tests
+    # bit 7 and then reads the session's state under a lock, which the runtime has no use for yet
+    @stub [1501] CreateInterModuleImageContext();
+    @stub [1502] InitializeInterModuleImageContext();
+}
+
+# The camera context's session (the SDK's nn::camera, which one game links into a subsdk of its own), as a console with
+# no camera plugged in. nn::camera::Initialize sends 3 with the device name "Default" and keeps the u64 of the answer,
+# the device handle that the other calls take. It aborts on every result but success and 0xdc4, and gives 0xdc4 to the
+# game. That game reads it as a platform without the camera function, skips the setup of its webcam, and reads the
+# webcam after that. Finalize sends 4 and aborts on every failure. QueryDeviceConnection (29) takes 0x7c4, which the
+# game logs as no camera device found. The module asks 21 for an event as it starts, which it
+# attaches as a system event and stops if 21 fails. With no camera, nothing about one changes, so the event is never
+# signaled
+@fallback(gsv_camera_none)
+interface nn::gsv::CameraSession {
+    [3] Initialize(bytes<0x10> name) -> u64 device;
+    [4] Finalize();
+    [21] GetEvent(u32 id) -> handle<copy, event> event;
+}
+
+# The SDK sends the current tick to 0 and aborts unless it comes back. The other names are guesses from the SDK's code
+@fallback(stub_ok)
+interface nn::gsv::GraphicsFrameSession {
+    [0] Ping(u64 token) -> u64 echo;
+    [11] QueryApplicationGpuTimeSpan(u64 first, u64 second) -> u64 span;
+}
+
+# nn::chat::gsv's session: the names are guesses from what the SDK does with them. It aborts on an id past 0x3ff
+@fallback(stub_ok)
+interface nn::gsv::ChatSession {
+    [1] GetEventId() -> u32 id;
+    [11] GetEvent(u32 id) -> handle<copy, event> event;
+}
+
+@fallback(ipc_unknown)
+interface nn::gsv::SyncptSession {
+    [0] Ping(u64 tick) -> u64 echoed_tick;
+    [1] AllocateSyncpoint() -> u32 id;
+    [21] SetSyncpointLimit(u32 id);
+    [22] GetEvent(u32 slot) -> handle<copy, event> event;
+    [103] QueryCounter(u32 id) -> (u64 value, u32 reserved);
+    [201] ArmWait(bytes<0x14> request);
+    [202] CancelWait(u32 slot);
+}
+
+@fallback(ipc_unknown)
+interface nn::gsv::GpuSession {
+    [11] GetEventIdRange() -> (u32 min_id, u32 max_id);
+    [12] CreateEvent(u32 id) -> handle<copy, event> event;
+    [21] RequestKUserWorkerSession(u32 id);
+    [22] GetKUserWorkerSession() -> handle<copy, session> session;
+    [33] CreateGpuAddressSpace() -> u32 address_space;
+    [41] CreateGraphicsDevice(u64 name, u64 flags, u64 sdk_label) -> u8 device_type;
+    [201] GetUserPartitionGpuAddress(u32 address_space) -> (u64 min_address, u64 max_address);
+    [202] GetGsvPartitionGpuAddress(u32 address_space) -> (u64 min_address, u64 max_address);
+}
+
+@fallback(gsv_kuser_unknown)
+interface nn::gsv::KUserWorkerSession {
+    [101] CreateGpuMemory(bytes<0x18> request) -> u32 memory_handle;
+    [102] DestroyGpuMemory(u32 memory_handle, u32 event_id);
+    [211] NormalMapGpuMemory4K(bytes<0x40> request);
+    [212] NormalModifyGpuMemory4K(bytes<0x24> request);
+    [213] NormalUnmapGpuMemory4K(bytes<0x1c> request);
+    [214] CreateSparseRegion(bytes<0x28> request);
+    [215] DestroySparseRegion(bytes<0x1c> request);
+    [216] ExecuteSparseMapRequests(bytes<0x1c> request, buffer<u8, 5> in, buffer<u8, 6> out) -> u64 processed;
+}
+
+# The Ounce display session (Eden's IVi2Session, reached through gsv InitializeDisplayContext). A TIPC session:
+# the raw packet is [type, word count, data...], so each command reads its token and fields from its raw bytes.
+@fallback(ipc_unknown)
+interface nn::vi2::IVi2Session {
+    [1] GetNotificationLimit() -> u32 limit;
+    [3] GetSessionLimit() -> u32 limit;
+    [5] GetRequestGroupLimit() -> u32 limit;
+    [11] GetNotificationEvent(bytes<0x4> request) -> handle<copy, event> event;
+    [13] ReleaseNotificationEvent(bytes<0x4> request);
+    [21] GetNotifications(buffer<u8, 6> out);
+    [31] CreateRequestGroupEvent(bytes<0x4> request) -> handle<copy, event> event;
+    [32] DuplicateRequestGroupEvent(bytes<0x4> request, handle<copy, event> copied) -> handle<copy, event> event;
+    [51] ConfigureRequestGroups(bytes<0x4> request);
+    [101] OpenDisplay(bytes<0xc> request);
+    [102] CloseDisplay(bytes<0x8> request);
+    # the display's rate now as a code, 1 for 60 Hz and 2 for 120 Hz, a negative one for VRR. Any other is an error
+    # to the SDK
+    [103] GetDisplayRefreshRate(bytes<0x8> request) -> u64 rate;
+    # the SDK's proxy reads the format at the start of the reply's raw data and the peak's 16 bits at its byte 8
+    @unsorted [104] GetHdrStatus(bytes<0x8> request) -> (u64 format, u32 peak);
+    [105] GetHdrPaperWhite(bytes<0x8> request) -> u32 paper_white;
+    [106] GetBufferMaxResolution(bytes<0x8> request) -> u64 resolution;
+    # the refresh rates the display takes, one bit a code (bit 0 for 60 Hz, bit 1 for 120 Hz, bit 63 for VRR), the HDR
+    # output formats, and a second set of refresh rates. The SDK keeps bits 0, 1 and 63 of the two rate sets and bits 0
+    # and 1 of the formats
+    [107] GetDisplayModeCapability(bytes<0x8> request) -> (u64 refresh_rates, u64 hdr_formats, u64 refresh_rates2);
+    [111] OpenEndpoint(bytes<0x18> request);
+    [112] CloseEndpoint(bytes<0x10> request);
+    [201] RegisterClientState(bytes<0x10> request);
+    [202] UnregisterClientState(bytes<0x8> request);
+    [212] GetClientAvailability(bytes<0x8> request) -> u64 available;
+    [228] CancelClientBuffer(bytes<0x4c> request) -> (u64 available, u64 reserved);
+    [229] PresentClientBuffer(bytes<0x60> request) -> (u64 available, u64 reserved);
+    [251] BindClientDisplay(bytes<0x10> request);
+    [252] UnbindClientDisplay(bytes<0x8> request);
+    [261] RegisterDisplayEventMonitor(bytes<0xc> request);
+    [262] UnregisterDisplayEventMonitor(bytes<0xc> request);
+    # the refresh rate event: the SDK asks 354 again only once it is signaled
+    [263] RegisterRefreshRateMonitor(bytes<0xc> request);
+    [264] UnregisterRefreshRateMonitor(bytes<0xc> request);
+    [265] RegisterHdrStatusMonitor(bytes<0xc> request);
+    [266] UnregisterHdrStatusMonitor(bytes<0xc> request);
+    [267] RegisterDisplayMonitor267(bytes<0xc> request);
+    [268] UnregisterDisplayMonitor268(bytes<0xc> request);
+    [269] RegisterBufferMaxResolutionMonitor(bytes<0xc> request);
+    [270] UnregisterBufferMaxResolutionMonitor(bytes<0xc> request);
+    [271] RegisterDisplayMonitor271(bytes<0xc> request);
+    [272] UnregisterDisplayMonitor272(bytes<0xc> request);
+    # the display, then a value and a mask of rate codes (as 107's bits). The rates in the mask are turned on where the
+    # value has their bit and off where it has not: 120 Hz on is (2, 2), off is (0, 2), VRR on is (1 << 63, 1 << 63)
+    [301] SetDisplayRefreshRateCapability(bytes<0x18> request);
+    [351] SetClientOutputEncoding(bytes<0x10> request);
+    [352] SetClientOutputLevels(bytes<0x14> request);
+    # the rate now as one bit (bit 0 for 60 Hz, bit 1 for 120 Hz, and bit 0 wins), with a flag in bit 63
+    [354] GetDisplayRefreshRateBits(bytes<0x8> request) -> u64 rate;
+}

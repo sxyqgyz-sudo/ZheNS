@@ -1,0 +1,45 @@
+{
+  "scope": "Host validation of synthetic guest shader and 32 divergent CPU-evaluated lanes. Texels supplied by evaluator; GPU derivatives and Maleoon driver not executed. No captured game shader included in regression fixtures.",
+  "source_sha256": {
+    "tests/shader_direct_regressions.c": "346b01bc1e263c8ffea9843aea844330b404de322f925c48f93f9e5ac8e860be"
+  },
+  "regressions_exit": 0,
+  "validation": [
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification011/spirv/fixtures/reconvergence_dispatch.spv"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "fixture_bytes": 3608,
+      "fixture_sha256": "3a30e99731119847d4426fbf0b228e664d6604c78e526ee56c93764c9f2a40e3"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification011/spirv/fixtures/reconvergence_structured.spv"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "fixture_bytes": 2900,
+      "fixture_sha256": "8d438883f43c9675727cfba261da1c9b3986e229d0a0369131a0d314ba743056"
+    }
+  ],
+  "source_production_change": "None by this agent. Existing translator dispatcher selected through device compatibility rule by sibling agent.",
+  "test_checks": {
+    "translate_feature_states": 2,
+    "retain_implicit_lod_each": 2,
+    "mode_emitted_only_if_feature": true,
+    "fallback_has_subgroup_minimum_pc_dispatch": true,
+    "divergent_lanes_each_mode": 32,
+    "lane_expected_results_per_mode": 32
+  },
+  "actual_phone_module_validation": "/workspace/scratch/2bcebaed64a4/verification011/captured/validation.json"
+}

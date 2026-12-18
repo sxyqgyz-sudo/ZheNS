@@ -1,0 +1,20 @@
+{
+  "scope": "Diagnostic ambiguity experiment with frozen 0.1.6 publication source; real x86-64 host signals/proc, no phone or ARM64 execution. Harness adds diagnostic print and intentional queued payload corruption.",
+  "source_ref": "ba3ecf382a0f25b5852961f489457f424bfb4867",
+  "source_sha256": {
+    "code_publish_ohos.c": "74f2267ac6902dee965090f680a6258c86fa7a9cd3c243d5a589a0d1461c586b",
+    "code_memory_ohos.c": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f"
+  },
+  "results": [
+    {
+      "scenario": "incomplete",
+      "exit": 0,
+      "output": "PASS: incomplete: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nAUDIT observed: scenario=incomplete result=-1 elapsed=1.001 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=0, acknowledged=0, Threads=3; code is not published\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\n"
+    },
+    {
+      "scenario": "bad_payload",
+      "exit": 0,
+      "output": "PASS: bad_payload: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nAUDIT observed: scenario=bad_payload result=-1 elapsed=1.001 error=OHOS code publish rendezvous.timeout failed: errno=110 (Connection timed out), signal=64, tid=27, acknowledged=0, Threads=3; code is not published\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\n"
+    }
+  ]
+}

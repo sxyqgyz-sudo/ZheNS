@@ -1,0 +1,24 @@
+{
+  "scope": "Linux x86-64 host; wrong A64 O_DIRECT meaning translated through host os.O_DIRECT. Not actual Harmony device execution.",
+  "results": [
+    {
+      "name": "host_expected_directory",
+      "flags_hex": "0x90000",
+      "opened": true,
+      "errno": 0
+    },
+    {
+      "name": "old_literal_on_x86_host",
+      "flags_hex": "0x90000",
+      "opened": true,
+      "errno": 0
+    },
+    {
+      "name": "target_wrong_semantic_translated_to_host",
+      "flags_hex": "0x84000",
+      "opened": false,
+      "errno": 22,
+      "error": "Invalid argument"
+    }
+  ]
+}

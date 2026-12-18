@@ -1,0 +1,332 @@
+[0/2] Re-checking globbed directories...
+[1/332] Creating directories for 'dav1d_build'
+[2/332] Creating directories for 'openssl_build'
+[3/332] No download step for 'openssl_build'
+[4/332] No download step for 'dav1d_build'
+[5/332] No update step for 'openssl_build'
+[6/332] No update step for 'dav1d_build'
+[7/332] No patch step for 'openssl_build'
+[8/332] No patch step for 'dav1d_build'
+[9/332] Performing configure step for 'dav1d_build'
+[10/332] Performing build step for 'dav1d_build'
+[11/332] No install step for 'dav1d_build'
+[12/332] Completed 'dav1d_build'
+[13/332] Creating directories for 'ffmpeg_build'
+[14/332] No download step for 'ffmpeg_build'
+[15/332] Creating directories for 'snx_spirv_tools_build'
+[16/332] No update step for 'ffmpeg_build'
+[17/332] No download step for 'snx_spirv_tools_build'
+[18/332] No patch step for 'ffmpeg_build'
+[19/332] No update step for 'snx_spirv_tools_build'
+[20/332] Performing configure step for 'openssl_build'
+[21/332] Performing configure step for 'ffmpeg_build'
+[22/332] No patch step for 'snx_spirv_tools_build'
+[23/332] Performing build step for 'openssl_build'
+[24/332] No install step for 'openssl_build'
+[25/332] Completed 'openssl_build'
+[26/332] Creating directories for 'curl_build'
+[27/332] No download step for 'curl_build'
+[28/332] No update step for 'curl_build'
+[29/332] No patch step for 'curl_build'
+[30/332] Performing build step for 'ffmpeg_build'
+[31/332] Performing configure step for 'snx_spirv_tools_build'
+[32/332] Performing private step for 'ffmpeg_build'
+[33/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/cmake_pch.h.pch
+[34/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_atan2.c.o
+[35/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_exp.c.o
+[36/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_fmod.c.o
+[37/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_log.c.o
+[38/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_log10.c.o
+[39/332] Performing configure step for 'curl_build'
+[40/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_pow.c.o
+[41/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_rem_pio2.c.o
+[42/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/e_sqrt.c.o
+[43/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/k_cos.c.o
+[44/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/k_rem_pio2.c.o
+[45/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/k_sin.c.o
+[46/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/k_tan.c.o
+[47/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_atan.c.o
+[48/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_copysign.c.o
+[49/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_cos.c.o
+[50/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_fabs.c.o
+[51/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_floor.c.o
+[52/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_isinf.c.o
+[53/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_isinff.c.o
+[54/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_isnan.c.o
+[55/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_isnanf.c.o
+[56/332] Performing build step for 'curl_build'
+[57/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_modf.c.o
+[58/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_scalbn.c.o
+[59/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_sin.c.o
+[60/332] Building C object _deps/sdl3-build/CMakeFiles/SDL_uclibc.dir/src/libm/s_tan.c.o
+[61/332] Building C object CMakeFiles/snx_lz4.dir/.cache/cpm/lz4/v1.10.0/lib/lz4.c.o
+[62/332] Building C object CMakeFiles/snx_yyjson.dir/.cache/cpm/yyjson/0.13.0/src/yyjson.c.o
+[63/332] Building C object CMakeFiles/snx_cgltf.dir/generated/cgltf.c.o
+[64/332] Building C object CMakeFiles/snx_xxhash.dir/src/nx/gpu/vk/xxh3.c.o
+[65/332] Building C object CMakeFiles/snx_rnnoise.dir/.cache/cpm/rnnoise/v0.1.1/src/denoise.c.o
+[66/332] Building C object CMakeFiles/snx_rnnoise.dir/.cache/cpm/rnnoise/v0.1.1/src/rnn.c.o
+[67/332] Building C object CMakeFiles/snx_rnnoise.dir/.cache/cpm/rnnoise/v0.1.1/src/rnn_data.c.o
+[68/332] Building C object CMakeFiles/snx_rnnoise.dir/.cache/cpm/rnnoise/v0.1.1/src/kiss_fft.c.o
+[69/332] Building C object CMakeFiles/snx_rnnoise.dir/.cache/cpm/rnnoise/v0.1.1/src/pitch.c.o
+[70/332] Building C object CMakeFiles/snx_rnnoise.dir/.cache/cpm/rnnoise/v0.1.1/src/celt_lpc.c.o
+[71/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/callbacks.c.o
+[72/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/compress.c.o
+[73/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/host.c.o
+[74/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/list.c.o
+[75/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/packet.c.o
+[76/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/peer.c.o
+[77/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/protocol.c.o
+[78/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/unix.c.o
+[79/332] Building C object CMakeFiles/snx_enet.dir/.cache/cpm/enet/v1.3.18/win32.c.o
+[80/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/debug.c.o
+[81/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/entropy_common.c.o
+[82/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/error_private.c.o
+[83/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/fse_decompress.c.o
+[84/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/pool.c.o
+[85/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/threading.c.o
+[86/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/xxhash.c.o
+[87/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/common/zstd_common.c.o
+[88/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/fse_compress.c.o
+[89/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/hist.c.o
+[90/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/huf_compress.c.o
+[91/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_compress.c.o
+[92/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_compress_literals.c.o
+[93/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_compress_sequences.c.o
+[94/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_compress_superblock.c.o
+[95/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_double_fast.c.o
+[96/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_fast.c.o
+[97/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_lazy.c.o
+[98/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_ldm.c.o
+[99/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_opt.c.o
+[100/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstd_preSplit.c.o
+[101/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/compress/zstdmt_compress.c.o
+[102/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/decompress/huf_decompress.c.o
+[103/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/decompress/zstd_ddict.c.o
+[104/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/decompress/zstd_decompress.c.o
+[105/332] Building C object CMakeFiles/snx_zstd.dir/.cache/cpm/zstd/v1.5.7/lib/decompress/zstd_decompress_block.c.o
+[106/332] Building C object CMakeFiles/snx_zbic.dir/src/common/utilities/zbic.c.o
+[107/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/utils.c.o
+[108/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/arm/cpu_features.c.o
+[109/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/x86/cpu_features.c.o
+[110/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/deflate_compress.c.o
+[111/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/deflate_decompress.c.o
+[112/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/adler32.c.o
+[113/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/zlib_compress.c.o
+[114/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/zlib_decompress.c.o
+[115/332] Building C object CMakeFiles/snx_libdeflate.dir/.cache/cpm/libdeflate/v1.26/lib/crc32.c.o
+[116/332] Building C object CMakeFiles/snx_miniz.dir/.cache/cpm/miniz/3.1.2/miniz.c.o
+[117/332] Performing install step for 'curl_build'
+[118/332] No install step for 'ffmpeg_build'
+[119/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL.c.o
+[120/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_assert.c.o
+[121/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_error.c.o
+[122/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_guid.c.o
+[123/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_hashtable.c.o
+[124/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_hints.c.o
+[125/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_list.c.o
+[126/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_log.c.o
+[127/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_properties.c.o
+[128/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/SDL_utils.c.o
+[129/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/atomic/SDL_atomic.c.o
+[130/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/atomic/SDL_spinlock.c.o
+[131/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_audio.c.o
+[132/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_audiocvt.c.o
+[133/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_audiodev.c.o
+[134/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_audioqueue.c.o
+[135/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_audioresample.c.o
+[136/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_audiotypecvt.c.o
+[137/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_mixer.c.o
+[138/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/SDL_wave.c.o
+[139/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/camera/SDL_camera.c.o
+[140/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/core/SDL_core_unsupported.c.o
+[141/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/cpuinfo/SDL_cpuinfo.c.o
+[142/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/dynapi/SDL_dynapi.c.o
+[143/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_categories.c.o
+[144/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_clipboardevents.c.o
+[145/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_displayevents.c.o
+[146/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_dropevents.c.o
+[147/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_events.c.o
+[148/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_eventwatch.c.o
+[149/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_keyboard.c.o
+[150/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_keymap.c.o
+[151/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_keysym_to_keycode.c.o
+[152/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_keysym_to_scancode.c.o
+[153/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_mouse.c.o
+[154/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_notificationevents.c.o
+[155/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_pen.c.o
+[156/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_quit.c.o
+[157/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_scancode_tables.c.o
+[158/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_touch.c.o
+[159/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/SDL_windowevents.c.o
+[160/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/events/imKStoUCS.c.o
+[161/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/filesystem/SDL_filesystem.c.o
+[162/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/gpu/SDL_gpu.c.o
+[163/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/gpu/xr/SDL_gpu_openxr.c.o
+[164/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/gpu/xr/SDL_openxrdyn.c.o
+[165/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/haptic/SDL_haptic.c.o
+[166/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/hidapi/SDL_hidapi.c.o
+[167/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/io/SDL_asyncio.c.o
+[168/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/io/SDL_iostream.c.o
+[169/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/io/generic/SDL_asyncio_generic.c.o
+[170/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/joystick/SDL_gamepad.c.o
+[171/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/joystick/SDL_joystick.c.o
+[172/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/joystick/SDL_steam_virtual_gamepad.c.o
+[173/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/joystick/controller_type.c.o
+[174/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/locale/SDL_locale.c.o
+[175/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/main/SDL_main_callbacks.c.o
+[176/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/main/SDL_runapp.c.o
+[177/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/misc/SDL_libusb.c.o
+[178/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/misc/SDL_url.c.o
+[179/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/notification/SDL_notification.c.o
+[180/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/power/SDL_power.c.o
+[181/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/SDL_render.c.o
+[182/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/SDL_render_unsupported.c.o
+[183/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/SDL_yuv_sw.c.o
+[184/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/direct3d/SDL_render_d3d.c.o
+[185/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/direct3d/SDL_shaders_d3d.c.o
+[186/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/direct3d11/SDL_render_d3d11.c.o
+[187/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o
+[188/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/direct3d12/SDL_render_d3d12.c.o
+[189/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o
+[190/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/gpu/SDL_pipeline_gpu.c.o
+[191/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/gpu/SDL_render_gpu.c.o
+[192/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/gpu/SDL_shaders_gpu.c.o
+[193/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/ngage/SDL_render_ngage.c.o
+[194/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/opengl/SDL_render_gl.c.o
+[195/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/opengl/SDL_shaders_gl.c.o
+[196/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/opengles/SDL_render_gles.c.o
+[197/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/opengles2/SDL_render_gles2.c.o
+[198/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/opengles2/SDL_shaders_gles2.c.o
+[199/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/ps2/SDL_render_ps2.c.o
+[200/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/psp/SDL_render_psp.c.o
+[201/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/software/SDL_blendfillrect.c.o
+[202/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/software/SDL_blendline.c.o
+[203/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/software/SDL_blendpoint.c.o
+[204/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/software/SDL_drawline.c.o
+[205/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/software/SDL_drawpoint.c.o
+[206/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/software/SDL_render_sw.c.o
+[207/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/software/SDL_triangle.c.o
+[208/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o
+[209/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o
+[210/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o
+[211/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/vulkan/SDL_render_vulkan.c.o
+[212/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/render/vulkan/SDL_shaders_vulkan.c.o
+[213/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/sensor/SDL_sensor.c.o
+[214/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_crc16.c.o
+[215/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_crc32.c.o
+[216/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_getenv.c.o
+[217/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_iconv.c.o
+[218/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_malloc.c.o
+[219/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_memcpy.c.o
+[220/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_memmove.c.o
+[221/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_memset.c.o
+[222/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_mslibc.c.o
+[223/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_murmur3.c.o
+[224/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_qsort.c.o
+[225/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_random.c.o
+[226/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_stdlib.c.o
+[227/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_string.c.o
+[228/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/stdlib/SDL_strtokr.c.o
+[229/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/storage/SDL_storage.c.o
+[230/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/thread/SDL_thread.c.o
+[231/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/time/SDL_time.c.o
+[232/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/timer/SDL_timer.c.o
+[233/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_RLEaccel.c.o
+[234/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit.c.o
+[235/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit_0.c.o
+[236/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit_1.c.o
+[237/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit_A.c.o
+[238/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit_N.c.o
+[239/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit_auto.c.o
+[240/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit_copy.c.o
+[241/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_blit_slow.c.o
+[242/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_bmp.c.o
+[243/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_clipboard.c.o
+[244/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_egl.c.o
+[245/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_fillrect.c.o
+[246/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_pixels.c.o
+[247/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_rect.c.o
+[248/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_rotate.c.o
+[249/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_stb.c.o
+[250/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_stretch.c.o
+[251/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_surface.c.o
+[252/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_video.c.o
+[253/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_video_unsupported.c.o
+[254/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_vulkan_utils.c.o
+[255/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/SDL_yuv.c.o
+[256/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o
+[257/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o
+[258/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/yuv2rgb/yuv_rgb_std.c.o
+[259/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/dummy/SDL_dummyaudio.c.o
+[260/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/disk/SDL_diskaudio.c.o
+[261/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/camera/dummy/SDL_camera_dummy.c.o
+[262/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/loadso/dlopen/SDL_sysloadso.c.o
+[263/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/joystick/virtual/SDL_virtualjoystick.c.o
+[264/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/dummy/SDL_nullevents.c.o
+[265/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/dummy/SDL_nullframebuffer.c.o
+[266/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/dummy/SDL_nullvideo.c.o
+[267/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/core/openharmony/SDL_openharmony.c.o
+[268/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/main/openharmony/SDL_sysmain_callbacks.c.o
+[269/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/main/openharmony/SDL_sysmain_runapp.c.o
+[270/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/misc/openharmony/SDL_sysurl.c.o
+[271/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/audio/ohaudio/SDL_ohaudio.c.o
+[272/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/filesystem/openharmony/SDL_sysfilesystem.c.o
+[273/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/filesystem/posix/SDL_sysfsops.c.o
+[274/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/power/openharmony/SDL_syspower.c.o
+[275/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/locale/openharmony/SDL_syslocale.c.o
+[276/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/time/unix/SDL_systime.c.o
+[277/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/timer/unix/SDL_systimer.c.o
+[278/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/camera/openharmony/SDL_camera_openharmony.c.o
+[279/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonyclipboard.c.o
+[280/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonyevents.c.o
+[281/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonykeyboard.c.o
+[282/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonymouse.c.o
+[283/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonyopengl.c.o
+[284/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonyvideo.c.o
+[285/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonyvulkan.c.o
+[286/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/openharmony/SDL_openharmonywindow.c.o
+[287/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/thread/pthread/SDL_systhread.c.o
+[288/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/thread/pthread/SDL_sysmutex.c.o
+[289/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/thread/pthread/SDL_syscond.c.o
+[290/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/thread/pthread/SDL_sysrwlock.c.o
+[291/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/thread/pthread/SDL_systls.c.o
+[292/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/thread/pthread/SDL_syssem.c.o
+[293/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/dialog/SDL_dialog.c.o
+[294/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/dialog/SDL_dialog_utils.c.o
+[295/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/dialog/unix/SDL_unixdialog.c.o
+[296/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/dialog/unix/SDL_portaldialog.c.o
+[297/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/dialog/unix/SDL_zenitydialog.c.o
+[298/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/dialog/unix/SDL_zenitymessagebox.c.o
+[299/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/process/SDL_process.c.o
+[300/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/process/posix/SDL_posixprocess.c.o
+[301/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/offscreen/SDL_offscreenevents.c.o
+[302/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o
+[303/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/offscreen/SDL_offscreenopengles.c.o
+[304/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/offscreen/SDL_offscreenvideo.c.o
+[305/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/offscreen/SDL_offscreenvulkan.c.o
+[306/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/video/offscreen/SDL_offscreenwindow.c.o
+[307/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/tray/SDL_tray_utils.c.o
+[308/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/gpu/vulkan/SDL_gpu_vulkan.c.o
+[309/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/joystick/dummy/SDL_sysjoystick.c.o
+[310/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/haptic/dummy/SDL_syshaptic.c.o
+[311/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/sensor/dummy/SDL_dummysensor.c.o
+[312/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/storage/generic/SDL_genericstorage.c.o
+[313/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/tray/dummy/SDL_tray.c.o
+[314/332] Building C object _deps/sdl3-build/CMakeFiles/SDL3-shared.dir/src/notification/dummy/SDL_dummynotification.c.o
+[315/332] Linking C static library _deps/sdl3-build/libSDL_uclibc.a
+[316/332] Linking C static library libsnx_lz4.a
+[317/332] Linking C static library libsnx_yyjson.a
+[318/332] Linking C static library libsnx_cgltf.a
+[319/332] Linking C static library libsnx_xxhash.a
+[320/332] Linking C static library libsnx_rnnoise.a
+[321/332] Linking C static library libsnx_enet.a
+[322/332] Linking C static library libsnx_zstd.a
+[323/332] Linking C static library libsnx_zbic.a
+[324/332] Linking C static library libsnx_libdeflate.a
+[325/332] Linking C static library libsnx_miniz.a
+[326/332] Completed 'curl_build'
+[327/332] Completed 'ffmpeg_build'
+[328/332] Linking C shared library _deps/sdl3-build/libSDL3.so
+[329/332] Performing build step for 'snx_spirv_tools_build'
+[330/332] No install step for 'snx_spirv_tools_build'
+[331/332] Completed 'snx_spirv_tools_build'

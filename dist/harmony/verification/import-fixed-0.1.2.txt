@@ -1,0 +1,5 @@
+Command: cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc -Isrc/gui tests/harmony_import.c src/gui/harmony_import.c -Wl,--wrap=write,--wrap=fsync,--wrap=linkat,--wrap=renameat2 -pthread -o /workspace/scratch/2bcebaed64a4/verification/import-commit-0.1.2/import-fixed
+Compile exit: 0
+Run with ASAN_OPTIONS=detect_leaks=0
+PASS: 88 HarmonyOS file import checks (host execution; no device or game runtime claim)
+Run exit: 0

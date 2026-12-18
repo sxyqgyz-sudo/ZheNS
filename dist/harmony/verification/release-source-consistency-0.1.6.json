@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "phone_execution": false,
+  "reports": [
+    {
+      "name": "code_memory",
+      "report": "code-memory-0.1.6/results.json",
+      "passed": true,
+      "source_files": 13,
+      "all_source_hashes_match": true,
+      "scenarios": 0,
+      "checks": 685,
+      "scope": "Run the actual OHOS loader's anonymous W^X regression and its known-bad file-backed baseline.\n\nReal Linux x86-64 mapping, ELF relocation, generated-function execution and concurrent old code; injected\nmapping policy/failures and publication outcomes. This is not an ARM64/HongMeng device or game test.\n"
+    },
+    {
+      "name": "host_rendezvous",
+      "report": "rendezvous-0.1.6-host/results.json",
+      "passed": true,
+      "source_files": 5,
+      "all_source_hashes_match": true,
+      "scenarios": 24,
+      "checks": 562,
+      "scope": "Real host pthread/signals/futex/proc/dual aliases, anonymous W^X probe and x86-64 generated code; OHOS membarrier results injected and ARM64 ISB replaced by host fence. No device claim."
+    },
+    {
+      "name": "sdk_file_abi",
+      "report": "file-abi-0.1.6/results.json",
+      "passed": true,
+      "source_files": 8,
+      "all_source_hashes_match": true,
+      "scenarios": 24,
+      "checks": 586,
+      "scope": "Real ARM64 OHOS SDK preprocessing/layout compilation and target file-flag semantics in a host syscall adapter. Real host threads/signals/futex/proc; x86-64 generated code; host ISB fence. Does not validate ARM64 instruction execution, HongMeng permissions, or a physical phone."
+    },
+    {
+      "name": "source_review",
+      "report": "code-memory-independent-0.1.6.json",
+      "passed": "PASS",
+      "source_files": 6,
+      "all_source_hashes_match": true,
+      "scenarios": 0,
+      "checks": 0,
+      "scope": "Read-only source review; no test rerun or phone execution"
+    }
+  ]
+}

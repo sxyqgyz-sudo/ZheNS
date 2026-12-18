@@ -1,0 +1,2 @@
+PASS 96 checks; public SDK calls mocked, no device execution
+HarmonyOS execution environment: stage=preflight pid=12 monotonic_ns=6835178271557 clock=ok WC_check_raw=false FORT_check_raw=false JITFORT_check_raw=false; query=OH_AT_CheckSelfPermission(bool-only) bundle=org.scarletnx.harmony certSha256=unknown debug=false; profile=not-inspected security_mode=unknown(sdk-api-unavailable); kernel_policy=not-queried checks_do_not_establish_RX_or_publication=1

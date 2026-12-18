@@ -1,0 +1,30 @@
+{
+  "compile_command": [
+    "/usr/bin/cc",
+    "-std=gnu11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O1",
+    "-g",
+    "-I/workspace/scratch/2bcebaed64a4/verification012/execution-environment/mock-headers",
+    "-I/workspace/scratch/2bcebaed64a4/ScarletNX/src",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/harmony_execution.c",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_execution.c",
+    "-Wl,--wrap=dlsym,--wrap=free",
+    "-pthread",
+    "-ldl",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification012/execution-environment/harmony-execution-test"
+  ],
+  "compile_exit": 0,
+  "limitations": "Public permission, bundle, optional symbol APIs mocked. Not a phone or grant verification.",
+  "run_exit": 0,
+  "output": "PASS 96 checks; public SDK calls mocked, no device execution\nHarmonyOS execution environment: stage=preflight pid=12 monotonic_ns=6835178271557 clock=ok WC_check_raw=false FORT_check_raw=false JITFORT_check_raw=false; query=OH_AT_CheckSelfPermission(bool-only) bundle=org.scarletnx.harmony certSha256=unknown debug=false; profile=not-inspected security_mode=unknown(sdk-api-unavailable); kernel_policy=not-queried checks_do_not_establish_RX_or_publication=1\n",
+  "source_sha256": {
+    "src/gui/harmony_execution.c": "362b0bea555acf3238e838b67b0c2743396295b6e1b517de8f6b3bafd6173e79",
+    "src/gui/harmony_execution.h": "fa8a5a50094a00a4071846250107c81210555a5aee96fc6c1e67af31637b5a86",
+    "tests/harmony_execution.c": "8f4f82673df4adab6de8fb4097c37d62b1fa83853a4766b976048164c19575d8",
+    "tests/harmony_execution.py": "dfb45d5f88c74fa3e5d7e25f0c1aca4868699d0c4333c8d25e0452c475a2fa91"
+  }
+}

@@ -1,0 +1,48 @@
+ScarletNX HarmonyOS 0.1.1：文件选择/私有目录回归
+记录日期：2026-11-29（北京时间）
+
+真实执行结果
+1. PASS: 49 HarmonyOS file import checks (host execution; no device or game runtime claim)
+2. PASS: 46 HarmonyOS private storage checks (host execution, synthetic files)
+3. PASS: 38 picker callback/error/key-copy checks (isolated real-source host harness)
+三组最终命令均退出 0。git diff --check 退出 0。
+
+执行命令（仓库根目录；输出二进制位置可自行调整）
+cc -std=c11 -O1 -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer \
+  -I src tests/harmony_import.c src/gui/harmony_import.c \
+  -Wl,--wrap=write -Wl,--wrap=fsync -o /tmp/harmony-import
+ASAN_OPTIONS=detect_leaks=0 /tmp/harmony-import
+
+cc -std=c11 -O1 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
+  -I src tests/harmony_storage.c src/gui/harmony_storage.c -o /tmp/harmony-storage
+ASAN_OPTIONS=detect_leaks=0 /tmp/harmony-storage
+
+ASAN_OPTIONS=detect_leaks=0 python3 tests/harmony_picker.py
+
+测试涵盖
+- 文件导入：真实 POSIX 复制、取消、大小不符、存储失败、fsync 错误、无覆盖副本命名和描述符所有权；
+  本次补充第二次 prod.keys 变成 imported_keys/prod (1).keys，且保留两个完整副本。
+- 私有目录：首次创建 dumps/recompiled/keys；重启保持已有游戏、密钥和当前/上次日志；
+  不在欢迎页初始化时创建或轮换日志；目录被普通文件或符号链接占用时明确报错；
+  filesDir 末尾斜杠规范化，不能借斜杠绕过末级 O_NOFOLLOW；冲突消除后可以重试。
+- 回调交接：从实际 main.c 中提取未经改写的 folder_picked、picked_answer、picked_key_copy、
+  picked、install_keys 及 app->picked 事件分支，使用假的 SDL 队列及安装调用记录执行；
+  失败原因经 data2 到界面，不再变成“未选取文件”；失败即使同时带 path 也不安装；
+  用户取消不被标为安装失败；prod.keys/数字副本按 Switch 处理；aes_keys 的副本按 3DS 处理；
+  title.keys、title (1).keys、prod.keys.txt 及不合法副本名不会替换 prod.keys；
+  SDL 拒绝事件时释放回调持有的 path/error。
+
+边界
+- 三组属于 Linux 宿主执行与合成输入；没有手机上的 FilePicker、ArkTS、SDL 真机 UI 或游戏执行。
+- picker harness 验证真实源函数的控制流和事件内存所有权；文件读取/安装/界面外部依赖为记录桩，
+  不能将其描述为完整 GUI 或真实密钥解密测试。
+- tests/gui_sdl.c 还加入了真实 SDL GUI 套件的对应错误事件断言；本轮未执行完整 GUI renderer 套件。
+- AddressSanitizer 和 UndefinedBehaviorSanitizer 启用。容器的 ptrace 环境使 LeakSanitizer
+  报“does not work under ptrace”；因此最终执行设置 detect_leaks=0，没有声称泄漏扫描通过。
+- 真机最初选择失败的底层原因仍需新版导出日志确认，不能由“未选取文件”截图反推为某个具体 API 失败。
+
+日志补充
+- ArkTS 保存最近的选择/打开/复制阶段及错误；导出头包含应用版本和该诊断。
+- native cancel_pending 记录取消或失败原因；worker 记录复制结果。
+- OHOS keys_result 在 console 日志记录最终安装成功/失败及已存在的错误描述，
+  不打印密钥内容。复制完成不等同于安装完成。

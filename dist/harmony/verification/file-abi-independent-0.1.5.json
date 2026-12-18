@@ -1,0 +1,23 @@
+{
+  "reviewed_at_utc": "2026-11-28T22:59:02.565432+00:00",
+  "source": "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/cpu/recompiler/loader/code_publish_ohos.c",
+  "source_sha256": "805dadadd8a9214734c884286128df7d0206eea1f5a17e1d9f0d91206cae69b8",
+  "outcome": "PASS for the targeted file flag and diagnostic patch; no phone execution performed",
+  "checks": {
+    "actual_production_target_compile": true,
+    "actual_production_task_open_flags": "0x84000",
+    "actual_production_status_open_flags": "0x80000",
+    "legacy_production_task_open_flags": "0x90000",
+    "owns_diagnostic_path_buffer": true,
+    "bounded_copy_terminates_without_allocation": true,
+    "non_open_failure_clears_stale_path_and_flags": true,
+    "formatting_after_rendezvous_release_and_unlock": true,
+    "no_new_undefined_memory_copy_allocation_or_syscall_symbol": true,
+    "query_reports_target_flag_values": true
+  },
+  "limits": [
+    "Compile-time and host/Linux semantic evidence only; no HarmonyOS device execution.",
+    "Actual syscall availability/permissions and guest execution must still be verified on the phone.",
+    "The separate SDK-derived adapter and broader file rules review are owned by the other agents."
+  ]
+}

@@ -1,0 +1,15 @@
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS launch: stage=preflight.failed; elapsed_ms=0.034; status=-1; reason=reserve-arena: executable view denied; errno=13 (Permission denied)
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS launch: stage=preflight.failed; elapsed_ms=0.018; status=-1; reason=reserve-arena: executable view denied; errno=13 (Permission denied)
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS launch: stage=preflight.failed; elapsed_ms=0.002; status=-1; reason=publish: thread acknowledgement timed out; errno=110 (Connection timed out)
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS launch: stage=preflight.failed; elapsed_ms=0.002; status=-1; reason=publish: reserved signal is blocked on another thread
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS launch: stage=preflight.failed; elapsed_ms=0.002; status=-7; reason=The code execution check failed without a diagnostic (status -7).
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS launch: stage=preflight.failed; elapsed_ms=0.002; status=-7; reason=publish: bounded-error-buffer
+HarmonyOS launch: stage=preflight.begin
+HarmonyOS launch: stage=preflight.complete; elapsed_ms=0.002
+PASS 82 checks; 7 synthetic publication probes

@@ -1,0 +1,221 @@
+{
+  "source_base": "c047290875764ee74a10b308fbfff5da09a5a3d3",
+  "phone_tested_for_this_release": false,
+  "files": [
+    {
+      "path": "PHONE_LOG_ANALYSIS_ZH.md",
+      "bytes": 5739,
+      "sha256": "c160713bccfc4572acc190d6e47bd457bd1e5ea580b474c9e706e67cff8717ac"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2182,
+      "sha256": "74bcfdfa27f239559dfe95f3b48a1521fc4ad6ce7cd14f157991c86a09f63c63"
+    },
+    {
+      "path": "cache-key/baseline-test.log",
+      "bytes": 125,
+      "sha256": "c1930443686925261c1844e383d7c43ae9d9d38273b0dd6abb6e006575fc8089"
+    },
+    {
+      "path": "cache-key/build-baseline.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cache-key/build-command.json",
+      "bytes": 1773,
+      "sha256": "6f484ac0ad74dabf9d8690a42afb5c786e5922c515133ae1c8884a9463e4e4db"
+    },
+    {
+      "path": "cache-key/build-fixed-command.json",
+      "bytes": 1892,
+      "sha256": "6254aabb3daf94b7201e69ffdd81b68f6a0afdeb279e6aff4576885f5ecd2fc1"
+    },
+    {
+      "path": "cache-key/build-fixed.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cache-key/fixed-test.log",
+      "bytes": 92,
+      "sha256": "d03ec855033ebe8656cee331315bbcc95f12bbc838d28bc02f3d69b3f88ae355"
+    },
+    {
+      "path": "cache-key/results.json",
+      "bytes": 1544,
+      "sha256": "04b0e645053b5aaa0f537a9d2ac97e2054f400cb5872115154871468bcb9ecbe"
+    },
+    {
+      "path": "extractor-results.json",
+      "bytes": 639,
+      "sha256": "ec270a1caa19c575162fe40f6aabc793b1bae7b638ef45e95d1f933e9c62731d"
+    },
+    {
+      "path": "extractor-tests.txt",
+      "bytes": 163,
+      "sha256": "dfc96cdfc437858cea41be815f7ceea39056f5d83a61fca67651e30de46b9549"
+    },
+    {
+      "path": "lifecycle-syntax/device.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lifecycle-syntax/results.json",
+      "bytes": 4578,
+      "sha256": "a8a28273cabad010031bfc6c5bdc953b028145970008c335c3ebe70485ce4c2c"
+    },
+    {
+      "path": "lifecycle-syntax/sdl3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "log-analysis.json",
+      "bytes": 718,
+      "sha256": "ed99ffe986e9319ce26cf4fcf5bb8c450ed59134d678f59b993cc5d3e07304d3"
+    },
+    {
+      "path": "pipeline/bans-build-asan.command.json",
+      "bytes": 868,
+      "sha256": "6b50694f9e1d1ebed38b7bc606de1f242dbea8f0c613c00775b3f8607fa3f8b3"
+    },
+    {
+      "path": "pipeline/bans-build-asan.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pipeline/bans-build-ohos.command.json",
+      "bytes": 821,
+      "sha256": "d7dce9845b2a1cabd0b31d0a72c861a4d8a17d49a08dbc6643013842a72d5626"
+    },
+    {
+      "path": "pipeline/bans-build-ohos.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pipeline/bans-build.command.json",
+      "bytes": 800,
+      "sha256": "62bf7bdb11ead7ca631301013631a26d76583f384f1a111b5b6c12019f48f43f"
+    },
+    {
+      "path": "pipeline/bans-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pipeline/bans-match-0.stdout.txt",
+      "bytes": 2001,
+      "sha256": "d20fa06728abf862e4bb4946a8212de5d7d0ad4f6a64611674a9605d3706c44a"
+    },
+    {
+      "path": "pipeline/bans-match-1.stdout.txt",
+      "bytes": 1448,
+      "sha256": "6b277566b2a7461fc0f978275a55a6f81d5abf08aec3bdd5ad1fa44bf24cc5d8"
+    },
+    {
+      "path": "pipeline/bans-match-2.stdout.txt",
+      "bytes": 1697,
+      "sha256": "d31c2f7a1121f508b6fae464bcfca7928d7a46bd880efe2f768522a689c659d8"
+    },
+    {
+      "path": "pipeline/bans-match-3.stdout.txt",
+      "bytes": 1447,
+      "sha256": "a719f39041b12d94abd869a0696feea8946c18b3f65975b296d4de78cdc8b097"
+    },
+    {
+      "path": "pipeline/bans-match-4.stdout.txt",
+      "bytes": 1447,
+      "sha256": "ce2c5c27cb1c7c0764f0d596a0d76e60ecc41b3254e0f4d6102048e6a26ed12c"
+    },
+    {
+      "path": "pipeline/bans-match-5.stdout.txt",
+      "bytes": 1447,
+      "sha256": "2d432c3bde33acd663e0900fcd9ca76ca63dfbcffd1a6805fba9af7c3142ee01"
+    },
+    {
+      "path": "pipeline/bans-test-asan.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pipeline/bans-test-asan.stdout.txt",
+      "bytes": 28,
+      "sha256": "c168569aa7e513b54497215b20e24754584ed12f2bb7541dc5ca48a73e0d6b8b"
+    },
+    {
+      "path": "pipeline/bans-test-ohos.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pipeline/bans-test-ohos.stdout.txt",
+      "bytes": 28,
+      "sha256": "c168569aa7e513b54497215b20e24754584ed12f2bb7541dc5ca48a73e0d6b8b"
+    },
+    {
+      "path": "pipeline/bans-test.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pipeline/bans-test.stdout.txt",
+      "bytes": 28,
+      "sha256": "c168569aa7e513b54497215b20e24754584ed12f2bb7541dc5ca48a73e0d6b8b"
+    },
+    {
+      "path": "pipeline/extra-results.json",
+      "bytes": 218,
+      "sha256": "8cef3c7f681b622e2a06d0dae314652a32b8a3845a0dc913574a3671a3f01e61"
+    },
+    {
+      "path": "pipeline/results.json",
+      "bytes": 4558,
+      "sha256": "0cb1d9a4534d0e6c6a332e33881b3ece27319ad735c424716cfc51c36c2f4cd3"
+    },
+    {
+      "path": "spirv/fixtures/reconvergence_dispatch.spv",
+      "bytes": 3608,
+      "sha256": "3a30e99731119847d4426fbf0b228e664d6604c78e526ee56c93764c9f2a40e3"
+    },
+    {
+      "path": "spirv/fixtures/reconvergence_structured.spv",
+      "bytes": 2900,
+      "sha256": "8d438883f43c9675727cfba261da1c9b3986e229d0a0369131a0d314ba743056"
+    },
+    {
+      "path": "spirv/object-build.json",
+      "bytes": 35217,
+      "sha256": "2c94566404310a8148f2cb0904184e92a53c85fcc80e33ecd0fdd5d57e501d1d"
+    },
+    {
+      "path": "spirv/phone-analysis.json",
+      "bytes": 59439,
+      "sha256": "d1aa0a194a669fefe2f3a81f7605a1b181d72a8bcb926eef986d0a7c33440268"
+    },
+    {
+      "path": "spirv/regressions.log",
+      "bytes": 216,
+      "sha256": "7067ac1d92a9c945ea6c629cf0b0f071a6b7668250025556e60746baf43d2b94"
+    },
+    {
+      "path": "spirv/results.json",
+      "bytes": 1860,
+      "sha256": "2b4b6f1071b2d928db89055184e2b6c75c201d5b539217001112692fe2fbc634"
+    },
+    {
+      "path": "toolchain/package_final.py",
+      "bytes": 9389,
+      "sha256": "d9b33c6833e984458350cd34a8ff9876b8ff37ea56ec83308b4198e35e2eb887"
+    },
+    {
+      "path": "toolchain/stage_release.py",
+      "bytes": 5054,
+      "sha256": "f2c0704ef5ac66f050798e9b15a8cd95e466dab34bd1a744310fa4bfada0be24"
+    }
+  ]
+}

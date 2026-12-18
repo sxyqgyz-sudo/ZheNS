@@ -1,0 +1,70 @@
+{
+  "release": "0.1.5",
+  "date_asia_shanghai": "2026-11-29",
+  "compiled_code_commit": "4919e58a39abb2ab793b5ca2a9035752af1b35cf",
+  "phone_execution": false,
+  "signed": false,
+  "bundle_name": "org.scarletnx.harmony",
+  "hap": {
+    "hap": "ScarletNX-Harmony-0.1.5-arm64-unsigned.hap",
+    "bytes": 74516626,
+    "sha256": "60f25de1e4473aeeb5c589c69711a0bb0806244c704110be8a92ac84e4000230",
+    "status": "PASS"
+  },
+  "native_build_exit": 0,
+  "candidate_build_exit": 0,
+  "hap_build_exit": 0,
+  "hap_tasks": 34,
+  "root_cause": {
+    "legacy_task_open_flags": "0x90000",
+    "fixed_task_open_flags": "0x84000",
+    "target_O_DIRECTORY": "0x4000",
+    "target_O_DIRECT": "0x10000"
+  },
+  "tests": {
+    "host_rendezvous": {
+      "scenarios": 23,
+      "checks": 555,
+      "passed": true,
+      "scope": "Real host pthread/signals/futex/proc/dual aliases and x86-64 generated code; OHOS membarrier results injected and ARM64 ISB replaced by host fence. No device claim."
+    },
+    "sdk_file_abi": {
+      "scenarios": 23,
+      "checks": 578,
+      "passed": true,
+      "negative_baseline_expected_failure": true,
+      "scope": "Real ARM64 OHOS SDK preprocessing/layout compilation and target file-flag semantics in a host syscall adapter. Real host threads/signals/futex/proc; x86-64 generated code; host ISB fence. Does not validate ARM64 instruction execution, HongMeng permissions, or a physical phone."
+    },
+    "production_aarch64_sdk": {
+      "passed": true,
+      "flags_checked_in_actual_production_ir": true,
+      "diagnostic_path_ownership_review": "PASS"
+    }
+  },
+  "sanitizers": {
+    "address": "passed targeted host suites",
+    "undefined_behavior": "passed targeted host suites",
+    "leak": "disabled under traced container, not claimed"
+  },
+  "file_operation_audit": "The reviewed OHOS import, private storage, logs, file mappings and runtime paths contain no second occurrence of this hardcoded host O_DIRECTORY error. This is a source/SDK review, not every-provider or game device validation.",
+  "package_checks": [
+    "ZIP CRC and duplicate member check",
+    "bundle/version/buildVersion",
+    "ArkTS and export-log markers",
+    "exactly three ARM64 libraries",
+    "all allocated ELF sections match native build",
+    "clean native commit marker",
+    "target-flag and path diagnostic markers",
+    "35 license contents"
+  ],
+  "warnings": [
+    "> hvigor WARN: The version number of the 'entry' module does not comply with the SemVer specification.",
+    "> hvigor WARN: No signingConfig found for product default"
+  ],
+  "limitations": [
+    "No execution of version 0.1.5 on the user phone. SDK parameter adaptation is not an ARM64 or HongMeng emulator.",
+    "This repairs the confirmed file-open ABI mistake. Later thread synchronization, executable memory, object relocation, GPU and gameplay must still pass on the device.",
+    "No new claims of rerunning unchanged 0.1.4 loader/GUI/native-pack tests.",
+    "Unsigned HAP requires the existing device signing process."
+  ]
+}

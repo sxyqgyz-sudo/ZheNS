@@ -1,0 +1,52 @@
+{
+  "review": "PASS: no blocking issue in current scoped production change",
+  "source_sha256": "66a7fee773d2865f0add40f16e9a3b3ad89b08af8b86abf5bd3de4535221ab85",
+  "production_files_modified_by_reviewer": false,
+  "sdk_header_sha256": {
+    "tooling/sdk/native/sysroot/usr/include/signal.h": "e7898ef2098e4b1bd9a0bcd02be0bdb6a5034a393560a5a010dfc9cefd6b942a",
+    "tooling/sdk/native/sysroot/usr/include/aarch64-linux-ohos/bits/syscall.h": "ecc074a87945efea65a14323f0e63981f33684fe564e7e580e23330498734524"
+  },
+  "proof_suffix_identical_to_delivered_baseline": true,
+  "proof_suffix_sha256": "0be5ffb5a43ee71304cd94ecd208578a269f92224ef81407e88498a6ddec7452",
+  "source_checks": {
+    "nonzero_foreign_pid_still_rejected": true,
+    "zero_pid_requires_raw_current_process_match": true,
+    "SI_QUEUE_signal_epoch_slot_tid_checks_preserved": true,
+    "ISB_precedes_ACK_CAS_and_parking_preserved": true,
+    "zero_sender_counter_diagnostic_only": true,
+    "ABI_assertions_compile_for_actual_target_headers": true,
+    "ABI_once_flag_guarded_by_publish_mutex": true
+  },
+  "aarch64_object_checks": {
+    "architecture": "EM_AARCH64",
+    "handler_address": "0x2f30",
+    "handler_bytes": 948,
+    "zero_pid_getpid_syscall": {
+      "syscall_number": 172,
+      "svc_address": "0x3194",
+      "result_comparison_address": "0x31bc",
+      "only_matching_result_returns_to_token_checks": "0x31c0"
+    },
+    "target_tid_gettid_syscall": {
+      "syscall_number": 178,
+      "svc_address": "0x3110",
+      "tid_comparison_address": "0x31e0",
+      "mismatch_rejects_at": "0x32d0"
+    },
+    "ISB_address": "0x31e8",
+    "ACK_bit_add_address": "0x31ec",
+    "ACK_CAS_load": "0x31f0",
+    "ACK_CAS_store_release": "0x31fc",
+    "release_epoch_acquire_before_return": "0x320c",
+    "futex_park_syscall": "0x327c",
+    "handler_external_call_symbols": [
+      "__errno_location"
+    ],
+    "outline_atomic_calls": false
+  },
+  "limitations": [
+    "Target object was compiled using public OpenHarmony native SDK 26.0.0.38 Beta headers/sysroot plus Debian Clang 19.1.7; not the previous proprietary 26.0.0.105 toolchain.",
+    "No phone execution; the exact reason delivered SI_QUEUE sender PID is zero remains unproven.",
+    "This reviewer compiled one production translation unit, not the entire runtime or a signed HAP."
+  ]
+}

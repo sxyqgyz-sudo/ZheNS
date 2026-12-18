@@ -1,0 +1,519 @@
++ /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/sdk/native/sysroot -std=c23 -fPIC -shared -Wl,--no-undefined /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/probe.c -o /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/probe-c.so
++ /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang++ --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/sdk/native/sysroot -std=c++23 -fPIC -shared -Wl,--no-undefined /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/probe.cpp -o /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/probe-cxx.so
++ /workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake -S /workspace/scratch/2bcebaed64a4/ScarletNX -B /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony -G Ninja -DCMAKE_TOOLCHAIN_FILE=/workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake -DSNX_OHOS_SDK_NATIVE=/workspace/scratch/2bcebaed64a4/tooling/sdk/native -DSNX_OHOS_C_COMPILER=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang -DSNX_OHOS_CXX_COMPILER=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang++ -DSNX_HOST_CC=/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 -DOHOS_ARCH=arm64-v8a -DOHOS_STL=c++_shared -DSNX_LTO=OFF -DSNX_BUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:27 (project)
+
+
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  cmake/ohos.cmake:12 (include)
+  build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:27 (project)
+
+
+-- The C compiler identification is Clang 19.1.7
+-- The CXX compiler identification is Clang 19.1.7
+-- Detecting C compiler ABI info
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-hs2vjY/CMakeLists.txt:2 (project)
+
+
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-IAbOLL/CMakeLists.txt:2 (project)
+
+
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- ScarletNX HarmonyOS: ARM64 AOT/JIT, SDL3 shared frontend
+-- Compiler cache: none found. ccache and sccache are optional, and the build compiles as it does without one
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-eEMakA/CMakeLists.txt:2 (project)
+
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-tDfbbL/CMakeLists.txt:2 (project)
+
+
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE
+-- ThinLTO: off (SNX_LTO=OFF, -DSNX_LTO=ON turns it on)
+-- [CPMUtil] Using bundled package lz4@v1.10.0
+-- [CPMUtil] Using bundled package yyjson@0.13.0
+-- [CPMUtil] Using bundled package cgltf@v1.15
+-- [CPMUtil] Using bundled package xxhash@v0.8.4
+-- [CPMUtil] Using bundled package rnnoise@v0.1.1
+-- [CPMUtil] Using bundled package enet@v1.3.18
+-- [CPMUtil] Using bundled package zstd@v1.5.7
+-- [CPMUtil] Using bundled package OpenSSL@openssl-4.0.3
+-- Found Perl: /usr/bin/perl (found version "5.40.1")
+-- [CPMUtil] Using bundled package curl@8.23.0
+-- [CPMUtil] Using bundled package Vulkan-Headers@v1.4.367
+-- [CPMUtil] Using bundled package volk@vulkan-sdk-1.4.363.0
+-- [CPMUtil] Using bundled package FFmpeg@9.0.2
+-- [CPMUtil] Using bundled package dav1d@1.5.4
+-- dav1d: built for linux aarch64, little-endian by meson setup --cross-file=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/dav1d-build/machine.ini -Denable_asm=true; FFmpeg decodes AV1 through it (--enable-libdav1d)
+-- [CPMUtil] Using bundled package FidelityFX-FSR2@v2.2.1
+-- [CPMUtil] Using bundled package SDL3@b21ee37bbb6eeb37b76202403b7515e787d3a24a
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Detecting Target CPU Architecture
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/CMakeFiles/CMakeTmp/SDL_detect_arch/CMakeFiles/CMakeTmp/CMakeLists.txt:3 (project)
+
+
+-- Detecting Target CPU Architecture - ARM64
+-- Performing Test COMPILER_SUPPORTS_FCOLOR_DIAGNOSTICS
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-mzY7SS/CMakeLists.txt:3 (project)
+
+
+-- Performing Test COMPILER_SUPPORTS_FCOLOR_DIAGNOSTICS - Success
+-- Performing Test COMPILER_SUPPORTS_ARMNEON
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-xDtotS/CMakeLists.txt:3 (project)
+
+
+-- Performing Test COMPILER_SUPPORTS_ARMNEON - Success
+-- Looking for getexecpath
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-pULftA/CMakeLists.txt:3 (project)
+
+
+-- Looking for getexecpath - not found
+-- Performing Test HAVE_O_CLOEXEC
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-sUhqqF/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_O_CLOEXEC - Success
+-- Performing Test HAVE_PTHREADS
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-OReGd2/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_PTHREADS - Success
+-- Performing Test HAVE_RECURSIVE_MUTEXES
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-yYv9wv/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_RECURSIVE_MUTEXES - Success
+-- Performing Test HAVE_PTHREADS_SEM
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-62ezwe/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_PTHREADS_SEM - Success
+-- Performing Test COMPILER_HAS_SEM_CLOCKWAIT
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-E7GQ9M/CMakeLists.txt:3 (project)
+
+
+-- Performing Test COMPILER_HAS_SEM_CLOCKWAIT - Failed
+-- Performing Test COMPILER_HAS_SEM_CLOCKWAIT_NP
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-e7C75m/CMakeLists.txt:3 (project)
+
+
+-- Performing Test COMPILER_HAS_SEM_CLOCKWAIT_NP - Failed
+-- Performing Test COMPILER_HAS_SEM_TIMEDWAIT
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-sBk9jS/CMakeLists.txt:3 (project)
+
+
+-- Performing Test COMPILER_HAS_SEM_TIMEDWAIT - Success
+-- Looking for pthread.h
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-qCopJN/CMakeLists.txt:3 (project)
+
+
+-- Looking for pthread.h - found
+-- Looking for pthread_np.h
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-Aj4Oen/CMakeLists.txt:3 (project)
+
+
+-- Looking for pthread_np.h - not found
+-- Looking for pthread_condattr_setclock
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-VYbaer/CMakeLists.txt:3 (project)
+
+
+-- Looking for pthread_condattr_setclock - found
+-- Performing Test HAVE_PTHREAD_SETNAME_NP
+CMake Deprecation Warning at /workspace/scratch/2bcebaed64a4/tooling/sdk/native/build/cmake/ohos.toolchain.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake:12 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/3.31.10/CMakeSystem.cmake:6 (include)
+  /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/CMakeFiles/CMakeScratch/TryCompile-VZLbvP/CMakeLists.txt:3 (project)
+
+
+-- Performing Test HAVE_PTHREAD_SETNAME_NP - Success
+-- 
+-- SDL3 was configured with the following options:
+-- 
+-- Platform: OHOS-1
+-- 64-bit:   TRUE
+-- Compiler: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang
+-- Revision: SDL-b21ee37bbb6eeb37b76202403b7515e787d3a24a-scarletnx-harmony
+-- Vendor:   
+-- 
+-- Subsystems:
+--   Audio:        ON
+--   Video:        ON
+--   GPU:          ON
+--   Render:       ON
+--   Camera:       ON
+--   Joystick:     ON
+--   Haptic:       ON
+--   Hidapi:       ON
+--   Power:        ON
+--   Sensor:       ON
+--   Dialog:       ON
+--   Tray:         ON
+--   Notification: ON
+-- 
+-- Options:
+--   SDL_ALSA                    (Wanted: ON): OFF
+--   SDL_ALSA_SHARED             (Wanted: ON): OFF
+--   SDL_ALTIVEC                 (Wanted: OFF): OFF
+--   SDL_ARMNEON                 (Wanted: ON): ON
+--   SDL_ARMSVE2                 (Wanted: OFF): OFF
+--   SDL_ASAN                    (Wanted: OFF): OFF
+--   SDL_ASSEMBLY                (Wanted: ON): ON
+--   SDL_ASSERTIONS              (Wanted: auto): auto
+--   SDL_AVX                     (Wanted: OFF): OFF
+--   SDL_AVX2                    (Wanted: OFF): OFF
+--   SDL_AVX512F                 (Wanted: OFF): OFF
+--   SDL_BACKGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_CCACHE                  (Wanted: OFF): OFF
+--   SDL_CLANG_TIDY              (Wanted: OFF): OFF
+--   SDL_CLOCK_GETTIME           (Wanted: ON): ON
+--   SDL_COCOA                   (Wanted: OFF): OFF
+--   SDL_DBUS                    (Wanted: ON): OFF
+--   SDL_DEPS_SHARED             (Wanted: ON): OFF
+--   SDL_DIRECTX                 (Wanted: OFF): OFF
+--   SDL_DISKAUDIO               (Wanted: ON): ON
+--   SDL_DLOPEN_NOTES            (Wanted: ON): OFF
+--   SDL_DUMMYAUDIO              (Wanted: ON): ON
+--   SDL_DUMMYCAMERA             (Wanted: ON): ON
+--   SDL_DUMMYVIDEO              (Wanted: ON): ON
+--   SDL_EXAMPLES                (Wanted: OFF): OFF
+--   SDL_EXAMPLES_LINK_SHARED    (Wanted: ON): OFF
+--   SDL_FOREGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_FRIBIDI                 (Wanted: ON): OFF
+--   SDL_FRIBIDI_SHARED          (Wanted: ON): OFF
+--   SDL_GCC_ATOMICS             (Wanted: ON): ON
+--   SDL_GPU_OPENXR              (Wanted: ON): ON
+--   SDL_HIDAPI                  (Wanted: ON): OFF
+--   SDL_HIDAPI_JOYSTICK         (Wanted: ON): OFF
+--   SDL_HIDAPI_LIBUSB           (Wanted: ON): OFF
+--   SDL_HIDAPI_LIBUSB_SHARED    (Wanted: ON): OFF
+--   SDL_IBUS                    (Wanted: ON): OFF
+--   SDL_INSTALL                 (Wanted: OFF): OFF
+--   SDL_INSTALL_TESTS           (Wanted: OFF): OFF
+--   SDL_JACK                    (Wanted: ON): OFF
+--   SDL_JACK_SHARED             (Wanted: ON): OFF
+--   SDL_KMSDRM                  (Wanted: ON): OFF
+--   SDL_KMSDRM_SHARED           (Wanted: ON): OFF
+--   SDL_LASX                    (Wanted: OFF): OFF
+--   SDL_LEAN_AND_MEAN           (Wanted: OFF): OFF
+--   SDL_LIBC                    (Wanted: ON): ON
+--   SDL_LIBICONV                (Wanted: OFF): OFF
+--   SDL_LIBTHAI                 (Wanted: ON): OFF
+--   SDL_LIBTHAI_SHARED          (Wanted: ON): OFF
+--   SDL_LIBUDEV                 (Wanted: ON): OFF
+--   SDL_LIBUDEV_SHARED          (Wanted: ON): OFF
+--   SDL_LIBURING                (Wanted: ON): OFF
+--   SDL_LSX                     (Wanted: OFF): OFF
+--   SDL_METAL                   (Wanted: OFF): OFF
+--   SDL_MMX                     (Wanted: OFF): OFF
+--   SDL_OFFSCREEN               (Wanted: ON): ON
+--   SDL_OPENGL                  (Wanted: ON): OFF
+--   SDL_OPENGLES                (Wanted: ON): ON
+--   SDL_OPENVR                  (Wanted: OFF): OFF
+--   SDL_OSS                     (Wanted: ON): OFF
+--   SDL_PIPEWIRE                (Wanted: ON): OFF
+--   SDL_PIPEWIRE_SHARED         (Wanted: ON): OFF
+--   SDL_PTHREADS                (Wanted: ON): ON
+--   SDL_PTHREADS_SEM            (Wanted: ON): ON
+--   SDL_PULSEAUDIO              (Wanted: ON): OFF
+--   SDL_PULSEAUDIO_SHARED       (Wanted: ON): OFF
+--   SDL_RENDER_D3D              (Wanted: OFF): OFF
+--   SDL_RENDER_D3D11            (Wanted: OFF): OFF
+--   SDL_RENDER_D3D12            (Wanted: OFF): OFF
+--   SDL_RENDER_GPU              (Wanted: ON): ON
+--   SDL_RENDER_METAL            (Wanted: OFF): OFF
+--   SDL_RENDER_VULKAN           (Wanted: ON): ON
+--   SDL_ROCKCHIP                (Wanted: ON): OFF
+--   SDL_RPATH                   (Wanted: ON): OFF
+--   SDL_RPI                     (Wanted: ON): OFF
+--   SDL_SNDIO                   (Wanted: ON): OFF
+--   SDL_SNDIO_SHARED            (Wanted: ON): OFF
+--   SDL_SSE                     (Wanted: OFF): OFF
+--   SDL_SSE2                    (Wanted: OFF): OFF
+--   SDL_SSE3                    (Wanted: OFF): OFF
+--   SDL_SSE4_1                  (Wanted: OFF): OFF
+--   SDL_SSE4_2                  (Wanted: OFF): OFF
+--   SDL_SYSTEM_ICONV            (Wanted: ON): ON
+--   SDL_TESTS                   (Wanted: OFF): OFF
+--   SDL_TESTS_LINK_SHARED       (Wanted: ON): OFF
+--   SDL_UNINSTALL               (Wanted: OFF): OFF
+--   SDL_VIRTUAL_JOYSTICK        (Wanted: ON): ON
+--   SDL_VIVANTE                 (Wanted: OFF): OFF
+--   SDL_VULKAN                  (Wanted: ON): ON
+--   SDL_WASAPI                  (Wanted: OFF): OFF
+--   SDL_WAYLAND                 (Wanted: ON): OFF
+--   SDL_WAYLAND_LIBDECOR        (Wanted: ON): OFF
+--   SDL_WAYLAND_LIBDECOR_SHARED (Wanted: ON): OFF
+--   SDL_WAYLAND_SHARED          (Wanted: ON): OFF
+--   SDL_WEBGPU                  (Wanted: ON): OFF
+--   SDL_WEBGPU_EMSCRIPTEN       (Wanted: OFF): OFF
+--   SDL_X11                     (Wanted: ON): OFF
+--   SDL_X11_SHARED              (Wanted: ON): OFF
+--   SDL_X11_XCURSOR             (Wanted: ON): OFF
+--   SDL_X11_XDBE                (Wanted: ON): OFF
+--   SDL_X11_XFIXES              (Wanted: ON): OFF
+--   SDL_X11_XINPUT              (Wanted: ON): OFF
+--   SDL_X11_XRANDR              (Wanted: ON): OFF
+--   SDL_X11_XSCRNSAVER          (Wanted: ON): OFF
+--   SDL_X11_XSHAPE              (Wanted: ON): OFF
+--   SDL_X11_XSYNC               (Wanted: ON): OFF
+--   SDL_X11_XTEST               (Wanted: ON): OFF
+--   SDL_XINPUT                  (Wanted: OFF): OFF
+-- 
+--  Build Shared Library: ON
+--  Build Static Library: OFF
+-- 
+-- Enabled backends:
+--   Video drivers: dummy offscreen openharmony
+--   Render drivers: gpu ogl_es2 vulkan
+--   GPU drivers: openxr vulkan
+--   Audio drivers: disk dummy ohaudio
+--   Joystick drivers: dummy virtual
+--   Camera drivers: dummy openharmony
+-- 
+-- If something was not detected, although the libraries
+-- were installed, then make sure you have set the
+-- CMAKE_C_FLAGS and CMAKE_PREFIX_PATH CMake variables correctly.
+-- 
+-- [CPMUtil] Using bundled package libdeflate@v1.26
+-- [CPMUtil] Using bundled package miniz@3.1.2
+-- [CPMUtil] Using bundled package plutovg@v1.3.3
+-- [CPMUtil] Using bundled package lunasvg@v3.5.0
+-- [CPMUtil] Using bundled package glslang-tools-linux-x86_64@16.6.0
+-- [CPMUtil] Using bundled package SPIRV-Tools@v2026.4
+-- [CPMUtil] Using bundled package SPIRV-Headers@496543121ce6419f23d6fa5d7194ba66c36212d2
+-- Found Python3: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 (found version "3.12.16") found components: Interpreter
+-- SPIRV-Tools: spirv-opt: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-opt (pinned v2026.4). spirv-val: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val (pinned v2026.4). spirv-dis: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-dis (pinned v2026.4).
+-- x86-64 back end: not built for aarch64 (SNX_SAIL_X64=OFF)
+-- Splash: 3 drawings, 153438 bytes of SVG
+-- [CPMUtil] Using bundled package glslang-tools-linux-x86_64@16.6.0
+CMake Warning at cmake/cpmutil/CPM.cmake:130 (message):
+  CPM: Requires a newer version of glslang-tools-linux-x86_64 (16.6.0) than
+  currently included ().
+Call Stack (most recent call first):
+  cmake/cpmutil/CPM.cmake:182 (cpm_check_if_package_already_added)
+  cmake/cpmutil/CPMUtil.cmake:947 (CPMAddPackage)
+  cmake/cpmutil/CPMUtil.cmake:729 (AddPackage)
+  cmake/glsl.cmake:33 (AddJsonPackage)
+  src/nx/CMakeLists.txt:188 (include)
+
+
+-- Configuring done (15.8s)
+-- Generating done (0.2s)
+-- Build files have been written to: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony
+Configured: /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony. No HAP or native runtime has been produced by this invocation.

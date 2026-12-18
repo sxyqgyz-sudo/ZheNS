@@ -1,0 +1,854 @@
+{
+  "scope": "Real ARM64 OHOS SDK preprocessing/layout compilation and target file-flag semantics in a host syscall adapter. Real host threads/signals/futex/proc; x86-64 generated code; host ISB fence. Does not validate ARM64 instruction execution, HongMeng permissions, or a physical phone.",
+  "sdk": "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native",
+  "baseline_ref": "56448ab",
+  "scenarios": [
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "normal"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=5 status_opens=9 rejected=0 last_flags=0x0 expected=0x0\nPASS: normal: 20 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "normal",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 9,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "blocked"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=10 rejected=0 last_flags=0x0 expected=0x0\nPASS: blocked: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "blocked",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 10,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "task_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=9 rejected=0 last_flags=0x0 expected=0x0\nPASS: task_denied: 27 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "task_denied",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 9,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "dents_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=9 rejected=0 last_flags=0x0 expected=0x0\nPASS: dents_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "dents_error",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 9,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "status_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=12 rejected=0 last_flags=0x0 expected=0x0\nPASS: status_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "status_error",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 12,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "send_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=11 rejected=0 last_flags=0x0 expected=0x0\nPASS: send_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "send_error",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 11,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "incomplete"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=906 status_opens=910 rejected=0 last_flags=0x0 expected=0x0\nPASS: incomplete: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "incomplete",
+      "adapter": {
+        "task_opens": 906,
+        "status_opens": 910,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "bad_count"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=12 rejected=0 last_flags=0x0 expected=0x0\nPASS: bad_count: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "bad_count",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 12,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "occupied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\ntarget file ABI: task_opens=1 status_opens=1 rejected=0 last_flags=0x0 expected=0x0\nPASS: occupied: 24 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "occupied",
+      "adapter": {
+        "task_opens": 1,
+        "status_opens": 1,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "replaced"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\ntarget file ABI: task_opens=1 status_opens=1 rejected=0 last_flags=0x0 expected=0x0\nPASS: replaced: 9 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "replaced",
+      "adapter": {
+        "task_opens": 1,
+        "status_opens": 1,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "probe"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=0, complete\ntarget file ABI: task_opens=3 status_opens=3 rejected=0 last_flags=0x0 expected=0x0\nPASS: probe: 7 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "probe",
+      "adapter": {
+        "task_opens": 3,
+        "status_opens": 3,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "sync_core"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=0, backend=SYNC_CORE, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=SYNC_CORE, batch=1, bytes=6, synchronized_threads=0, complete\nHarmonyOS code publish: backend=SYNC_CORE, batch=2, bytes=6, synchronized_threads=0, complete\ntarget file ABI: task_opens=0 status_opens=0 rejected=0 last_flags=0x0 expected=0x0\nPASS: sync_core: 20 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "sync_core",
+      "adapter": {
+        "task_opens": 0,
+        "status_opens": 0,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "sync_failure"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=0, backend=SYNC_CORE, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=SYNC_CORE, batch=1, bytes=6, synchronized_threads=0, complete\nHarmonyOS code publish: backend=SYNC_CORE, batch=2, bytes=6, synchronized_threads=0, complete\ntarget file ABI: task_opens=0 status_opens=0 rejected=0 last_flags=0x0 expected=0x0\nPASS: sync_failure: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "sync_failure",
+      "adapter": {
+        "task_opens": 0,
+        "status_opens": 0,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "dents_eintr"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=9 rejected=0 last_flags=0x0 expected=0x0\nPASS: dents_eintr: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "dents_eintr",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 9,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "status_eintr"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=6 status_opens=12 rejected=0 last_flags=0x0 expected=0x0\nPASS: status_eintr: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "status_eintr",
+      "adapter": {
+        "task_opens": 6,
+        "status_opens": 12,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "wait_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=7 status_opens=12 rejected=0 last_flags=0x0 expected=0x0\nPASS: wait_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "wait_error",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 12,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "wake_error"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=7 status_opens=13 rejected=0 last_flags=0x0 expected=0x0\nPASS: wake_error: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "wake_error",
+      "adapter": {
+        "task_opens": 7,
+        "status_opens": 13,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "late_signal"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=888 status_opens=894 rejected=0 last_flags=0x0 expected=0x0\nPASS: late_signal: 28 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "late_signal",
+      "adapter": {
+        "task_opens": 888,
+        "status_opens": 894,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "query_unavailable"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0xffffffffffffffff, query_errno=38, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=5 status_opens=9 rejected=0 last_flags=0x0 expected=0x0\nPASS: query_unavailable: 21 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "query_unavailable",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 9,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "register_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=1, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=5 status_opens=9 rejected=0 last_flags=0x0 expected=0x0\nPASS: register_denied: 21 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "register_denied",
+      "adapter": {
+        "task_opens": 5,
+        "status_opens": 9,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "churn"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=3, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=4, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=5, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=6, bytes=6, synchronized_threads=2, complete\ntarget file ABI: task_opens=38 status_opens=119 rejected=0 last_flags=0x0 expected=0x0\nPASS: churn: 81 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "churn",
+      "adapter": {
+        "task_opens": 38,
+        "status_opens": 119,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "logical_handler"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\ntarget file ABI: task_opens=1 status_opens=1 rejected=0 last_flags=0x0 expected=0x0\nPASS: logical_handler: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "logical_handler",
+      "adapter": {
+        "task_opens": 1,
+        "status_opens": 1,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "probe_execute_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete\ntarget file ABI: task_opens=2 status_opens=2 rejected=0 last_flags=0x0 expected=0x0\nPASS: probe_execute_denied: 9 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "probe_execute_denied",
+      "adapter": {
+        "task_opens": 2,
+        "status_opens": 2,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous",
+        "probe_file_execute_denied"
+      ],
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000\nHarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete\ntarget file ABI: task_opens=2 status_opens=2 rejected=0 last_flags=0x0 expected=0x0\nPASS: probe_file_execute_denied: 8 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n",
+      "name": "probe_file_execute_denied",
+      "adapter": {
+        "task_opens": 2,
+        "status_opens": 2,
+        "rejected": 0,
+        "last_flags": 0,
+        "expected_flags": 0
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "sources": {
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c": "74f2267ac6902dee965090f680a6258c86fa7a9cd3c243d5a589a0d1461c586b",
+    "tests/harmony_publish_rendezvous.c": "236e061db469176de5d2e8ab86eb15fbd66efa5dd91763c830d3c8d8f07cd707",
+    "src/common/platform/vm.c": "a9c52e72600520335ce7b1b01d2a6a45a92b2569b1b7a7b08f91d1459aa71f52",
+    "src/common/utilities/base.c": "31f21cc30ead2f1dfd0a5aa03563db3d4f70c0d60ea8589d673baf1ecf72a351",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+    "tests/harmony_file_abi_adapter.h": "f4654d593dbfd6960a14e0d9f9f52cd66778da6bfbd44ffcb60b141550364f35",
+    "tests/harmony_file_abi.py": "83111dba2c5b55df61c7fdcfb1e908a38f9569f0c49590b10983f6e99227ad11",
+    "tests/harmony_publish_rendezvous.py": "dfaf34b49d27644e113e0ee432af3f121ff6df61072b6c317e5c908c5ff886c6"
+  },
+  "sdk_metadata": {
+    "apiVersion": "26",
+    "displayName": "Native",
+    "meta": {
+      "metaVersion": "3.0.2"
+    },
+    "path": "native",
+    "platformVersion": "26.0.0",
+    "releaseType": "Release",
+    "version": "26.0.0.105"
+  },
+  "sdk_header_sha256": {
+    "fcntl.h": "ea90e0d85136139de418021cba80f51195bee20bbbf899811af35a36d5947c5d",
+    "aarch64-linux-ohos/bits/fcntl.h": "66c37030b995805fb951315d3b0935d5fb6d0c3e1ddcf651ddf42c6e418b61b7",
+    "aarch64-linux-ohos/bits/dirent.h": "a1c1ccd32905b6304606802aea2a417a22be848ae2a219dff3e0315d2f6aa8b5"
+  },
+  "preprocess": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/bin/clang",
+      "--target=aarch64-linux-ohos",
+      "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+      "-E",
+      "-P",
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/target_flags.c"
+    ],
+    "exit": 0
+  },
+  "target_flags": {
+    "O_RDONLY": 0,
+    "O_WRONLY": 1,
+    "O_RDWR": 2,
+    "O_ACCMODE": 2097155,
+    "O_CREAT": 64,
+    "O_EXCL": 128,
+    "O_NOCTTY": 256,
+    "O_TRUNC": 512,
+    "O_APPEND": 1024,
+    "O_NONBLOCK": 2048,
+    "O_DSYNC": 4096,
+    "O_ASYNC": 8192,
+    "O_DIRECT": 65536,
+    "O_LARGEFILE": 131072,
+    "O_DIRECTORY": 16384,
+    "O_NOFOLLOW": 32768,
+    "O_CLOEXEC": 524288,
+    "O_SYNC": 1052672,
+    "O_PATH": 2097152,
+    "O_TMPFILE": 4210688,
+    "O_NOATIME": 262144,
+    "AT_FDCWD": -100
+  },
+  "target_flag_expressions": {
+    "O_RDONLY": "00",
+    "O_WRONLY": "01",
+    "O_RDWR": "02",
+    "O_ACCMODE": "(03|010000000)",
+    "O_CREAT": "0100",
+    "O_EXCL": "0200",
+    "O_NOCTTY": "0400",
+    "O_TRUNC": "01000",
+    "O_APPEND": "02000",
+    "O_NONBLOCK": "04000",
+    "O_DSYNC": "010000",
+    "O_ASYNC": "020000",
+    "O_DIRECT": "0200000",
+    "O_LARGEFILE": "0400000",
+    "O_DIRECTORY": "040000",
+    "O_NOFOLLOW": "0100000",
+    "O_CLOEXEC": "02000000",
+    "O_SYNC": "04010000",
+    "O_PATH": "010000000",
+    "O_TMPFILE": "020040000",
+    "O_NOATIME": "01000000",
+    "AT_FDCWD": "(-100)"
+  },
+  "target_layout_compile": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/bin/clang",
+      "--target=aarch64-linux-ohos",
+      "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+      "-std=gnu2x",
+      "-O1",
+      "-Isrc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-constant-logical-operand",
+      "-c",
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/target_layout.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/target_layout.o"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "baseline_sha256": "53240cce1dd074f5daa0f8e7518bb671e09268f2731281ce9804590becf124f8",
+  "baseline_compile": {
+    "steps": [
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "tests/harmony_publish_rendezvous.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/0_harmony_publish_rendezvous.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/platform/vm.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/1_vm.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/utilities/base.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/2_base.o"
+        ],
+        "exit": 0,
+        "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/3_code_memory_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline_code_publish_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/4_baseline_code_publish_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-fsanitize=address,undefined",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/0_harmony_publish_rendezvous.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/1_vm.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/2_base.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/3_code_memory_ohos.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline-objects/4_baseline_code_publish_ohos.o",
+          "-Wl,--gc-sections",
+          "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap,--wrap=mprotect",
+          "-pthread",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline"
+        ],
+        "exit": 0,
+        "output": ""
+      }
+    ],
+    "exit": 0,
+    "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  },
+  "negative_baseline": {
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/baseline",
+      "normal"
+    ],
+    "exit": 1,
+    "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0\nFAIL: capability mask selects the correct publication strategy\nprepare: OHOS code publish task.open failed: errno=22 (Invalid argument), signal=0, tid=0, acknowledged=0, Threads=0; code is not published\ntarget file ABI: task_opens=0 status_opens=0 rejected=1 last_flags=0x90000 expected=0x84000\n",
+    "adapter": {
+      "task_opens": 0,
+      "status_opens": 0,
+      "rejected": 1,
+      "last_flags": 589824,
+      "expected_flags": 540672
+    },
+    "expected_failure": true
+  },
+  "fixed_compile": {
+    "steps": [
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "tests/harmony_publish_rendezvous.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/0_harmony_publish_rendezvous.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/platform/vm.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/1_vm.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/utilities/base.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/2_base.o"
+        ],
+        "exit": 0,
+        "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-c",
+          "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/3_code_memory_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-std=gnu2x",
+          "-O1",
+          "-g",
+          "-Isrc",
+          "-I",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-error=format-truncation",
+          "-DSNX_OHOS_PUBLISH_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-include",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_file_abi_adapter.h",
+          "-c",
+          "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/cpu/recompiler/loader/code_publish_ohos.c",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/4_code_publish_ohos.o"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "cc",
+          "-fsanitize=address,undefined",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/0_harmony_publish_rendezvous.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/1_vm.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/2_base.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/3_code_memory_ohos.o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous-objects/4_code_publish_ohos.o",
+          "-Wl,--gc-sections",
+          "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap,--wrap=mprotect",
+          "-pthread",
+          "-o",
+          "/workspace/scratch/2bcebaed64a4/verification/file-abi-0.1.6/rendezvous"
+        ],
+        "exit": 0,
+        "output": ""
+      }
+    ],
+    "exit": 0,
+    "output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "status": "implemented; host verified and SDK ARM64 translation units compiled; parent owns full package build",
+  "production_files": [
+    "src/gui/harmony_system_events.c",
+    "src/gui/harmony_system_events.h",
+    "src/gui/harmony.c",
+    "src/gui/harmony_log.c",
+    "src/gui/CMakeLists.txt"
+  ],
+  "test_files": [
+    "tests/harmony_system_events.c",
+    "tests/harmony_system_events.py"
+  ],
+  "registration": "atomic once gate; detached worker; SDK calls outside recorder lock; nonblocking UI snapshots with explicit busy state",
+  "scope": "own-app OS APP_CRASH, APP_FREEZE, RESOURCE_OVERLIMIT, APP_KILLED; API12 watcher calls only",
+  "retention": {
+    "per_file_bytes": 524288,
+    "files": 2,
+    "per_event_params_bytes": 65536,
+    "per_callback_events": 64,
+    "per_callback_groups": 32,
+    "restart_rotation": false
+  },
+  "attribution": "receiver PID and receive timestamp are explicitly named; event target PID/time remain in raw escaped params_json",
+  "storage": "private root/logs fixed names; no-follow and regular single-link validation; serialized write/size rotation; partial-write rollback; fsync; failures exported",
+  "limits": "External report contents are not copied. Delivery timing and actual OS kill/crash callback on phone are not tested. Absence/busy/pending never establishes no fault.",
+  "validation": {
+    "host_scenarios": 13,
+    "existing_export_checks": 113,
+    "sdk_translation_units": 3,
+    "missing_sdk_symbols": 0,
+    "availability": "all 5 referenced HiAppEvent functions introduced API12"
+  },
+  "current_log": {
+    "pid": 39192,
+    "export_pid": 40346,
+    "version": "0.1.12",
+    "jit_probe_return": 42,
+    "runtime_last_second": 35.06,
+    "runtime_last_record": "ordinary IPC nn::hid::IHidServer cmd 206",
+    "terminal_cause": "unknown; no current fatal/SIGSEGV/abort/device-lost/kill reason recorded",
+    "old_gpu_compiler_sigsegv": "0.1.10 previous runtime PID56661; do not attribute to current",
+    "frames_shown": 59,
+    "pixels_verified": false,
+    "BC_completion": "BC4 submit5 completed; later conversions remain pending/unknown",
+    "footprint_mib_final": 1231,
+    "system_available_mib_final": 1471,
+    "oom_kill_proven": false
+  },
+  "references": [
+    "https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hiappevent-watcher-app-killed-events-ndk/",
+    "https://developer.huawei.com/consumer/cn/doc/HarmonyOS-guides/hiappevent-watcher-app-killed-events/"
+  ]
+}

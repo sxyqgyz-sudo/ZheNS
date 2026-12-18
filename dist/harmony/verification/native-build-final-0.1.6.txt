@@ -1,0 +1,49 @@
+[0/2] Re-checking globbed directories...
+[1/381] Performing build step for 'snx_decodetree_host'
+ninja: no work to do.
+[2/346] Performing build step for 'snx_areatexgen_host'
+ninja: no work to do.
+[3/343] Performing build step for 'snx_vkcmdgen_host'
+ninja: no work to do.
+[4/340] No install step for 'snx_decodetree_host'
+[5/340] No install step for 'snx_areatexgen_host'
+[6/340] No install step for 'snx_vkcmdgen_host'
+[7/340] Completed 'snx_areatexgen_host'
+[8/340] Completed 'snx_decodetree_host'
+[9/340] Completed 'snx_vkcmdgen_host'
+[10/340] Performing build step for 'snx_hookgen_host'
+ninja: no work to do.
+[11/325] Performing build step for 'snx_sailgen_host'
+ninja: no work to do.
+[12/287] No install step for 'snx_hookgen_host'
+[13/287] Performing build step for 'snx_settingsgen_host'
+ninja: no work to do.
+[14/69] No install step for 'snx_sailgen_host'
+[15/69] No install step for 'snx_settingsgen_host'
+[16/69] Completed 'snx_sailgen_host'
+[17/69] Completed 'snx_hookgen_host'
+[18/69] Performing build step for 'snx_glslc_kwgen_host'
+ninja: no work to do.
+[19/66] No install step for 'snx_glslc_kwgen_host'
+[20/66] Completed 'snx_settingsgen_host'
+[21/66] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_memory_ohos.c.o
+[22/66] Completed 'snx_glslc_kwgen_host'
+[23/66] cd /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony && /workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake -DSRC=/workspace/scratch/2bcebaed64a4/ScarletNX -DOUT=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/snx_commit.h -P /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/commit.cmake
+[24/66] Building C object CMakeFiles/snx_build_info.dir/src/common/utilities/build_info.c.o
+[25/66] Performing build step for 'snx_uigen_host'
+ninja: no work to do.
+[26/62] Performing build step for 'snx_svcgen_host'
+ninja: no work to do.
+[27/60] Performing build step for 'snx_swipc_host'
+ninja: no work to do.
+[28/39] Linking C static library libsnx_build_info.a
+[29/39] No install step for 'snx_uigen_host'
+[30/39] No install step for 'snx_svcgen_host'
+[31/39] No install step for 'snx_swipc_host'
+[32/39] Completed 'snx_uigen_host'
+[33/39] Completed 'snx_svcgen_host'
+[34/39] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_publish_ohos.c.o
+[35/39] Completed 'snx_swipc_host'
+[36/39] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_loader.c.o
+[37/39] Linking C static library host-tools/recompiler/libsnx_recompiler_core.a
+[38/39] Linking CXX shared library libmain.so

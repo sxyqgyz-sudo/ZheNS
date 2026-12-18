@@ -1,0 +1,259 @@
+diff --git a/src/video/SDL_video.c b/src/video/SDL_video.c
+index 250d033..d4445a5 100644
+--- a/src/video/SDL_video.c
++++ b/src/video/SDL_video.c
+@@ -38,6 +38,10 @@
+ #include "../render/SDL_sysrender.h"
+ #include "../main/SDL_main_callbacks.h"
+ 
++#ifdef SDL_VIDEO_DRIVER_OPENHARMONY
++#include "openharmony/SDL_openharmonywindow.h"
++#endif
++
+ #ifdef SDL_VIDEO_OPENGL
+ #include <SDL3/SDL_opengl.h>
+ #endif // SDL_VIDEO_OPENGL
+@@ -4684,6 +4688,15 @@ void SDL_DestroyWindow(SDL_Window *window)
+ {
+     CHECK_WINDOW_MAGIC(window,);
+ 
++#ifdef SDL_VIDEO_DRIVER_OPENHARMONY
++    // ScarletNX port: XComponent input runs on the ArkUI thread. Unpublish the
++    // window and drain callbacks before touching its renderer or properties,
++    // rather than waiting until the backend's late DestroyWindow call.
++    if (_this->DestroyWindow == OPENHARMONY_DestroyWindow) {
++        OPENHARMONY_BeginWindowDestroy(window);
++    }
++#endif
++
+     window->is_destroying = true;
+ 
+     // Destroy any child windows of this window
+diff --git a/src/video/openharmony/SDL_openharmonyevents.c b/src/video/openharmony/SDL_openharmonyevents.c
+index 311a516..2fd8379 100644
+--- a/src/video/openharmony/SDL_openharmonyevents.c
++++ b/src/video/openharmony/SDL_openharmonyevents.c
+@@ -375,7 +375,7 @@ static SDL_Scancode MapOHKeycodeToSDLScancode(const OH_NativeXComponent_KeyCode
+     return SDL_SCANCODE_UNKNOWN;
+ }
+ 
+-void SDL_OpenHarmonyDispatchTouchEvent(void *component, void *window)
++static void DispatchTouchEvent(void *component, void *window)
+ {
+     OH_NativeXComponent *xcomponent = (OH_NativeXComponent *) component;
+     OH_NativeXComponent_TouchEvent event;
+@@ -460,7 +460,7 @@ void SDL_OpenHarmonyDispatchTouchEvent(void *component, void *window)
+ #endif
+ }
+ 
+-void SDL_OpenHarmonyDispatchMouseEvent(void *component, void *window)
++static void DispatchMouseEvent(void *component, void *window)
+ {
+     OH_NativeXComponent *xcomponent = (OH_NativeXComponent *) component;
+     OH_NativeXComponent_MouseEvent event;
+@@ -468,7 +468,7 @@ void SDL_OpenHarmonyDispatchMouseEvent(void *component, void *window)
+         return;  // oh well.
+     }
+ 
+-#if 1
++#if 0
+     SDL_Log("MOUSE EVENT! screenX=%f screenY=%f x=%f y=%f timestamp=%lld action=%d button=0x%X", event.screenX, event.screenY, event.x, event.y, (long long) event.timestamp, (int) event.action, (unsigned int) event.button);
+ #endif
+ 
+@@ -497,7 +497,7 @@ void SDL_OpenHarmonyDispatchMouseEvent(void *component, void *window)
+     }
+ }
+ 
+-void SDL_OpenHarmonyDispatchUIInputEvent(void *vcomponent, void *vevent, int32_t vtype)
++static void DispatchUIInputEvent(void *vcomponent, void *vevent, int32_t vtype)
+ {
+ //    OH_NativeXComponent *component = (OH_NativeXComponent *) vcomponent;
+     ArkUI_UIInputEvent *event = (ArkUI_UIInputEvent *) vevent;
+@@ -527,7 +527,7 @@ void SDL_OpenHarmonyDispatchUIInputEvent(void *vcomponent, void *vevent, int32_t
+     #endif
+ }
+ 
+-void SDL_OpenHarmonyDispatchKeyEvent(void *component, void *window)
++static void DispatchKeyEvent(void *component, void *window)
+ {
+     OH_NativeXComponent *xcomponent = (OH_NativeXComponent *) component;
+     OH_NativeXComponent_KeyEvent *event = NULL;
+@@ -559,6 +559,40 @@ void SDL_OpenHarmonyDispatchKeyEvent(void *component, void *window)
+     SDL_SendKeyboardKey((Uint64) timestamp, SDL_DEFAULT_KEYBOARD_ID, keycode, scancode, down);
+ }
+ 
++// ScarletNX port: discard callbacks before the first SDL window and during a
++// window handoff. Keep a published window alive until its callback completes.
++void SDL_OpenHarmonyDispatchTouchEvent(void *component, void *window)
++{
++    if (OPENHARMONY_LockWindow()) {
++        DispatchTouchEvent(component, window);
++        OPENHARMONY_UnlockWindow();
++    }
++}
++
++void SDL_OpenHarmonyDispatchMouseEvent(void *component, void *window)
++{
++    if (OPENHARMONY_LockWindow()) {
++        DispatchMouseEvent(component, window);
++        OPENHARMONY_UnlockWindow();
++    }
++}
++
++void SDL_OpenHarmonyDispatchUIInputEvent(void *component, void *event, int32_t type)
++{
++    if (OPENHARMONY_LockWindow()) {
++        DispatchUIInputEvent(component, event, type);
++        OPENHARMONY_UnlockWindow();
++    }
++}
++
++void SDL_OpenHarmonyDispatchKeyEvent(void *component, void *window)
++{
++    if (OPENHARMONY_LockWindow()) {
++        DispatchKeyEvent(component, window);
++        OPENHARMONY_UnlockWindow();
++    }
++}
++
+ void OPENHARMONY_InitEvents(void)
+ {
+ }
+diff --git a/src/video/openharmony/SDL_openharmonyvideo.c b/src/video/openharmony/SDL_openharmonyvideo.c
+index 63ab3db..c9eeef5 100644
+--- a/src/video/openharmony/SDL_openharmonyvideo.c
++++ b/src/video/openharmony/SDL_openharmonyvideo.c
+@@ -80,7 +80,12 @@ void SDL_OpenHarmonyVideoSurfaceChanged(void *component, void *window)
+     SDL_assert(native_xcomponent == ((OH_NativeXComponent *) component));  // right now we assume one surface, one window.
+     uint64_t w, h;
+     OH_NativeXComponent_GetXComponentSize(native_xcomponent, native_window, &w, &h);
+-    SDL_SendWindowEvent(OPENHARMONY_Window, SDL_EVENT_WINDOW_RESIZED, (int) w, (int) h);
++    // ScarletNX port: a surface can resize between the two SDL windows.
++    SDL_Window *sdl_window = OPENHARMONY_LockWindow();
++    if (sdl_window) {
++        SDL_SendWindowEvent(sdl_window, SDL_EVENT_WINDOW_RESIZED, (int) w, (int) h);
++        OPENHARMONY_UnlockWindow();
++    }
+ }
+ 
+ void SDL_OpenHarmonyVideoSurfaceCreated(void *component, void *window)
+diff --git a/src/video/openharmony/SDL_openharmonywindow.c b/src/video/openharmony/SDL_openharmonywindow.c
+index f462d9d..73bafef 100644
+--- a/src/video/openharmony/SDL_openharmonywindow.c
++++ b/src/video/openharmony/SDL_openharmonywindow.c
+@@ -36,10 +36,38 @@
+ #include "SDL_openharmonyvideo.h"
+ #include "SDL_openharmonyevents.h"
+ #include "SDL_openharmonywindow.h"
++#include <pthread.h>
+ 
+ 
+ // Currently only one window
+ SDL_Window *OPENHARMONY_Window = NULL;
++// ScarletNX port: survive the launcher-to-runtime window handoff while the
++// persistent ArkUI XComponent is still delivering input callbacks.
++static pthread_mutex_t window_mutex = PTHREAD_MUTEX_INITIALIZER;
++
++SDL_Window *OPENHARMONY_LockWindow(void)
++{
++    pthread_mutex_lock(&window_mutex);
++    if (!OPENHARMONY_Window) {
++        pthread_mutex_unlock(&window_mutex);
++        return NULL;
++    }
++    return OPENHARMONY_Window;
++}
++
++void OPENHARMONY_UnlockWindow(void)
++{
++    pthread_mutex_unlock(&window_mutex);
++}
++
++void OPENHARMONY_BeginWindowDestroy(SDL_Window *window)
++{
++    pthread_mutex_lock(&window_mutex);
++    if (window == OPENHARMONY_Window) {
++        OPENHARMONY_Window = NULL;
++    }
++    pthread_mutex_unlock(&window_mutex);
++}
+ 
+ bool OPENHARMONY_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_PropertiesID create_props)
+ {
+@@ -112,7 +140,9 @@ bool OPENHARMONY_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Pr
+ #endif
+ 
+     window->internal = data;
++    pthread_mutex_lock(&window_mutex);
+     OPENHARMONY_Window = window;
++    pthread_mutex_unlock(&window_mutex);
+ 
+ endfunction:
+ 
+@@ -131,7 +161,7 @@ void OPENHARMONY_SetWindowTitle(SDL_VideoDevice *_this, SDL_Window *window)
+ 
+ SDL_FullscreenResult OPENHARMONY_SetWindowFullscreen(SDL_VideoDevice *_this, SDL_Window *window, SDL_VideoDisplay *display, SDL_FullscreenOp fullscreen)
+ {
+-    if (window == OPENHARMONY_Window) {
++    if (window == OPENHARMONY_Window || (window->is_destroying && window->internal)) {
+         const bool show_bars = (fullscreen == SDL_FULLSCREEN_OP_LEAVE);
+         if (!SDL_OpenHarmonyToggleSystemBars(show_bars, show_bars)) {
+             return SDL_FULLSCREEN_FAILED;
+@@ -159,29 +189,24 @@ void OPENHARMONY_SetWindowResizable(SDL_VideoDevice *_this, SDL_Window *window,
+ 
+ void OPENHARMONY_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
+ {
+-    // !!! FIXME: Android has locking here; maybe it isn't necessary for OpenHarmony? What happens if we're in a background thread?
+-    //Android_LockActivityMutex();
+-
+-    if (window == OPENHARMONY_Window) {
+-        OPENHARMONY_Window = NULL;
+-
+-        if (window->internal) {
+-            SDL_WindowData *data = window->internal;
++    // Normally already unpublished by SDL_DestroyWindow, before its renderer,
++    // input properties, and surface were torn down. This is also safe on an
++    // incompletely created window. Never hold the callback lock for native calls.
++    OPENHARMONY_BeginWindowDestroy(window);
++    if (window->internal) {
++        SDL_WindowData *data = window->internal;
+ 
+ #ifdef SDL_VIDEO_OPENGL_EGL
+-            if (data->egl_surface != EGL_NO_SURFACE) {
+-                SDL_EGL_DestroySurface(_this, data->egl_surface);
+-            }
++        if (data->egl_surface != EGL_NO_SURFACE) {
++            SDL_EGL_DestroySurface(_this, data->egl_surface);
++        }
+ #endif
+ 
+-            // the XComponent and native window live past the SDL_Window; it can be reused for future windows.
++        // the XComponent and native window live past the SDL_Window; it can be reused for future windows.
+ 
+-            SDL_free(window->internal);
+-            window->internal = NULL;
+-        }
++        SDL_free(window->internal);
++        window->internal = NULL;
+     }
+-
+-    //Android_UnlockActivityMutex();
+ }
+ 
+ #endif // SDL_VIDEO_DRIVER_OPENHARMONY
+diff --git a/src/video/openharmony/SDL_openharmonywindow.h b/src/video/openharmony/SDL_openharmonywindow.h
+index 07515eb..ff75a28 100644
+--- a/src/video/openharmony/SDL_openharmonywindow.h
++++ b/src/video/openharmony/SDL_openharmonywindow.h
+@@ -34,6 +34,11 @@ extern void OPENHARMONY_SetWindowResizable(SDL_VideoDevice *_this, SDL_Window *w
+ 
+ extern void OPENHARMONY_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window);
+ extern SDL_Window *OPENHARMONY_Window;
++// ScarletNX port: XComponent callbacks run on the UI thread, while the SDL
++// application can replace its window. A successful lock pins that window.
++extern SDL_Window *OPENHARMONY_LockWindow(void);
++extern void OPENHARMONY_UnlockWindow(void);
++extern void OPENHARMONY_BeginWindowDestroy(SDL_Window *window);
+ 
+ struct SDL_WindowData
+ {

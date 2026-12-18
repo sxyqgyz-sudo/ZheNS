@@ -1,0 +1,15 @@
+{
+  "compiled_code_commit": "5a7bce2f1e676fa6f3f8b1ae1980bb0d17fad3c5",
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+    "--target",
+    "scarletnx",
+    "--parallel",
+    "3"
+  ],
+  "exit_code": 0,
+  "seconds": 202.0,
+  "tracked_sources_clean": true
+}

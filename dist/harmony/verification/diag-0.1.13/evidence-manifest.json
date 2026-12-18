@@ -1,0 +1,221 @@
+{
+  "baseline_commit": "165cb8e24dfd937e466fd78eda81ee56b207ff13",
+  "scope": "Pre-commit host/SDK checks and log analysis. Post-commit native/HAP verification is supplied separately in DevEco archive. No game shader binaries included.",
+  "files": [
+    {
+      "path": "PHONE_LOG_ANALYSIS_ZH.md",
+      "bytes": 11475,
+      "sha256": "899b667c57ce1012bbeeedcb4f8d2f6fe3575aa10ab9238cc0be295156623a8a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3646,
+      "sha256": "efbace42757feb2ee1886ae006d53f5645c883b4a18a4bc42c5eb623276c4602"
+    },
+    {
+      "path": "gpu-capture-validation.json",
+      "bytes": 10743,
+      "sha256": "72392618b2c01dca63819a4986dccaa0b1029f5a740592c448e74371d7def17f"
+    },
+    {
+      "path": "gpu-progress/gpu-progress-audit.md",
+      "bytes": 6349,
+      "sha256": "3d980bbd287b1d2c36dab6093ccc6acd01da8478b7e5125f5e737800da83ce43"
+    },
+    {
+      "path": "gpu-progress/vk-progress-ohos-syntax.log",
+      "bytes": 32,
+      "sha256": "ce7492cd02bc5c67913dd00d55f1879d62e50707998bc69c638bda95d92e544f"
+    },
+    {
+      "path": "gpu-progress/vk-progress-test.log",
+      "bytes": 176,
+      "sha256": "9d46e51fdba850f647959b24b260ff718af56f0f9f93d767661c73d382ecabff"
+    },
+    {
+      "path": "log-analysis.json",
+      "bytes": 5922,
+      "sha256": "d442c57a80499b2e4d3061d311beb0f670f7651c5def386971efcf0f53c44fbf"
+    },
+    {
+      "path": "shader/capture-extractor.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shader/capture-extractor.stdout.txt",
+      "bytes": 206,
+      "sha256": "9399569fa23368b9872bdb6fd18185602a08425a4b692d18548b60feb5c3ce55"
+    },
+    {
+      "path": "shader/pipeline-diagnostics-asan-ubsan.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shader/pipeline-diagnostics-asan-ubsan.stdout.txt",
+      "bytes": 150,
+      "sha256": "8f263ee6ce40243bc3754489d141e6f860b3e67a2be6b0835d85f9c73e56673f"
+    },
+    {
+      "path": "shader/pipeline-diagnostics.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shader/pipeline-diagnostics.stdout.txt",
+      "bytes": 150,
+      "sha256": "8f263ee6ce40243bc3754489d141e6f860b3e67a2be6b0835d85f9c73e56673f"
+    },
+    {
+      "path": "shader/pipeline-target.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shader/pipeline-target.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "system-events/add-failure.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/batch.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/callback-busy.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/create-failure.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/cross-build.json",
+      "bytes": 7431,
+      "sha256": "81833ce0eedbae4ac12dc51ea8f4ac6fe6b0cdb695fbb8c6c4fc8d264d2993e9"
+    },
+    {
+      "path": "system-events/export-host-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "system-events/export-host-results.json",
+      "bytes": 747,
+      "sha256": "0b737ae0b0a8988c4f4d25736fcc2d9cc007fc14029c821e4e2bee4a254609a7"
+    },
+    {
+      "path": "system-events/export-host-test.log",
+      "bytes": 78,
+      "sha256": "6494f7189f2f15ed828e2d896af0830e82bdfa468c4b9ab0c7b92e6a84f9b405"
+    },
+    {
+      "path": "system-events/filter-failure.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/hardlink.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/harmony.c.cross-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "system-events/harmony_log.c.cross-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "system-events/harmony_system_events.c.cross-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "system-events/host-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "system-events/host-results.json",
+      "bytes": 6981,
+      "sha256": "73cce72c0eca44d97d6610720fa4f3d9a9f314f9bd4e5fa2a1f3f3901104e79d"
+    },
+    {
+      "path": "system-events/implementation-summary.json",
+      "bytes": 2460,
+      "sha256": "78a25980450d2ace5b84ff2abfa56ab2a0fdc8276cb6fb039f789f7cf72ea3e8"
+    },
+    {
+      "path": "system-events/normal.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/partial-write.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/restart.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/rotate.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/sdk-api-evidence.json",
+      "bytes": 1145,
+      "sha256": "d8822d938bd47e78291a8a59a979b0a4fdd59f7d11d7d7caa0a63edb96e89c52"
+    },
+    {
+      "path": "system-events/symlink.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/thread-failure.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "system-events/worker-pending.log",
+      "bytes": 68,
+      "sha256": "34e2bd244f6592eac64e5773467dc07bed4629a3b000599a000c48f0188c1fc3"
+    },
+    {
+      "path": "toolchain/package_final.py",
+      "bytes": 9373,
+      "sha256": "88de15e067c222f0399af4d45162207dc4a1181f0fb5b19018191b1462f0289a"
+    },
+    {
+      "path": "toolchain/run_native_build.py",
+      "bytes": 2471,
+      "sha256": "27d0436da8b0e9cd3e946e62dc3b4122dc782a84da831ff7bb7d2bd4b6b1756b"
+    },
+    {
+      "path": "toolchain/stage_release.py",
+      "bytes": 5040,
+      "sha256": "9781bdc161f35fb3625072280d708a48525d8fc4eac0c9ac8430615dd0ebdc34"
+    },
+    {
+      "path": "toolchain/verify-final-package.py",
+      "bytes": 11449,
+      "sha256": "ed69e2853e163ac0baa6375ce0bf092488753ff4c7097db4e94b67362eda0928"
+    }
+  ]
+}

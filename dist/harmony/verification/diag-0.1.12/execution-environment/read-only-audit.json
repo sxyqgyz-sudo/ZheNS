@@ -1,0 +1,111 @@
+{
+  "log": {
+    "name": "ScarletNX-20261203T000139.txt?source=broker",
+    "sha256": "bd70ee16fe9305aa8aabad828b88f542b9cf7f570d1637a4710976394d3d2588",
+    "bytes": 4982601,
+    "lines": 63480
+  },
+  "current": {
+    "pid": 12229,
+    "build": "a49bbc0",
+    "version": "0.1.11-reconv",
+    "section_lines": [
+      27,
+      50
+    ],
+    "stage": "preflight.failed",
+    "elapsed_ms": 2.488,
+    "operation": "seal.mprotect",
+    "errno": 22,
+    "page_bytes": 4096,
+    "address": "0x5b13ba7000",
+    "prot": 5,
+    "game_runtime_entered": false,
+    "gpu_initialized": false
+  },
+  "historical": {
+    "pid": 56661,
+    "build": "c047290",
+    "version": "0.1.10-gpu",
+    "old_crash_included": true,
+    "gpu_capture_files": 64
+  },
+  "export_summary": {
+    "files": 70,
+    "gpu_captures": 64,
+    "absent_logs_or_manifests": 2,
+    "unavailable": 0,
+    "clipped": 0,
+    "short_reads": 0
+  },
+  "native_sources_unchanged": {
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": {
+      "identical": true,
+      "sha256": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f"
+    },
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c": {
+      "identical": true,
+      "sha256": "66a7fee773d2865f0add40f16e9a3b3ad89b08af8b86abf5bd3de4535221ab85"
+    },
+    "src/common/cpu/recompiler/loader/code_loader.c": {
+      "identical": true,
+      "sha256": "b157a141ebfb191203b949bf7267e84be632d9c9663ff79913903d596bea8697"
+    },
+    "src/gui/harmony_launch.c": {
+      "identical": true,
+      "sha256": "112e0353792d3b24d44daa465ac48d38e89a590c3ec419f69463f21645a04d67"
+    }
+  },
+  "package_comparison": [
+    {
+      "name": "ScarletNX-Harmony-0.1.10-gpu-arm64-unsigned.hap",
+      "targetAPIVersion": 50004016,
+      "minAPIVersion": 50004016,
+      "compileSdkVersion": "26.0.0.105",
+      "debug": true,
+      "requestPermissions": [
+        {
+          "name": "ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY"
+        }
+      ],
+      "abc_bytes": 36604,
+      "abc_sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+      "source_diagnostic_markers_in_abc": {
+        "collectExecutionPolicy": false,
+        "Execution policy": false,
+        "scarletExecutionPolicyAtStart": false
+      }
+    },
+    {
+      "name": "ScarletNX-Harmony-0.1.11-reconv-arm64-unsigned.hap",
+      "targetAPIVersion": 50004016,
+      "minAPIVersion": 50004016,
+      "compileSdkVersion": "26.0.0.105",
+      "debug": true,
+      "requestPermissions": [
+        {
+          "name": "ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY"
+        }
+      ],
+      "abc_bytes": 36604,
+      "abc_sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+      "source_diagnostic_markers_in_abc": {
+        "collectExecutionPolicy": false,
+        "Execution policy": false,
+        "scarletExecutionPolicyAtStart": false
+      }
+    }
+  ],
+  "limitations": [
+    "No signed installed HAP/Profile or device-side effective-kernel-policy snapshot supplied.",
+    "User reports same sideload/signing configuration, overlay installation, Secure Shield off; no environment change inferred.",
+    "OH_AT_CheckSelfPermission is a public boolean result, not the complete HongMeng RX decision or Profile proof."
+  ],
+  "public_sources": [
+    "https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/changelogs-for-all-apps-b031/",
+    "https://developer.huawei.com/consumer/en/doc/harmonyos-references/capi-ability-access-control-h/",
+    "https://developer.huawei.com/consumer/en/doc/harmonyos-references/capi-native-interface-bundle-h/",
+    "https://github.com/openharmony/security_access_token/blob/17d88bfb36bea6c9370ba919ac41a22d16dd66b3/interfaces/kits/capi/accesstoken/src/ability_access_control.cpp",
+    "https://github.com/openharmony/security_access_token/blob/17d88bfb36bea6c9370ba919ac41a22d16dd66b3/interfaces/innerkits/accesstoken/src/accesstoken_kit.cpp"
+  ]
+}

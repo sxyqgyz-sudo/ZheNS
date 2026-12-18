@@ -1,0 +1,77 @@
+{
+  "scope": "Standalone host fault-injection commands for actual implementation; synthetic cache key and snapshot contents, no guest execution. Generated a64 decoder header is required for JIT source compilation.",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "jit_cache_compile": [
+    "cc",
+    "-std=gnu23",
+    "-O1",
+    "-g",
+    "-Isrc",
+    "-Ibuild-harmony/src/common/decodetree/a64",
+    "-I.cache/cpm/libdeflate/v1.26",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-error=format",
+    "-Wno-error=format-truncation",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "tests/harmony_jit_cache_io.c",
+    "src/common/cpu/recompiler/jit/jit_cache.c",
+    "src/common/utilities/base.c",
+    "src/common/utilities/common.c",
+    "src/common/platform/file_replace.c",
+    "-Wl,--gc-sections",
+    "-Wl,--wrap=fopen,--wrap=fwrite,--wrap=fflush,--wrap=fclose,--wrap=rename,--wrap=remove",
+    "-pthread",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/jit-cache-io"
+  ],
+  "jit_cache_run": [
+    "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/jit-cache-io"
+  ],
+  "snapshot_compile": [
+    "cc",
+    "-std=gnu23",
+    "-O1",
+    "-g",
+    "-Isrc",
+    "-I.cache/cpm/libdeflate/v1.26",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-error=format",
+    "-Wno-error=format-truncation",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "tests/harmony_state_close.c",
+    "src/common/utilities/state_file.c",
+    "src/common/utilities/state_header.c",
+    "src/common/utilities/base.c",
+    "src/common/utilities/common.c",
+    "src/common/platform/file_replace.c",
+    "-Wl,--gc-sections",
+    "-Wl,--wrap=fopen,--wrap=fclose,--wrap=rename",
+    "-pthread",
+    "-lzstd",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/state-close-io"
+  ],
+  "snapshot_run": [
+    "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/state-close-io"
+  ],
+  "source_sha256": {
+    "src/common/cpu/recompiler/jit/jit_service.c": "e09e741f7e4650a35a259a4bf00a3ae7daefd0bb731c5a5f02f38af89e07fe2b",
+    "src/common/utilities/state_file.c": "f1d051517b3952d61920442f73bc6940f82cdc3545ba26a268be0fdb360ac0d0",
+    "tests/harmony_jit_cache_io.c": "9841d62c859f36d894739f9c2f294dd33a33db0d822480642f05b9077b3dc683",
+    "tests/harmony_state_close.c": "dc76d80a3d276d4965d624df88e489a90daf553b9ee0f5866eff75e20fbfca9e"
+  },
+  "code_commit": "5a7bce2f1e676fa6f3f8b1ae1980bb0d17fad3c5",
+  "warning_policy": "GCC pre-existing format and format-truncation diagnostics remain warnings; actual SDK compile results are separate."
+}

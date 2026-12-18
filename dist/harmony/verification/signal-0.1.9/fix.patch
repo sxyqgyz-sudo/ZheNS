@@ -1,0 +1,338 @@
+diff --git a/dist/harmony/AppScope/app.json5 b/dist/harmony/AppScope/app.json5
+index d1056e5..3f0bfbd 100644
+--- a/dist/harmony/AppScope/app.json5
++++ b/dist/harmony/AppScope/app.json5
+@@ -2,9 +2,9 @@
+   "app": {
+     "bundleName": "org.scarletnx.harmony",
+     "vendor": "ScarletNX contributors",
+-    "versionCode": 10009,
+-    "versionName": "0.1.8",
+-    "buildVersion": "10",
++    "versionCode": 10010,
++    "versionName": "0.1.9-signal",
++    "buildVersion": "11",
+     "icon": "$media:app_icon",
+     "label": "$string:app_name"
+   }
+diff --git a/src/common/cpu/recompiler/loader/code_publish_ohos.c b/src/common/cpu/recompiler/loader/code_publish_ohos.c
+index eb22d24..84a30f2 100644
+--- a/src/common/cpu/recompiler/loader/code_publish_ohos.c
++++ b/src/common/cpu/recompiler/loader/code_publish_ohos.c
+@@ -35,6 +35,7 @@
+ #include <pthread.h>
+ #include <signal.h>
+ #include <stdatomic.h>
++#include <stddef.h>
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
+@@ -98,6 +99,10 @@ enum { SYNC_CORE = 1 << 5, REGISTER_SYNC_CORE = 1 << 6, SLOT_BITS = 12, SLOTS =
+ #define STATUS_OPEN_FLAGS (O_RDONLY | O_CLOEXEC)
+ 
+ _Static_assert(sizeof(uintptr_t) == 8, "queued publication tokens require a 64-bit host");
++_Static_assert(sizeof(siginfo_t) == 128, "queued publication requires the target siginfo ABI");
++_Static_assert(offsetof(siginfo_t, si_pid) == 16, "queued sender PID must use the target siginfo ABI");
++_Static_assert(offsetof(siginfo_t, si_uid) == 20, "queued sender UID must use the target siginfo ABI");
++_Static_assert(offsetof(siginfo_t, si_value) == 24, "queued token must use the target siginfo ABI");
+ _Static_assert(ATOMIC_INT_LOCK_FREE == 2, "publication handlers require always-lock-free int atomics");
+ _Static_assert(ATOMIC_LONG_LOCK_FREE == 2, "publication handlers require always-lock-free long atomics");
+ _Static_assert(ATOMIC_LLONG_LOCK_FREE == 2, "publication handlers require always-lock-free long long atomics");
+@@ -117,6 +122,7 @@ static _Atomic int g_signal, g_process, g_handler_error;
+ static uint64_t g_epoch; /* under g_publish_lock */
+ static uint64_t g_io_deadline; /* under g_publish_lock; 0 outside a bounded enumeration */
+ static uint64_t g_publications; /* successful batches, used to bound routine logging */
++static int g_abi_reported; /* under g_publish_lock */
+ 
+ /* Diagnostic counters do not participate in the publication proof. They are lifetime counters, so a delayed
+    handler never races a reset. A bounded, nonblocking claim records the first rejection of each epoch. */
+@@ -124,7 +130,7 @@ enum {
+     REJECT_NONE, REJECT_INFORMATION, REJECT_SIGNAL, REJECT_CODE, REJECT_SENDER, REJECT_TOKEN,
+     REJECT_EPOCH, REJECT_SLOT, REJECT_THREAD, REJECT_CAS
+ };
+-static _Atomic uint64_t g_handler_entries, g_handler_rejections;
++static _Atomic uint64_t g_handler_entries, g_handler_rejections, g_handler_zero_sender_seen;
+ static _Atomic unsigned g_reject_writing;
+ static _Atomic uint64_t g_reject_epoch, g_reject_token;
+ static _Atomic int g_reject_reason, g_reject_tid, g_reject_signo, g_reject_code, g_reject_pid;
+@@ -170,7 +176,7 @@ typedef struct {
+     unsigned last_status_pid, last_status_tgid, last_nspid_count, last_nspid_first, last_nspid_last;
+     unsigned namespace_levels, namespace_matches, rounds, task_count, slots, queue_ok, queue_esrch, live_pending;
+     unsigned live_checked_round, unacked_slots, task_reads, status_reads;
+-    uint64_t epoch, handler_entered, handler_rejected;
++    uint64_t epoch, handler_entered, handler_rejected, handler_zero_sender_seen;
+     int reject_reason, reject_tid, reject_signo, reject_code, reject_pid;
+     uint64_t reject_epoch, reject_token;
+     /* Only bounded proc paths, never a borrowed stack pointer or a user document URI. */
+@@ -232,7 +238,8 @@ static int describe(const PublishFailure* f, char* error, size_t capacity) {
+             "last_nspid_first=%u, last_nspid_last=%u, "
+             "slots=%u, queue_ok=%u, queue_esrch=%u, acknowledged=%u, Threads=%u, unacked_slots=%u, "
+             "live_pending=%u, live_checked_round=%u, task_reads=%u, status_reads=%u, "
+-            "handler_entered=%llu, handler_rejected=%llu, reject_reason=%s, reject_tid=%d, reject_signo=%d, "
++            "handler_entered=%llu, handler_rejected=%llu, handler_zero_sender_seen=%llu, "
++            "reject_reason=%s, reject_tid=%d, reject_signo=%d, "
+             "reject_code=%d, reject_pid=%d, reject_token=%#llx, reject_epoch=%llu, epoch=%llu\n",
+             f->stage ? f->stage : "unknown", f->operation ? f->operation : "none",
+             f->file_path[0] ? f->file_path : "none", f->proc_tid, f->pending_tid, f->proc_pid, f->syscall_pid,
+@@ -244,6 +251,7 @@ static int describe(const PublishFailure* f, char* error, size_t capacity) {
+             f->slots, f->queue_ok, f->queue_esrch, f->acknowledged, f->threads, f->unacked_slots,
+             f->live_pending, f->live_checked_round, f->task_reads, f->status_reads,
+             (unsigned long long)f->handler_entered, (unsigned long long)f->handler_rejected,
++            (unsigned long long)f->handler_zero_sender_seen,
+             rejection_name(f->reject_reason), f->reject_tid, f->reject_signo, f->reject_code, f->reject_pid,
+             (unsigned long long)f->reject_token, (unsigned long long)f->reject_epoch, (unsigned long long)f->epoch);
+     return -1;
+@@ -631,13 +639,21 @@ static void publish_handler(int signo, siginfo_t* information, void* context) {
+     uint64_t active_epoch = atomic_load_explicit(&g_active_epoch, memory_order_acquire);
+     if (!active_epoch) goto done;
+     atomic_fetch_add_explicit(&g_handler_entries, 1, memory_order_relaxed);
++    if (information && !information->si_pid)
++        atomic_fetch_add_explicit(&g_handler_zero_sender_seen, 1, memory_order_relaxed);
+     int rejection;
+     if (!information) { rejection = REJECT_INFORMATION; goto rejected; }
+     if (signo != atomic_load_explicit(&g_signal, memory_order_relaxed)) {
+         rejection = REJECT_SIGNAL; goto rejected;
+     }
+     if (information->si_code != SI_QUEUE) { rejection = REJECT_CODE; goto rejected; }
+-    if (information->si_pid != atomic_load_explicit(&g_process, memory_order_relaxed)) {
++    /* Both observed HongMeng 1.13 sessions delivered SI_QUEUE and the token intact but si_pid as zero.
++       Treat zero only as missing sender metadata, not as authentication or an acknowledgement. A nonzero
++       foreign PID still fails; with missing metadata the receiver must verify its own raw process identity.
++       The publication proof below still requires the current epoch/slot, the exact receiving TID, a real ISB,
++       successful CAS and parking until release. The diagnostic zero-sender count never participates in it. */
++    int process = atomic_load_explicit(&g_process, memory_order_relaxed);
++    if (information->si_pid ? information->si_pid != process : (int)syscall(SYS_getpid) != process) {
+         rejection = REJECT_SENDER; goto rejected;
+     }
+     uint64_t token = (uint64_t)(uintptr_t)information->si_value.sival_ptr;
+@@ -799,8 +815,16 @@ int snx_ohos_code_publish_prepare(char* error, size_t error_size) {
+             g_io_deadline = 0;
+         }
+     }
++    int report_abi = !g_abi_reported;
++    g_abi_reported = 1;
+     pthread_mutex_unlock(&g_publish_lock);
+     restore_cancellation(old_cancel_state);
++    if (report_abi)
++        fprintf(stderr,
++                "HarmonyOS code publish ABI: siginfo_size=%zu, pid_offset=%zu, uid_offset=%zu, value_offset=%zu; "
++                "zero sender requires local process and full epoch/slot/thread synchronization\n",
++                sizeof(siginfo_t), offsetof(siginfo_t, si_pid), offsetof(siginfo_t, si_uid),
++                offsetof(siginfo_t, si_value));
+     fprintf(stderr,
+             "HarmonyOS code publish: QUERY mask=%#lx, query_errno=%d, register_errno=%d, backend=%s, signal=%d, "
+             "task_open_flags=%#x, status_open_flags=%#x, O_DIRECTORY=%#x, O_DIRECT=%#x\n",
+@@ -813,7 +837,7 @@ int snx_ohos_code_publish_prepare(char* error, size_t error_size) {
+ }
+ 
+ static void snapshot_handlers(PublishFailure* f, uint64_t epoch, size_t slots_used,
+-                               uint64_t entries_before, uint64_t rejected_before) {
++                               uint64_t entries_before, uint64_t rejected_before, uint64_t zero_sender_before) {
+     /* g_publish_lock is still held, the active epoch has been released, and no later publication can replace the
+        slots. A delayed rejection from an older epoch cannot overwrite the monotonic rejection record. */
+     f->slots = (unsigned)slots_used;
+@@ -826,6 +850,8 @@ static void snapshot_handlers(PublishFailure* f, uint64_t epoch, size_t slots_us
+     }
+     f->handler_entered = atomic_load_explicit(&g_handler_entries, memory_order_relaxed) - entries_before;
+     f->handler_rejected = atomic_load_explicit(&g_handler_rejections, memory_order_relaxed) - rejected_before;
++    f->handler_zero_sender_seen = atomic_load_explicit(&g_handler_zero_sender_seen, memory_order_relaxed) -
++                                 zero_sender_before;
+     if (!atomic_load_explicit(&g_reject_writing, memory_order_acquire) &&
+         atomic_load_explicit(&g_reject_epoch, memory_order_acquire) == epoch) {
+         f->reject_epoch = epoch;
+@@ -868,6 +894,7 @@ static int rendezvous(PublishFailure* f, unsigned* synchronized) {
+     atomic_store_explicit(&g_handler_error, 0, memory_order_relaxed);
+     uint64_t entries_before = atomic_load_explicit(&g_handler_entries, memory_order_relaxed);
+     uint64_t rejected_before = atomic_load_explicit(&g_handler_rejections, memory_order_relaxed);
++    uint64_t zero_sender_before = atomic_load_explicit(&g_handler_zero_sender_seen, memory_order_relaxed);
+     atomic_store_explicit(&g_active_epoch, epoch, memory_order_release);
+     size_t slots_used = 0;
+     int result = -1;
+@@ -983,7 +1010,7 @@ release:
+         if (!result) result = failed(f, "rendezvous.wake", errno, 0);
+     }
+     g_io_deadline = 0;
+-    snapshot_handlers(f, epoch, slots_used, entries_before, rejected_before);
++    snapshot_handlers(f, epoch, slots_used, entries_before, rejected_before, zero_sender_before);
+     /* Check the real kernel handler, never the framework's logical sigaction view. */
+     if (!result && owns_signal(signo, f)) result = -1;
+     return result;
+@@ -1046,12 +1073,13 @@ int snx_ohos_code_publish(int strategy, void* writable, void* executable, size_t
+         fprintf(stderr,
+                 "HarmonyOS code publish: backend=%s, batch=%llu, bytes=%zu, synchronized_threads=%u, complete, "
+                 "proc_pid=%d, syscall_pid=%d, proc_self_tid=%d, syscall_self_tid=%d, "
+-                "namespace_index=%d, namespace_levels=%u, task_count=%u, queue_ok=%u\n",
++                "namespace_index=%d, namespace_levels=%u, task_count=%u, queue_ok=%u, "
++                "handler_zero_sender_seen=%llu\n",
+                 strategy == SNX_OHOS_PUBLISH_SYNC_CORE ? "SYNC_CORE" : "signal-rendezvous",
+                 (unsigned long long)publication, size, synchronized, failure.proc_pid, failure.syscall_pid,
+                 failure.proc_self_tid, failure.syscall_self_tid,
+                 failure.namespace_levels ? failure.namespace_index : -1, failure.namespace_levels,
+-                failure.task_count, failure.queue_ok);
++                failure.task_count, failure.queue_ok, (unsigned long long)failure.handler_zero_sender_seen);
+     }
+     return 0;
+ }
+diff --git a/tests/harmony_publish_rendezvous.c b/tests/harmony_publish_rendezvous.c
+index 60cec6a..bee0998 100644
+--- a/tests/harmony_publish_rendezvous.c
++++ b/tests/harmony_publish_rendezvous.c
+@@ -41,7 +41,8 @@ static int hide_signal_owner, unexpected_install;
+    receive the production arguments unchanged; they therefore reject a leaked outer ID with ESRCH. */
+ enum { P_NONE, P_NAMESPACE, P_SAME, P_MISSING_NS, P_BAD_TGID, P_BAD_HEAD, P_BAD_DEPTH, P_AMBIGUOUS,
+        P_BAD_THREAD_SELF, P_DUPLICATE, P_DISAPPEARING, P_SELF_ONLY, P_EMPTY, P_PARTIAL,
+-       P_DROP, P_REJECT_PID, P_REJECT_CODE, P_REJECT_TOKEN };
++       P_DROP, P_REJECT_PID, P_REJECT_CODE, P_REJECT_TOKEN,
++       P_ZERO_PID, P_ZERO_CODE, P_ZERO_TOKEN, P_ZERO_EPOCH, P_ZERO_TID, P_ZERO_PROCESS };
+ enum { PROC_ID_OFFSET = 100000000 };
+ static int proc_model, proc_pid, proc_self, proc_alias_from, proc_alias_to, proc_hidden;
+ static int proc_file = -1, proc_file_tid, proc_file_ready;
+@@ -308,6 +309,15 @@ long __wrap_syscall(long number, ...) {
+         } else { atomic_fetch_add(&unexpected, 1); errno = EINVAL; }
+     } else if (number == SYS_getpid || number == SYS_gettid || number == SYS_getuid) {
+         r = __real_syscall(number);
++        if (number == SYS_gettid && proc_model == P_ZERO_TID && (int)r != proc_self) {
++            ++r; /* Delivery is real, but the handler cannot validate its receiving thread identity. */
++            atomic_fetch_add(&proc_fault_hits, 1);
++        }
++        if (number == SYS_getpid && proc_model == P_ZERO_PROCESS &&
++            (int)__real_syscall(SYS_gettid) != proc_self) {
++            ++r; /* Only the receiving worker's raw process identity is inconsistent. */
++            atomic_fetch_add(&proc_fault_hits, 1);
++        }
+     } else if (number == SYS_memfd_create) {
+         const char* name = va_arg(ap, const char*);
+         unsigned flags = va_arg(ap, unsigned);
+@@ -412,11 +422,22 @@ long __wrap_syscall(long number, ...) {
+                 atomic_fetch_add(&proc_fault_hits, 1); r = 0;
+             } else {
+                 siginfo_t changed;
+-                if (proc_model == P_REJECT_PID || proc_model == P_REJECT_CODE || proc_model == P_REJECT_TOKEN) {
++                if (proc_model >= P_REJECT_PID && proc_model <= P_ZERO_PROCESS) {
+                     changed = *info;
+                     if (proc_model == P_REJECT_PID) changed.si_pid = group + 1;
+                     else if (proc_model == P_REJECT_CODE) changed.si_code = -3; /* SI_MESGQ, an allowed queued code */
+-                    else changed.si_value.sival_ptr = (void*)((uintptr_t)changed.si_value.sival_ptr ^ (UINT64_C(1) << 63));
++                    else if (proc_model == P_REJECT_TOKEN)
++                        changed.si_value.sival_ptr = (void*)((uintptr_t)changed.si_value.sival_ptr ^ (UINT64_C(1) << 63));
++                    else {
++                        /* Real host kernel delivery with the sender field cleared, as in both device sessions.
++                           Corrupt one other invariant independently; zero metadata alone must never yield ACK. */
++                        changed.si_pid = 0;
++                        if (proc_model == P_ZERO_CODE) changed.si_code = -3;
++                        else if (proc_model == P_ZERO_TOKEN)
++                            changed.si_value.sival_ptr = (void*)((uintptr_t)changed.si_value.sival_ptr ^ (UINT64_C(1) << 63));
++                        else if (proc_model == P_ZERO_EPOCH)
++                            changed.si_value.sival_ptr = (void*)((uintptr_t)changed.si_value.sival_ptr + (UINT64_C(1) << 12));
++                    }
+                     info = &changed;
+                     atomic_fetch_add(&proc_fault_hits, 1);
+                 }
+@@ -606,7 +627,10 @@ static void run_proc_scenario(const char* scenario) {
+         !strcmp(scenario, "proc_self_only") ? P_SELF_ONLY : !strcmp(scenario, "proc_empty") ? P_EMPTY :
+         !strcmp(scenario, "proc_partial") ? P_PARTIAL : !strcmp(scenario, "proc_drop_delivery") ? P_DROP :
+         !strcmp(scenario, "proc_reject_pid") ? P_REJECT_PID : !strcmp(scenario, "proc_reject_code") ? P_REJECT_CODE :
+-        !strcmp(scenario, "proc_reject_token") ? P_REJECT_TOKEN : P_NONE;
++        !strcmp(scenario, "proc_reject_token") ? P_REJECT_TOKEN :
++        !strcmp(scenario, "proc_zero_pid") ? P_ZERO_PID : !strcmp(scenario, "proc_zero_code") ? P_ZERO_CODE :
++        !strcmp(scenario, "proc_zero_token") ? P_ZERO_TOKEN : !strcmp(scenario, "proc_zero_epoch") ? P_ZERO_EPOCH :
++        !strcmp(scenario, "proc_zero_tid") ? P_ZERO_TID : !strcmp(scenario, "proc_zero_process") ? P_ZERO_PROCESS : P_NONE;
+     check(model != P_NONE, "recognized proc identity scenario");
+     if (!model) return;
+     Worker a, b;
+@@ -625,7 +649,7 @@ static void run_proc_scenario(const char* scenario) {
+     double elapsed = seconds() - began;
+     printf("proc result: scenario=%s strategy=%d result=%d elapsed=%.6f error=%s\n",
+            scenario, strategy, result, elapsed, result ? error : "none");
+-    int success = model == P_NAMESPACE || model == P_SAME || model == P_DISAPPEARING;
++    int success = model == P_NAMESPACE || model == P_SAME || model == P_DISAPPEARING || model == P_ZERO_PID;
+     if (success) {
+         check(strategy == SNX_OHOS_PUBLISH_RENDEZVOUS, "namespace model prepares the signal fallback");
+         check(!result, "validated proc identity resolves to the kernel thread ID and synchronizes real peers");
+@@ -634,6 +658,7 @@ static void run_proc_scenario(const char* scenario) {
+         check(atomic_load(&proc_rewrites) >= 3, "real status files passed through the modeled proc view");
+         if (model == P_SAME) check(atomic_load(&proc_fault_hits) > 0, "NSpid fields were actually removed from status files");
+         if (model == P_DISAPPEARING) check(atomic_load(&proc_fault_hits) > 0, "a disappeared proc entry was actually inserted");
++        if (model == P_ZERO_PID) check(atomic_load(&proc_fault_hits) >= 2, "both actual queued signals had sender metadata cleared");
+         if (!result) {
+             check(execute(c.exec) == 42, "publisher executes only successfully published namespace code");
+             observes(&a, c.exec, 42); observes(&b, c.exec, 42);
+diff --git a/tests/harmony_publish_rendezvous.py b/tests/harmony_publish_rendezvous.py
+index a2ceeec..d4fa663 100644
+--- a/tests/harmony_publish_rendezvous.py
++++ b/tests/harmony_publish_rendezvous.py
+@@ -13,7 +13,9 @@ import subprocess
+ PROC_SCENARIOS = ["proc_namespace", "proc_namespace_thread", "proc_same_namespace", "proc_missing_namespace", "proc_bad_tgid",
+                   "proc_bad_namespace_head", "proc_bad_namespace_depth", "proc_ambiguous_namespace",
+                   "proc_bad_thread_self", "proc_duplicate_tid", "proc_disappearing_entry", "proc_self_only", "proc_empty", "proc_partial",
+-                  "proc_drop_delivery", "proc_reject_pid", "proc_reject_code", "proc_reject_token"]
++                  "proc_drop_delivery", "proc_reject_pid", "proc_reject_code", "proc_reject_token",
++                  "proc_zero_pid", "proc_zero_code", "proc_zero_token", "proc_zero_epoch", "proc_zero_tid",
++                  "proc_zero_process"]
+ SCENARIOS = ["normal", "blocked", "task_denied", "dents_error", "status_error", "send_error",
+              "incomplete", "bad_count", "occupied", "replaced", "probe", "sync_core", "sync_failure",
+              "dents_eintr", "status_eintr", "wait_error", "wake_error", "late_signal", "query_unavailable",
+@@ -23,6 +25,18 @@ SCENARIOS = ["normal", "blocked", "task_denied", "dents_error", "status_error",
+ 
+ def proc_diagnostic_result(scenario: str, output: str) -> dict:
+     """Check the actual post-release stderr record, independently of the shorter UI error buffer."""
++    if scenario == "proc_zero_pid":
++        lines = [line for line in output.splitlines()
++                 if line.startswith("HarmonyOS code publish: backend=") and ", complete," in line]
++        fields = [dict(re.findall(r"([A-Za-z_]+)=([^,\s]+)", line)) for line in lines]
++        try:
++            passed = len(fields) == 3 and all(int(item["synchronized_threads"]) == 2 for item in fields)
++            passed = passed and all(int(item["handler_zero_sender_seen"]) >= 2 for item in fields[:2])
++            passed = passed and int(fields[2]["handler_zero_sender_seen"]) == 0
++            passed = passed and "HarmonyOS code publish diagnostics:" not in output
++            return {"required": True, "passed": passed, "fields": fields}
++        except (KeyError, ValueError, IndexError) as error:
++            return {"required": True, "passed": False, "reason": str(error), "fields": fields}
+     if scenario not in PROC_SCENARIOS or scenario in ("proc_namespace", "proc_namespace_thread", "proc_same_namespace", "proc_disappearing_entry"):
+         return {"required": False, "passed": True}
+     lines = [line for line in output.splitlines() if line.startswith("HarmonyOS code publish diagnostics:")]
+@@ -32,7 +46,7 @@ def proc_diagnostic_result(scenario: str, output: str) -> dict:
+     required = ("stage", "operation", "path", "proc_tid", "pending_tid", "proc_pid", "syscall_pid",
+                 "namespace_index", "namespace_levels", "rounds", "task_count", "slots", "queue_ok",
+                 "queue_esrch", "acknowledged", "Threads", "live_pending", "handler_entered", "handler_rejected",
+-                "reject_reason", "reject_tid", "reject_code", "reject_pid", "reject_token")
++                "reject_reason", "reject_tid", "reject_code", "reject_pid", "reject_token", "handler_zero_sender_seen")
+     missing = [name for name in required if name not in fields]
+     if missing:
+         return {"required": True, "passed": False, "missing": missing, "fields": fields}
+@@ -50,6 +64,11 @@ def proc_diagnostic_result(scenario: str, output: str) -> dict:
+         elif scenario in ("proc_reject_pid", "proc_reject_code", "proc_reject_token"):
+             reason = {"proc_reject_pid": "sender", "proc_reject_code": "code", "proc_reject_token": "token"}[scenario]
+             passed = queued >= 2 and entered >= 2 and rejected >= 2 and ack == 0 and fields["reject_reason"] == reason
++        elif scenario.startswith("proc_zero_"):
++            reason = {"proc_zero_code": "code", "proc_zero_token": "token", "proc_zero_epoch": "epoch",
++                      "proc_zero_tid": "thread", "proc_zero_process": "sender"}[scenario]
++            passed = queued >= 2 and entered >= 2 and rejected >= 2 and ack == 0 and fields["reject_reason"] == reason
++            passed = passed and int(fields["reject_pid"]) == 0 and int(fields["handler_zero_sender_seen"]) >= 2
+         else:
+             passed = fields["stage"].startswith("identity.") and queued == 0
+         return {"required": True, "passed": passed, "fields": fields}
+@@ -72,9 +91,14 @@ def main() -> int:
+         "src/common/platform/vm.c",
+         "src/common/utilities/base.c",
+     ]
++    compiler = subprocess.run([args.cc, "--version"], text=True, stdout=subprocess.PIPE,
++                              stderr=subprocess.STDOUT, timeout=10)
++    # Generated test/probe instructions have no compiler-emitted function-type prefix. Keep ASan and the
++    # remaining UBSan checks, but do not make Clang inspect metadata before an arbitrary generated-code address.
++    sanitizer_options = ["-fno-sanitize=function"] if "clang" in compiler.stdout.lower() else []
+     command = [args.cc, "-std=gnu2x", "-O1", "-g", "-Isrc", "-Wall", "-Wextra", "-Werror", "-Wno-error=format-truncation",
+                "-DSNX_OHOS_PUBLISH_TEST", "-ffunction-sections", "-fdata-sections",
+-               "-fsanitize=address,undefined", "-fno-omit-frame-pointer", *sources,
++               "-fsanitize=address,undefined", *sanitizer_options, "-fno-omit-frame-pointer", *sources,
+                "-Wl,--gc-sections", "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap,--wrap=mprotect", "-pthread",
+                "-o", str(out / "rendezvous")]
+     compile_result = subprocess.run(command, cwd=repo, text=True, stdout=subprocess.PIPE,
+@@ -83,6 +107,7 @@ def main() -> int:
+         "scope": "Real host pthread/signals/futex/proc/dual aliases, anonymous W^X probe and x86-64 generated code; "
+                  "OHOS membarrier results injected and ARM64 ISB replaced by host fence. No device claim.",
+         "sources": {name: hashlib.sha256((repo / name).read_bytes()).hexdigest() for name in sources},
++        "compiler": compiler.stdout,
+         "compile_command": command, "compile_exit": compile_result.returncode,
+         "compile_output": compile_result.stdout, "scenarios": [],
+     }

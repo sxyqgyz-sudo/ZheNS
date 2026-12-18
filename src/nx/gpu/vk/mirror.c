@@ -1,0 +1,1436 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Copyright 2026 the ScarletNX contributors */
+/* The mirror: guest memory in the GPU's memory, at the same offsets, for the storage buffers of the programs that log
+   their writes (an Ounce game's compute programs, shader/write_log.c). Each such storage buffer is all of
+   the memory mapped from its address, up to 16 MiB: made anew for each dispatch, with its input copied and its result
+   copied back, it cost a game most of its CPU and GPU time and gigabytes of rings. In the mirror the programs read
+   and write guest memory where it is, one dispatch after another, as on the console.
+
+   - One sparse buffer as big as the guest's address space (vk_mirror_slice), memory bound in granules of MIR_G where
+     bindings are, and a mask beside it, a bit for each byte. The programs' stores set bits in the dispatch's write
+     log (SNX_VKB_WPAGES, SH_WLOG_*), and a pass after the dispatch ORs them into the mask (vk_mirror_fold). The log
+     is in the GPU's memory, and cleared on the GPU after the pass (writelog.c's vk_wlog_get_gpu).
+   - A shadow in host memory of the guest bytes the mirror was given. The pages the CPU wrote since a granule was
+     last brought up to date (write tracking) are compared with it, and only the bytes the CPU changed are copied in:
+     the bytes a program wrote there, which haven't landed yet, stay.
+   - At each submit the pages written in it (their mask words) are copied into host memory with their bytes, and land
+     in guest memory and in the shadow once it is done (vk_mirror_harvest, vk_mirror_done), but where the CPU wrote a
+     byte after the submit: the CPU's stays (land_entry). The masks are cleared then.
+
+   All under vk_lock. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdatomic.h>
+#include "nx/gpu/gpu.h"
+#include "nx/gpu/renderer.h"
+#include "nx/memory/mem.h"
+#include "nx/memory/own.h"
+#include "nx/hle/services/nvdrv.h"
+#include "nx/runtime/options.h"
+#include "nx/runtime/platform/log.h"
+#include "nx/gpu/vk/vk.h"
+#include "common/platform/time.h"
+#include "nx/gpu/vk/ledger.h"
+#include "nx/gpu/vk/descriptors.h"
+#include "nx/gpu/vk/pending_pages.h"
+#include "common/utilities/bits.h"
+#include "nx/runtime/platform/tracy.h"
+
+#define MIR_G      (2ull << 20)   /* a granule: memory is bound and kept up to date a granule at a time */
+#define MIR_PAGES  (MIR_G / 4096) /* its 4 KiB pages */
+#define MIR_MASK_G (MIR_G / 8)    /* its mask's bytes */
+#define MIR_REGIONS 1024u          /* the regions of one copy command */
+
+typedef struct {
+    u8* shadow;                /* the guest bytes the mirror was given, as the GPU holds them less its own writes */
+    DevMem mem, mask;   /* bound into the mirror and its mask */
+    _Atomic u64 valid[MIR_PAGES / 64]; /* the pages given guest memory's bytes: those bindings covered */
+    /* the valid pages that had other owners' bytes when they were given theirs: own_stage left those out, so the shadow
+       doesn't hold them, and land_entry doesn't compare such a page with it */
+    u64 owned_at_fill[MIR_PAGES / 64];
+    /* each valid page's write tracking clock before it was last brought up to date: only a binding's own pages are,
+       as the others may not be mapped any more */
+    u32 synced[MIR_PAGES];
+    /* the pages [ck_lo, ck_hi) all valid and brought up to date in the stream's epoch ck_epoch (vk_ww_epoch), and
+       with the GPU-side writes up to generation ck_gen (gpu_mem_generation): a binding inside them needs nothing more
+       in that epoch while no GPU-side write lands there (vk_mirror_slice). Emptied when a page loses its shadow */
+    u32 ck_epoch;
+    _Atomic u32 ck_lo, ck_hi;
+    u64 ck_gen;
+    u32 used; /* the present a binding last took it at (vk_mirror_idle) */
+} Gran;
+
+/* the guest pages programs wrote in the mirror that haven't landed (vk_mirror_wrote to vk_mirror_done) */
+static PendPages g_mir_pend = {.also = &g_pend_blk};
+/* the pending pages gain or lose a write, and g_mir_any says whether any is left: a read of guest memory looks at the
+   flag before it asks the mirror for anything (gpu.c's gmem_need) */
+static void mir_pend_pages(u64 first, u64 last, int delta) {
+    pend_add_pages(&g_mir_pend, first, last, delta);
+    atomic_store_explicit(&g_mir_any, g_mir_pend.total != 0, memory_order_relaxed);
+}
+static struct {
+    int on; /* -1 until vk_mirror_init has decided */
+    VkBuffer buf, mask;
+    u64 granules;
+    Gran* _Atomic* gran; /* by granule, NULL where none is bound */
+    u64 bound;   /* granules bound */
+    u64 trim_at; /* where vk_mirror_trim looks next */
+    u64 released; /* statistics: granules it let go */
+} g_mir = {.on = -1};
+
+int vk_mirror_on(void) {
+    if (g_mir.on >= 0) return g_mir.on;
+    g_mir.on = 0;
+    /* the mirror is one buffer as big as the guest's address space: one past the device's maxBufferSize is invalid
+       (the validation layer says so), yet RADV, whose maxBufferSize is 4 GiB, makes and runs it sparse, as feat/ounce
+       does: vk_mirror_past_limit (on by default) makes it there, else its results land through the CPU. Never with the
+       validation layer on, whose report would name it on every run, above the errors it is there to show */
+    char big[128];
+    snprintf(big, sizeof big, "buffers of %llu bytes at most, where the mirror is %llu",
+             (unsigned long long)g_vk.max_buffer_size, (unsigned long long)AS_SIZE);
+    /* with unified memory guest memory is read in place, but not on a discrete GPU with host imports: there what the
+       GPU only reads is copied (uma.c's vk_uma_storage_copied), and its programs' writes across the bus cost more
+       than the mirror's harvest of the pages they wrote */
+    const char* why = vk_uma() && !vk_uma_storage_copied() ? "memory shared with the CPU: read in place"
+                      : !g_vk.sparse                     ? "no sparse binding"
+                      : !g_vk.feat.sparseResidencyBuffer ? "no sparse residency of buffers"
+                      : g_vk.max_buffer_size < AS_SIZE && (!g_settings.gpu_mirror_past_limit || g_settings.vulkan_validation_layer) ? big
+                      : g_vk.props.limits.sparseAddressSpaceSize < AS_SIZE + AS_SIZE / 8 ? "too small an address space"
+                      : vk_written_since(g_mem + AS_BASE, 1, 0) < 0                      ? "no write tracking"
+                                                                                         : NULL;
+    if (why) {
+        LOG("vulkan: storage buffers of the programs that log their writes are made for each dispatch (%s)\n", why);
+        return 0;
+    }
+    u32 fam[2] = {g_vk.gfx_family, g_vk.compute_family};
+    VkBufferCreateInfo bci = {.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
+                              .flags = VK_BUFFER_CREATE_SPARSE_BINDING_BIT | VK_BUFFER_CREATE_SPARSE_RESIDENCY_BIT,
+                              .size = AS_SIZE,
+                              /* the programs' storage, and any read of their results that hasn't landed: draws bind
+                                 it as their vertices, indices, constants or indirect arguments (buffer.c's buf_get) */
+                              .usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_SRC_BIT |
+                                       VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT |
+                                       VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT |
+                                       VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT |
+                                       /* SM86 programs' global memory read by address (gbuf_address) */
+                                       (g_vk.has_gbuf_address ? VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT : 0),
+                              .sharingMode = fam[0] != fam[1] ? VK_SHARING_MODE_CONCURRENT : VK_SHARING_MODE_EXCLUSIVE,
+                              .queueFamilyIndexCount = fam[0] != fam[1] ? 2 : 0,
+                              .pQueueFamilyIndices = fam};
+    VkMemoryRequirements req[2];
+    if (!VK_OK(vkCreateBuffer(g_vk.dev, &bci, NULL, &g_mir.buf))) return 0;
+    bci.size = AS_SIZE / 8;
+    /* the mask: what the programs wrote, set by the folds (vk_mirror_fold) and read by the harvest; a copy source for
+       the tests that check it */
+    bci.usage =
+        VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_TRANSFER_SRC_BIT;
+    if (!VK_OK(vkCreateBuffer(g_vk.dev, &bci, NULL, &g_mir.mask))) {
+        vkDestroyBuffer(g_vk.dev, g_mir.buf, NULL);
+        return 0;
+    }
+    vkGetBufferMemoryRequirements(g_vk.dev, g_mir.buf, &req[0]);
+    vkGetBufferMemoryRequirements(g_vk.dev, g_mir.mask, &req[1]);
+    if (MIR_G % req[0].alignment || MIR_MASK_G % req[1].alignment) {
+        LOG("vulkan: storage buffers of the programs that log their writes are made for each dispatch (sparse blocks "
+            "of %llu bytes)\n",
+            (unsigned long long)req[0].alignment);
+        vkDestroyBuffer(g_vk.dev, g_mir.buf, NULL);
+        vkDestroyBuffer(g_vk.dev, g_mir.mask, NULL);
+        return 0;
+    }
+    g_mir.granules = AS_SIZE / MIR_G;
+    g_mir.gran = calloc(g_mir.granules, sizeof *g_mir.gran);
+    if (!g_mir.gran) fatal("Out of memory for the GPU mirror's table");
+    LOG("vulkan: storage buffers of the programs that log their writes are read and written in a mirror of guest "
+        "memory (sparse, %llu GiB, granules of %llu MiB)%s\n",
+        (unsigned long long)(AS_SIZE >> 30), (unsigned long long)(MIR_G >> 20),
+        g_vk.max_buffer_size < AS_SIZE ? ", past the device's maxBufferSize (vk_mirror_past_limit=1)" : "");
+    g_mir.on = 1;
+    return 1;
+}
+VkBuffer vk_mirror_buffer(void) { return g_mir.buf; }
+VkBuffer vk_mirror_mask(void) { return g_mir.mask; }
+
+static u64 g_mir_system; /* granules that took system memory, the GPU's having none */
+u64 vk_mirror_system(void) { return g_mir_system; }
+/* the granules' binds signal one, the landings' submissions the other, each under vk_lock: a sparse bind is not
+   ordered against a command buffer, so the two can't share a timeline */
+static VkHostTimeline g_mir_bound, g_mir_landed;
+
+/* memory for granule g bound into the mirror and its mask, the mask cleared; 0 out of memory */
+static Gran* gran_bind(u64 g) {
+    Gran* r = calloc(1, sizeof *r);
+    if (!r) return NULL;
+    r->shadow = malloc(MIR_G);
+    VkMemoryRequirements req[2];
+    vkGetBufferMemoryRequirements(g_vk.dev, g_mir.buf, &req[0]);
+    vkGetBufferMemoryRequirements(g_vk.dev, g_mir.mask, &req[1]);
+    req[0].size = MIR_G;
+    req[1].size = MIR_MASK_G;
+    DevMemWant aci = {.at = DM_DEVICE, .brief = 1}; /* granules come and go with the dispatches (DM_KIND_BRIEF) */
+    DevMemInfo info[2];
+    if (!r->shadow) goto fail;
+    /* the GPU's memory, else system memory, where the programs read and write it over the bus: a granule that found
+       none left its dispatches the slow way each time, under a frame a second for seconds in a racing game on a GPU
+       of 2 GB. Its mask goes with it */
+    int got = 0;
+    for (int at = 0; at < 2 && !got; at++) {
+        aci.at = at ? DM_SYSTEM : DM_DEVICE;
+        if (vk_devmem_alloc(&req[0], &aci, &r->mem, &info[0]) != VK_SUCCESS) continue;
+        if (vk_devmem_alloc(&req[1], &aci, &r->mask, &info[1]) != VK_SUCCESS) {
+            vk_devmem_free(r->mem);
+            continue;
+        }
+        got = 1;
+        g_mir_system += at;
+    }
+    if (!got) goto fail;
+    vk_mem_track(r->mem, VK_OWN_MIRROR);
+    vk_mem_track(r->mask, VK_OWN_MIRROR);
+    VkSparseMemoryBind b[2] = {
+        {.resourceOffset = g * MIR_G, .size = MIR_G, .memory = info[0].memory, .memoryOffset = info[0].offset},
+        {.resourceOffset = g * MIR_MASK_G,
+         .size = MIR_MASK_G,
+         .memory = info[1].memory,
+         .memoryOffset = info[1].offset}};
+    VkSparseBufferMemoryBindInfo bb[2] = {{g_mir.buf, 1, &b[0]}, {g_mir.mask, 1, &b[1]}};
+    /* bound before any work that reads it is submitted: once a granule, so a wait is no cost */
+    VkBindSparseInfo bi = {.sType = VK_STRUCTURE_TYPE_BIND_SPARSE_INFO, .bufferBindCount = 2, .pBufferBinds = bb};
+    int ok = vk_host_bind_sparse(&g_mir_bound, &bi);
+    if (!ok) fatal("vulkan: could not bind memory into the GPU mirror");
+    vk_render_end();
+    rec_CmdFillBuffer(vk_cmd(), g_mir.mask, g * MIR_MASK_G, MIR_MASK_G, 0);
+    g_mir.bound++;
+    vk_ledger_heap(VK_OWN_MIRROR, (i64)MIR_G); /* its shadow */
+    return r;
+fail:
+    free(r->shadow);
+    free(r);
+    return NULL;
+}
+
+/* The bytes to copy into the mirror: gathered in host memory first, so that staging takes their size alone, then
+   copied from staging in one command */
+typedef struct {
+    VkBufferCopy* r; /* srcOffset: in data */
+    u32 n, cap;
+    u8* data;
+    u64 used, dcap;
+} Up;
+static u8* up_bytes(Up* u, u64 dst, u64 n) {
+    if (u->used + n > u->dcap) {
+        u64 cap = u->dcap ? u->dcap : 65536;
+        while (cap < u->used + n) cap *= 2;
+        u8* grown = realloc(u->data, cap);
+        if (!grown) fatal("Out of memory bringing the GPU mirror up to date");
+        u->data = grown;
+        u->dcap = cap;
+    }
+    if (u->n && u->r[u->n - 1].dstOffset + u->r[u->n - 1].size == dst &&
+        u->r[u->n - 1].srcOffset + u->r[u->n - 1].size == u->used)
+        u->r[u->n - 1].size += n; /* goes on from the last */
+    else {
+        if (u->n == u->cap) {
+            u32 cap = u->cap ? u->cap * 2 : 256;
+            VkBufferCopy* grown = realloc(u->r, (size_t)cap * sizeof *grown);
+            if (!grown) fatal("Out of memory bringing the GPU mirror up to date");
+            u->r = grown;
+            u->cap = cap;
+        }
+        u->r[u->n++] = (VkBufferCopy){u->used, dst, n};
+    }
+    u8* p = u->data + u->used;
+    u->used += n;
+    return p;
+}
+/* the bytes gathered, into staging and recorded as one copy into the mirror; 0 when staging has no room */
+static int up_end(Up* u) {
+    int ok = 1;
+    if (u->n) {
+        VkBuffer sb;
+        u64 so;
+        u8* sp = vk_stream_upload(u->used, 16, &sb, &so); /* read by the copy recorded below, and no more */
+        if (sp) {
+            memcpy(sp, u->data, u->used);
+            for (u32 i = 0; i < u->n; i++) u->r[i].srcOffset += so;
+            VkMemoryBarrier2 b = {.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2,
+                                  .srcStageMask = vk_buffer_stages(), /* the mirror's readers and writers */
+                                  .srcAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT,
+                                  .dstStageMask = VK_PIPELINE_STAGE_2_COPY_BIT,
+                                  .dstAccessMask = VK_ACCESS_2_TRANSFER_WRITE_BIT};
+            VkDependencyInfo d = {
+                .sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO, .memoryBarrierCount = 1, .pMemoryBarriers = &b};
+            vk_render_end();
+            rec_CmdPipelineBarrier2(vk_cmd(), &d);
+            for (u32 i = 0; i < u->n; i += MIR_REGIONS) /* commands of a size the recording ring takes */
+                rec_CmdCopyBuffer(vk_cmd(), sb, g_mir.buf, u->n - i < MIR_REGIONS ? u->n - i : MIR_REGIONS, u->r + i);
+        } else
+            ok = 0;
+    }
+    free(u->r);
+    free(u->data);
+    return ok;
+}
+
+/* whether the mirror owns a part of guest memory [cpu, cpu + n): its bytes there are the mirror's (own_entries) */
+static int mirror_owns(u64 cpu, u64 n) {
+    OwnRange o[16];
+    if (!own_any()) return 0;
+    u32 k = own_lookup(cpu, n, o, 16);
+    for (u32 i = 0; i < k && i < 16; i++)
+        if (((const VkOwnRes*)o[i].res)->buf == g_mir.buf) return 1;
+    return 0;
+}
+/* the owned bytes of [cpu, cpu + n), copied on the GPU from their owners, after the copies from host memory, sixteen
+   owners at a time. The mirror's own are where they belong. 1 when it recorded a copy */
+static int up_owned(u64 cpu, u64 n) {
+    OwnRange o[16];
+    int copied = 0;
+    if (!own_any()) return 0;
+    for (u64 at = cpu, end = cpu + n; at < end;) {
+        u32 k = own_lookup(at, end - at, o, 16);
+        for (u32 i = 0; i < k && i < 16; i++) {
+            if (((const VkOwnRes*)o[i].res)->buf == g_mir.buf) continue;
+            VkBufferCopy c = {o[i].res_off, o[i].addr, o[i].size};
+            vk_render_end();
+            rec_CmdCopyBuffer(vk_cmd(), ((const VkOwnRes*)o[i].res)->buf, g_mir.buf, 1, &c);
+            copied = 1;
+        }
+        if (k <= 16) break;
+        at = o[15].addr + o[15].size;
+    }
+    return copied;
+}
+
+/* the work recorded before, writes of the owners' resources and of the mirror among it, before the copies recorded
+   after: up_owned's copies read those resources and write the mirror */
+static void copies_after_work(void) {
+    VkMemoryBarrier2 b = {.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2,
+                          .srcStageMask = vk_buffer_stages(),
+                          .srcAccessMask = VK_ACCESS_2_MEMORY_WRITE_BIT,
+                          .dstStageMask = VK_PIPELINE_STAGE_2_COPY_BIT,
+                          .dstAccessMask = VK_ACCESS_2_TRANSFER_READ_BIT | VK_ACCESS_2_TRANSFER_WRITE_BIT};
+    VkDependencyInfo d = {.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO, .memoryBarrierCount = 1, .pMemoryBarriers = &b};
+    vk_render_end();
+    rec_CmdPipelineBarrier2(vk_cmd(), &d);
+}
+
+typedef struct {
+    Gran* r;
+    u64 base, lo; /* the granule's guest address, and the page of it the runs count from */
+    Up* u;
+} Diff;
+/* For the statistics (the GPU plan's M12m), under vk_lock: diff_run's nanoseconds; the pages it compared whole (no
+   program's write pending) and those of them that changed and went whole; the pages it compared byte by byte, and
+   the bytes and runs of them that went. What the compares saved is the pages and bytes that did not go */
+typedef struct {
+    u64 ns, whole, whole_sent, bytewise, bytes_sent, runs_sent, land_pages;
+} MirDiff;
+static MirDiff g_mir_diff;
+/* the bytes of a run of written pages that differ from the shadow, those of valid pages, into the copy and the
+   shadow */
+static void diff_run(void* user, u64 at, u64 n) {
+    const Diff* d = user;
+    u64 t0 = plat_ns();
+    for (u64 p = d->lo + (at >> 12); p < d->lo + ((at + n + 4095) >> 12); p++) {
+        if (!(atomic_load_explicit(&d->r->valid[p / 64], memory_order_relaxed) >> (p % 64) & 1)) continue;
+        /* read without touching a trapped page: a page written, then made GPU-owned, is copied from its owner
+           instead (up_owned), so its owned bytes are taken as the shadow has them here */
+        static u8 page[4096];
+        OwnRange o[16];
+        u8* sh = d->r->shadow + p * 4096;
+        const u8* now = page;
+        u64 a = d->base + p * 4096;
+        u32 owned = own_stage(a, 4096, page, o, 16);
+        for (u32 i = 0; i < owned && i < 16; i++) memcpy(page + (o[i].addr - a), sh + (o[i].addr - a), o[i].size);
+        if (owned > 16) continue; /* too many to tell: left to the owners' copies */
+        /* a page no program's write is pending on: whole, if anything changed, as nothing of the GPU's is there to
+           keep. A page written on the CPU in scattered bytes made one region of each run, 194,545 in one copy */
+        if (!pend_hit_pages(&g_mir_pend, a >> 12, a >> 12)) {
+            g_mir_diff.whole++;
+            if (memcmp(page, sh, 4096)) {
+                memcpy(up_bytes(d->u, a, 4096), page, 4096);
+                memcpy(sh, page, 4096);
+                g_mir_diff.whole_sent++;
+            }
+            continue;
+        }
+        g_mir_diff.bytewise++;
+        for (u32 k = 0; k < 4096;) {
+            if (now[k] == sh[k]) { /* eight at a time where they agree */
+                u64 x, y;
+                if (!(k & 7) && k + 8 <= 4096) {
+                    memcpy(&x, now + k, 8);
+                    memcpy(&y, sh + k, 8);
+                    if (x == y) {
+                        k += 8;
+                        continue;
+                    }
+                }
+                k++;
+                continue;
+            }
+            u32 e = k + 1;
+            while (e < 4096 && now[e] != sh[e]) e++;
+            memcpy(up_bytes(d->u, d->base + p * 4096 + k, e - k), now + k, e - k);
+            memcpy(sh + k, now + k, e - k);
+            g_mir_diff.bytes_sent += e - k;
+            g_mir_diff.runs_sent++;
+            k = e;
+        }
+    }
+    g_mir_diff.ns += plat_ns() - t0;
+}
+void vk_mirror_diff_log(void) {
+    vk_lock();
+    if (g_mir_diff.whole || g_mir_diff.bytewise || g_mir_diff.land_pages)
+        LOG("vulkan: the mirror's compares of CPU-written pages over the last 600 presents: %.2f ms; %llu pages "
+            "whole (%llu of them changed and sent), %llu byte by byte (%.2f MB sent in %llu runs); %llu pages landed "
+            "into it\n",
+            (double)g_mir_diff.ns / 1e6, (unsigned long long)g_mir_diff.whole,
+            (unsigned long long)g_mir_diff.whole_sent, (unsigned long long)g_mir_diff.bytewise,
+            (double)g_mir_diff.bytes_sent / 1048576.0, (unsigned long long)g_mir_diff.runs_sent,
+            (unsigned long long)g_mir_diff.land_pages);
+    g_mir_diff = (MirDiff){0};
+    vk_unlock();
+}
+
+/* the bits of word w of a granule's page mask that are pages [lo, hi) (w within them) */
+static u64 span_bits(u64 w, u64 lo, u64 hi) {
+    u64 a = w * 64, m = ~0ull;
+    if (lo > a) m &= ~0ull << (lo - a);
+    if (hi < a + 64) m &= (1ull << (hi - a)) - 1;
+    return m;
+}
+/* a run of GPU-side writes by GPU address (gpu_mem_dirty_runs), compared as diff_run compares the tracking's runs:
+   from the GPU address to the binding's guest bytes, then to the offset from the first page it checks */
+typedef struct {
+    Diff* d;
+    u64 gva, cpu, first;
+} LandedRuns;
+static void landed_run(void* user, u64 at, u64 n) {
+    const LandedRuns* lr = user;
+    diff_run(lr->d, lr->cpu + (at - lr->gva) - lr->first, n);
+}
+/* A slice is a binding's granules, up to 16 MiB of them for each storage buffer of each draw and dispatch: their pages
+   are looked at by the 64 of a mask word, as a loop over each page's bit was a fourteenth of one game's GPU thread */
+int vk_mirror_slice(u64 gva, u64 len, VkBuffer* buf, u64* off) {
+    u64 cpu = 0;
+    if (!vk_mirror_on() || !len || gmmu_run(gva, len, &cpu) != len) return 0;
+    return vk_mirror_slice_at(gva, cpu, len, buf, off);
+}
+int vk_mirror_slice_at(u64 gva, u64 cpu, u64 len, VkBuffer* buf, u64* off) {
+    if (!vk_mirror_on() || !len || cpu + len > AS_SIZE) return 0;
+    u32 now = vk_ww_now(), epoch = vk_ww_epoch(); /* before any byte is read */
+    u64 gen = gpu_mem_generation();
+    u64 g0 = cpu / MIR_G, g1 = (cpu + len - 1) / MIR_G;
+    Up u = {0};
+    int owners = 0, fresh = 0;
+    for (u64 g = g0; g <= g1; g++) {
+        Gran* r = atomic_load_explicit(&g_mir.gran[g], memory_order_relaxed);
+        if (!r) {
+            r = gran_bind(g);
+            atomic_store_explicit(&g_mir.gran[g], r, memory_order_relaxed);
+            if (!r) {
+                up_end(&u);
+                return 0;
+            }
+            fresh = 1; /* its mask cleared */
+        }
+        r->used = g_vk_present;
+        u64 base = g * MIR_G;
+        u64 lo = cpu > base ? (cpu - base) >> 12 : 0, hi = (cpu + len - base + 4095) >> 12;
+        if (hi > MIR_PAGES) hi = MIR_PAGES;
+        /* brought up to date in this epoch already: the CPU's writes since are a later submission's to see, as every
+           cache that trusts a check for its epoch has them (vk_ww_epoch). A draw binds the same 16 MiB ranges as the
+           draws before it, and the walks below over their 4096 pages, three of them at each binding, were 8% of an
+           Ounce game's GPU thread */
+        /* Nor do the renderer's own writes since the check: results of draws and dispatches outside the mirror land in
+           guest memory in the middle of an epoch (gpu_mem_written), and the stream orders them before this binding.
+           One game's particle programs share an allocation counter, some in the mirror and some not; the mirror's took
+           the counter of before the others' results and handed out the same records again, and a list of them linked
+           to itself, which the next pass over it walked until the GPU stopped */
+        u64 a = base + lo * 4096 > cpu ? base + lo * 4096 : cpu;
+        u64 b = base + hi * 4096 < cpu + len ? base + hi * 4096 : cpu + len;
+        int landed = r->ck_gen && gpu_mem_dirty_since(r->ck_gen, gva + (a - cpu), b - a);
+        if (r->ck_epoch == epoch && atomic_load_explicit(&r->ck_lo, memory_order_relaxed) <= lo &&
+            hi <= atomic_load_explicit(&r->ck_hi, memory_order_relaxed) && !landed)
+            continue;
+        /* the binding's valid pages written since the oldest of them was brought up to date: the bytes the CPU
+           changed, those that differ from the shadow (a page brought up to date later compares equal). Owned pages
+           aren't watched: their owners are copied in below */
+        /* the oldest by its age, as every clock taken is now or before it */
+        u32 age = 0;
+        int any = 0;
+        for (u64 w = lo / 64; w < (hi + 63) / 64; w++) {
+            u64 bits = atomic_load_explicit(&r->valid[w], memory_order_relaxed) & span_bits(w, lo, hi);
+            const u32* at = r->synced + w * 64;
+            if (!bits) continue;
+            any = 1;
+            if (bits == ~0ull)
+                for (u32 k = 0; k < 64; k++) {
+                    u32 a = now - at[k];
+                    age = a > age ? a : age;
+                }
+            else
+                for (; bits; bits &= bits - 1) {
+                    u32 a = now - at[snx_ctz64(bits)];
+                    age = a > age ? a : age;
+                }
+        }
+        u32 oldest = now - age;
+        int written = any ? vk_written_since(GP(base + lo * 4096), (hi - lo) * 4096, oldest) : 0;
+        Diff d = {r, base, lo, &u};
+        /* the runs those writes stamped, compared whatever the write tracking says of them: the stamps are the
+           renderer's own record of its landings */
+        if (landed && written >= 0) {
+            LandedRuns lr = {&d, gva, cpu, base + lo * 4096};
+            gpu_mem_dirty_runs(r->ck_gen, gva + (a - cpu), b - a, landed_run, &lr);
+        }
+        if (written) {
+            if (written > 0)
+                vk_written_runs(GP(base + lo * 4096), (hi - lo) * 4096, oldest, diff_run, &d);
+            else /* pages the tracking doesn't watch: all of them compared */
+                diff_run(&d, 0, (hi - lo) * 4096);
+        }
+        for (u64 p = lo; p < hi; p++) r->synced[p] = now;
+        /* the binding's pages not given yet: whole, guest memory's bytes, an owned part's left for its owner. One the
+           mirror owns has its bytes there already */
+        int whole = 1; /* every page of [lo, hi) valid after this, or the mirror's own (below) */
+        for (u64 w = lo / 64; w < (hi + 63) / 64; w++)
+            for (u64 bits = ~atomic_load_explicit(&r->valid[w], memory_order_relaxed) & span_bits(w, lo, hi); bits;
+                 bits &= bits - 1) {
+                u64 p = w * 64 + snx_ctz64(bits), a = base + p * 4096;
+                /* The mirror holds this page's newest bytes: it is filled at a binding after it lands. It leaves the
+                   check whole all the same. What changes it later moves what a check asks: its landing or another
+                   GPU-side write (landed, from ck_gen), or a CPU write in a new epoch. Taken as not whole, no check was
+                   recorded while a page waited to land: each binding of the granule walked it, compared the runs
+                   landed since an old ck_gen and tried the fill again, 50 to 130 us a draw in one game's first
+                   scene for 40 s */
+                if (mirror_owns(a, 4096)) continue;
+                OwnRange o[16];
+                u8* dst = up_bytes(&u, a, 4096);
+                u64 pb = 1ull << (p % 64);
+                if (own_stage(a, 4096, dst, o, 16)) {
+                    owners = 1;
+                    r->owned_at_fill[w] |= pb;
+                } else
+                    r->owned_at_fill[w] &= ~pb;
+                memcpy(r->shadow + p * 4096, dst, 4096);
+                /* atomic: a landing clears bits of this word without vk_lock (vk_mirror_landed) */
+                atomic_fetch_or_explicit(&r->valid[w], pb, memory_order_relaxed);
+            }
+        if (whole && r->ck_epoch == epoch && lo <= atomic_load_explicit(&r->ck_hi, memory_order_relaxed) &&
+            atomic_load_explicit(&r->ck_lo, memory_order_relaxed) <= hi) { /* touching this epoch's: one */
+            /* its generation the older's, unless this binding checked all of it again */
+            if (lo <= atomic_load_explicit(&r->ck_lo, memory_order_relaxed) &&
+                atomic_load_explicit(&r->ck_hi, memory_order_relaxed) <= hi)
+                r->ck_gen = gen;
+            if (lo < atomic_load_explicit(&r->ck_lo, memory_order_relaxed))
+                atomic_store_explicit(&r->ck_lo, (u32)lo, memory_order_relaxed);
+            if (hi > atomic_load_explicit(&r->ck_hi, memory_order_relaxed))
+                atomic_store_explicit(&r->ck_hi, (u32)hi, memory_order_relaxed);
+        } else if (whole) {
+            r->ck_epoch = epoch;
+            atomic_store_explicit(&r->ck_lo, (u32)lo, memory_order_relaxed);
+            atomic_store_explicit(&r->ck_hi, (u32)hi, memory_order_relaxed);
+            r->ck_gen = gen;
+        }
+    }
+    int copied = u.n != 0;
+    if (!up_end(&u)) fatal("vulkan: no staging to bring the GPU mirror up to date");
+    /* the owners' bytes over the binding, when there are any: copied each time, as an owner's resource changes with
+       each write of its producer (own_hash would tell, at the cost of the walk) */
+    if ((owners || own_hash(cpu, len, &(u64){0})) && up_owned(cpu, len)) copied = 1;
+    *buf = g_mir.buf;
+    *off = cpu;
+    /* Nothing recorded: the mirror is up to date there, and the barrier after the last copies covers it. One for each
+       binding ended the rendering pass at nearly every draw that reads the mirror: two thirds of the passes of one
+       game's run on another GPU */
+    if (!copied && !fresh) return 1;
+    /* the copies, and a new granule's cleared mask, before the work that binds it */
+    VkMemoryBarrier2 b = {.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2,
+                          .srcStageMask = VK_PIPELINE_STAGE_2_COPY_BIT | VK_PIPELINE_STAGE_2_CLEAR_BIT,
+                          .srcAccessMask = VK_ACCESS_2_TRANSFER_WRITE_BIT,
+                          .dstStageMask = VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT | VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+                          .dstAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT};
+    VkDependencyInfo d = {.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO, .memoryBarrierCount = 1, .pMemoryBarriers = &b};
+    vk_render_end();
+    rec_CmdPipelineBarrier2(vk_cmd(), &d);
+    return 1;
+}
+
+/* ---- what the programs wrote, back into guest memory ----
+   A program's writable ranges in the mirror are pending from its dispatch on (vk_mirror_wrote): a read of guest memory
+   there lands them first (vk_mirror_mem_need), as with any GPU result. At the submit, the pages the submit's programs
+   wrote are copied into host memory with their masks (mirror_harvest.comp); once it is done they land, the bytes logged
+   and no others, in guest memory and in the shadow (vk_mirror_done). The output's room is what the last submits wrote:
+   pages past it are copied by a pass of their own then, which waits for the GPU, and the room grows */
+#define MIR_ENTRY      1156u /* an output entry's words: the page, 3 unused, 128 mask words, 1024 words of bytes */
+#define MIR_ENTRY_PAGE 132u  /* one without the bytes, for a page left GPU-owned in the mirror (own_traps) */
+#define MIR_HEAD  4u
+typedef struct {
+    u64 first, end; /* pages [first, end) */
+} MirRange;
+typedef struct {
+    u64 submit;
+    MirRange* r;
+    u32 n, room, entry;
+    u64 pages;
+    u32* out; /* in host memory, MIR_HEAD words then room entries then the pages left */
+    DevMem mem;
+} MirBatch;
+static MirRange* g_mir_now; /* the ranges written in the submit being recorded */
+static u32 g_mir_nnow, g_mir_capnow;
+static MirBatch* g_mir_batch;
+static u32 g_mir_nbatch, g_mir_capbatch;
+/* the output's room: past it a page takes a pass of its own, which waits for the GPU; every page of room takes
+   4.5 KiB of the readback ring at each submit that wrote any. Grown at once when a submit wrote more, and every
+   MIR_SPAN submits set to twice the most of them since. Kept at the most it was, one game's harvests took 2.6 GB of
+   the ring every 10 s for a few pages each */
+#define MIR_ROOM_MIN 64u
+#define MIR_SPAN     64u
+static u32 g_mir_room = MIR_ROOM_MIN, g_mir_span_max, g_mir_span_n;
+static struct {
+    u64 harvests, pages, landed_bytes, overflows, owned_pages;
+} g_mir_stats;
+
+void vk_mirror_wrote(u64 cpu, u64 len) {
+    if (!len) return;
+    const MirRange r = {cpu >> 12, (cpu + len + 4095) >> 12};
+    /* a range the submission's ranges hold already adds nothing: its pages are pending until that range's batch is
+       done, and the harvest takes no page more. Counted all the same, every page of it gained a count here and lost it
+       again when vk_mirror_harvest joined the ranges: one game's programs write the same windows of up to 16 MiB
+       dispatch after dispatch, and half its ranges, half a billion page counts in a run, were such. Only the last
+       ranges listed are looked at: those repeats follow each other, and a range that meets none of them is listed
+       and counted, as before, with no walk over a submission's thousands */
+    for (u32 i = g_mir_nnow, seen = 0; i-- > 0 && seen++ < 8;)
+        if (g_mir_now[i].first <= r.first && r.end <= g_mir_now[i].end) return;
+    if (g_mir_nnow == g_mir_capnow) {
+        u32 cap = g_mir_capnow ? g_mir_capnow * 2 : 32;
+        MirRange* grown = realloc(g_mir_now, (size_t)cap * sizeof *grown);
+        if (!grown) fatal("Out of memory recording the GPU mirror's writes");
+        g_mir_now = grown;
+        g_mir_capnow = cap;
+    }
+    g_mir_now[g_mir_nnow++] = r;
+    mir_pend_pages(r.first, r.end - 1, 1);
+}
+int vk_mirror_pending(u64 gva, u64 len) { return g_mir.on > 0 && len && pend_hit(&g_mir_pend, gva, len); }
+int vk_mirror_holds(u64 gva, u64 len) {
+    u64 cpu = 0;
+    return g_mir.on > 0 && len && own_any() && gmmu_run(gva, len, &cpu) == len && mirror_owns(cpu, len);
+}
+int vk_mirror_holds_at(u64 cpu, u64 len) { return g_mir.on > 0 && len && own_any() && mirror_owns(cpu, len); }
+int vk_mirror_owns_any(void) { return g_mir.on > 0 && own_any(); }
+
+static int range_cmp(const void* a, const void* b) {
+    u64 x = ((const MirRange*)a)->first, y = ((const MirRange*)b)->first;
+    return (x > y) - (x < y);
+}
+/* the ranges sorted, those that meet joined: their count */
+static u32 ranges_join(MirRange* r, u32 n) {
+    qsort(r, n, sizeof *r, range_cmp);
+    u32 k = 0;
+    for (u32 i = 0; i < n; i++)
+        if (k && r[i].first <= r[k - 1].end) {
+            if (r[i].end > r[k - 1].end) r[k - 1].end = r[i].end;
+        } else
+            r[k++] = r[i];
+    return k;
+}
+
+#include "nx/gpu/vk/mirror_harvest_spv.h" /* compiled from mirror_harvest.comp by the build (cmake/glsl.cmake) */
+#include "nx/gpu/vk/mirror_fold_spv.h"    /* and mirror_fold.comp */
+typedef struct {
+    u32 first, room, left, entry;
+} HarvestParams;
+typedef struct {
+    u32 flags, masks, base, shift, len;
+} FoldParams;
+/* a compute pipeline of the mirror's own: its storage buffers, bindings 0 on, and push constants */
+typedef struct {
+    VkDescriptorSetLayout ds;
+    VkPipelineLayout layout;
+    VkPipeline pipe;
+} MirPipe;
+static MirPipe g_hv, g_fold;
+static void pipe_init(MirPipe* mp, const u32* code, u64 code_size, u32 nbind, u32 push_size, const char* what) {
+    if (mp->pipe) return;
+    VkDescriptorSetLayoutBinding b[3];
+    for (u32 i = 0; i < nbind; i++)
+        b[i] =
+            (VkDescriptorSetLayoutBinding){i, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT, NULL};
+    VkDescriptorSetLayoutCreateInfo di = {
+        .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, .bindingCount = nbind, .pBindings = b};
+    if (!VK_OK(vkCreateDescriptorSetLayout(g_vk.dev, &di, NULL, &mp->ds)))
+        fatal("vulkan: cannot create the GPU mirror %s's descriptor layout", what);
+    VkPushConstantRange push = {VK_SHADER_STAGE_COMPUTE_BIT, 0, push_size};
+    VkPipelineLayoutCreateInfo li = {.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
+                                     .setLayoutCount = 1,
+                                     .pSetLayouts = &mp->ds,
+                                     .pushConstantRangeCount = 1,
+                                     .pPushConstantRanges = &push};
+    if (!VK_OK(vkCreatePipelineLayout(g_vk.dev, &li, NULL, &mp->layout)))
+        fatal("vulkan: cannot create the GPU mirror %s's pipeline layout", what);
+    if (!VK_OK(snx_vk_compute_pipeline(g_vk.dev, vk_pipeline_cache(), mp->layout, code, code_size, &mp->pipe)))
+        fatal("vulkan: cannot create the GPU mirror %s's pipeline", what);
+}
+static void barrier(VkCommandBuffer cb, VkPipelineStageFlags2 ss, VkAccessFlags2 sa, VkPipelineStageFlags2 ds,
+                    VkAccessFlags2 da) {
+    VkMemoryBarrier2 b = {.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2,
+                          .srcStageMask = ss,
+                          .srcAccessMask = sa,
+                          .dstStageMask = ds,
+                          .dstAccessMask = da};
+    VkDependencyInfo d = {.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO, .memoryBarrierCount = 1, .pMemoryBarriers = &b};
+    rec_CmdPipelineBarrier2(cb, &d);
+}
+/* records into cb the harvest of the pages of ranges r (joined, sorted) into out (room entries, then the list of pages
+   left, after the work that wrote them): 0 out of descriptors. The sets come from pool, or with none from the frame's
+   (vk_desc_alloc), which starts the frame's command buffer: never inside a landing */
+static int harvest_record(VkCommandBuffer cb, const MirRange* r, u32 n, VkBuffer out, u64 out_at, u64 out_size,
+                          u32 room, u32 entry, VkDescriptorPool pool) {
+    pipe_init(&g_hv, mirror_harvest_spv, mirror_harvest_spv_size, 3, sizeof(HarvestParams), "harvest");
+    rec_CmdFillBuffer(cb, out, out_at, 16, 0);
+    barrier(cb, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT | VK_PIPELINE_STAGE_2_CLEAR_BIT,
+            VK_ACCESS_2_MEMORY_WRITE_BIT | VK_ACCESS_2_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+            VK_ACCESS_2_SHADER_STORAGE_READ_BIT | VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT);
+    rec_CmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_COMPUTE, g_hv.pipe);
+    for (u32 i = 0; i < n; i++) {
+        u64 pages = r[i].end - r[i].first;
+        VkDescriptorSet set = VK_NULL_HANDLE;
+        if (pool) {
+            VkDescriptorSetAllocateInfo ai = {.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO,
+                                              .descriptorPool = pool,
+                                              .descriptorSetCount = 1,
+                                              .pSetLayouts = &g_hv.ds};
+            if (!VK_OK(vkAllocateDescriptorSets(g_vk.dev, &ai, &set))) return 0;
+        } else if (!(set = vk_desc_alloc(g_hv.ds)))
+            return 0;
+        VkDescriptorBufferInfo info[3] = {{g_mir.mask, r[i].first * 512, pages * 512},
+                                          {g_mir.buf, r[i].first * 4096, pages * 4096},
+                                          {out, out_at, out_size}};
+        VkWriteDescriptorSet w[3];
+        for (u32 k = 0; k < 3; k++)
+            w[k] = (VkWriteDescriptorSet){.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+                                          .dstSet = set,
+                                          .dstBinding = k,
+                                          .descriptorCount = 1,
+                                          .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                          .pBufferInfo = &info[k]};
+        vkUpdateDescriptorSets(g_vk.dev, 3, w, 0, NULL);
+        HarvestParams p = {(u32)r[i].first, room, MIR_HEAD + room * entry, entry};
+        rec_CmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_COMPUTE, g_hv.layout, 0, 1, &set, 0, NULL);
+        rec_CmdPushConstants(cb, g_hv.layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof p, &p);
+        vk_gpuprof_tag(VK_PROF_MIRROR_HARVEST);
+        rec_CmdDispatch(cb, (u32)pages, 1, 1);
+    }
+    /* the output to the host; the masks cleared, before later programs set them again */
+    barrier(cb, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
+            VK_PIPELINE_STAGE_2_HOST_BIT | VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+            VK_ACCESS_2_HOST_READ_BIT | VK_ACCESS_2_SHADER_STORAGE_READ_BIT | VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT);
+    return 1;
+}
+static u64 out_bytes(u32 room, u64 pages, u32 entry) { return ((u64)MIR_HEAD + (u64)room * entry + pages) * 4; }
+
+/* the programs' writes of the mirror recorded so far, a count: the GPU thread's */
+static u64 g_mir_gen;
+u64 vk_mirror_write_gen(void) { return g_mir_gen; }
+u32 vk_mirror_fold(VkCommandBuffer cb, VkBuffer log, u64 log_size, const VkMirFold* f, u32 n) {
+    u64 salign = g_vk.props.limits.minStorageBufferOffsetAlignment, mask_size = AS_SIZE / 8;
+    u32 cleared = 0;
+    if (salign < 4) salign = 4;
+    pipe_init(&g_fold, mirror_fold_spv, mirror_fold_spv_size, 2, sizeof(FoldParams), "fold");
+    /* the dispatch's stores (its log), and the folds before, before the ORs */
+    barrier(cb, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
+            VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+            VK_ACCESS_2_SHADER_STORAGE_READ_BIT | VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT);
+    rec_CmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_COMPUTE, g_fold.pipe);
+    for (u32 i = 0; i < n; i++) {
+        /* the mask's binding at a byte the device binds at, before the buffer's first bit */
+        u64 at = (f[i].cpu / 8) & ~(salign - 1), rel = f[i].cpu - at * 8;
+        u64 range = ((rel + f[i].len + 31) / 32 + 1) * 4;
+        if (range > mask_size - at) range = mask_size - at;
+        VkDescriptorSet set = vk_desc_alloc(g_fold.ds);
+        if (!set) fatal("vulkan: no descriptors to log the GPU mirror's writes"); /* the dispatch is recorded */
+        VkDescriptorBufferInfo info[2] = {{log, 0, log_size}, {g_mir.mask, at, range}};
+        VkWriteDescriptorSet w[2];
+        for (u32 k = 0; k < 2; k++)
+            w[k] = (VkWriteDescriptorSet){.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+                                          .dstSet = set,
+                                          .dstBinding = k,
+                                          .descriptorCount = 1,
+                                          .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                          .pBufferInfo = &info[k]};
+        vkUpdateDescriptorSets(g_vk.dev, 2, w, 0, NULL);
+        u32 flags = f[i].part * SH_WLOG_PART;
+        FoldParams p = {flags, flags + SH_WPAGE_SLOT, (u32)(rel / 32), (u32)(rel % 32), f[i].len};
+        rec_CmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_COMPUTE, g_fold.layout, 0, 1, &set, 0, NULL);
+        rec_CmdPushConstants(cb, g_fold.layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof p, &p);
+        vk_gpuprof_tag(VK_PROF_MIRROR_FOLD);
+        /* a workgroup for 128 of the part's windows, all of them: the shader reads and clears only the ones written */
+        rec_CmdDispatch(cb, SH_WPAGE_SLOT / 128, 1, 1);
+        cleared |= 1u << f[i].part;
+    }
+    for (u32 i = 0; i < n; i++) vk_mirror_wrote(f[i].cpu, f[i].len); /* pending until the submit's harvest */
+    g_mir_gen++; /* a program wrote the mirror: the next read of it in place takes a barrier (vk_mirror_write_gen) */
+    return cleared;
+}
+
+/* the presents a CPU touch keeps a page's results landing with the submits after it, as compute.c's reads do */
+#define MIR_HOT_PRESENTS 1200
+/* records into cb the harvest of ranges r (n, joined and sorted, which it copies), with entries of entry words, as a
+   batch of submit's */
+static void harvest_batch(VkCommandBuffer cb, u64 submit, const MirRange* r, u32 n, u32 entry) {
+    SNX_ZONE(z_hv, "vk pres mirror harvest");
+    MirRange* kept = malloc((size_t)n * sizeof *kept);
+    if (!kept) fatal("Out of memory recording the GPU mirror's writes");
+    memcpy(kept, r, (size_t)n * sizeof *kept);
+    u64 pages = 0;
+    for (u32 i = 0; i < n; i++) pages += r[i].end - r[i].first;
+    u32 room = pages < g_mir_room ? (u32)pages : g_mir_room;
+    VkBuffer out;
+    u64 at;
+    DevMem mem;
+    u32* p = (u32*)(void*)vk_stage_back(out_bytes(room, pages, entry), &out, &at, &mem);
+    if (!p || !harvest_record(cb, kept, n, out, at, out_bytes(room, pages, entry), room, entry, VK_NULL_HANDLE))
+        fatal("vulkan: no memory to land the GPU mirror's writes in");
+    /* The entry code says why: MIR_ENTRY_PAGE brings back only masks of pages the mirror still owns, MIR_ENTRY the
+       bytes too. Pages past the room need a pass of their own when they land, which says why they are left here. The
+       plot is the bytes of readback this harvest asks for. */
+    SNX_ZONE_VALUE(z_hv, pages);
+    SNX_ZONE_TEXT(z_hv, "entry %u, room %u, %llu pages past room: submit wrote more, own pass", entry, room,
+                  (unsigned long long)(pages > g_mir_room ? pages - g_mir_room : 0));
+    SNX_PLOT("vk pres mirror harvest bytes", (double)out_bytes(room, pages, entry));
+    if (g_mir_nbatch == g_mir_capbatch) {
+        u32 cap = g_mir_capbatch ? g_mir_capbatch * 2 : 16;
+        MirBatch* grown = realloc(g_mir_batch, (size_t)cap * sizeof *grown);
+        if (!grown) fatal("Out of memory recording the GPU mirror's writes");
+        g_mir_batch = grown;
+        g_mir_capbatch = cap;
+    }
+    g_mir_batch[g_mir_nbatch++] = (MirBatch){submit, kept, n, room, entry, pages, p, mem};
+    g_mir_stats.harvests++;
+}
+void vk_mirror_harvest(VkCommandBuffer cb, u64 submit) {
+    if (!g_mir_nnow) return;
+    /* each range listed gave its pages a count (vk_mirror_wrote), and the batch takes one away from the pages of each
+       joined range once it is done (vk_mirror_done). Where the ranges met, the joined ones take their own count first,
+       then the written ones lose theirs, so a page never reads as not pending meanwhile. Without it the pages of two
+       buffers that overlap stayed pending for good, and each CPU read of them waited for the GPU. The batch's ranges
+       hold the written ones until then */
+    u32 n0 = g_mir_nnow;
+    MirRange* r = malloc((size_t)n0 * sizeof *r);
+    if (!r) fatal("Out of memory recording the GPU mirror's writes");
+    memcpy(r, g_mir_now, (size_t)n0 * sizeof *r);
+    u32 n = ranges_join(g_mir_now, g_mir_nnow);
+    if (n < n0) {
+        for (u32 i = 0; i < n; i++) mir_pend_pages(g_mir_now[i].first, g_mir_now[i].end - 1, 1);
+        for (u32 i = 0; i < n0; i++) mir_pend_pages(r[i].first, r[i].end - 1, -1);
+    }
+    free(r);
+    if (!own_traps()) { /* no traps: every page lands with its bytes once done */
+        harvest_batch(cb, submit, g_mir_now, n, MIR_ENTRY);
+        g_mir_nnow = 0;
+        return;
+    }
+    /* With traps, a page the CPU touched lately (a landing noted it: vk_own_cpu_read) comes back with its bytes and
+       lands in guest memory once done, so that the CPU's next touch finds it there; the others stay GPU-owned in the
+       mirror and only their masks come back (own_entries). Published again each submit, the pages one game's CPU
+       writes beside its programs' results each frame were landed at its touch, about 180 times a second, each a copy
+       and a wait for the GPU on the thread that touched them */
+    u64 cap = 0; /* a piece for each granule at most */
+    for (u32 i = 0; i < n; i++) cap += (g_mir_now[i].end - g_mir_now[i].first + 15) / 16 + 1;
+    MirRange* hot = malloc((size_t)cap * sizeof *hot);
+    MirRange* cold = malloc((size_t)cap * sizeof *cold);
+    if (!hot || !cold) fatal("Out of memory recording the GPU mirror's writes");
+    u32 nhot = 0, ncold = 0;
+    for (u32 i = 0; i < n; i++)
+        for (u64 a = g_mir_now[i].first, e; a < g_mir_now[i].end; a = e) {
+            e = (a / 16 + 1) * 16; /* a granule of vk_own_cpu_read's, 64 KiB */
+            if (e > g_mir_now[i].end) e = g_mir_now[i].end;
+            int touched = vk_own_cpu_read(a << 12, (e - a) << 12, MIR_HOT_PRESENTS);
+            MirRange* list = touched ? hot : cold;
+            u32* nl = touched ? &nhot : &ncold;
+            if (*nl && list[*nl - 1].end == a)
+                list[*nl - 1].end = e;
+            else
+                list[(*nl)++] = (MirRange){a, e};
+        }
+    if (ncold) harvest_batch(cb, submit, cold, ncold, MIR_ENTRY_PAGE);
+    if (nhot) harvest_batch(cb, submit, hot, nhot, MIR_ENTRY);
+    free(hot);
+    free(cold);
+    g_mir_nnow = 0;
+}
+
+static int bit(const u32* m, u32 b) { return m[b / 32] >> (b % 32) & 1; }
+/* the first clear bit of a page's mask from b on, 4096 for none: a word at a time. Found a bit at a time, the runs of
+   the 24,000 pages one game's upscaler writes a frame took about 30 ms of their landing's 51 (a GPU without memory
+   traps lands every page the mirror's programs write) */
+static u32 run_end(const u32* m, u32 b) {
+    while (b < 4096) {
+        u32 clear = ~m[b / 32] >> (b % 32);
+        if (clear) return b + snx_ctz32(clear);
+        b = (b / 32 + 1) * 32;
+    }
+    return 4096;
+}
+/* entry e of an output, whose bytes are the GPU's: the bytes its mask gives into guest memory and the shadow. On a page
+   with a shadow, a byte where guest memory no longer holds the shadow's keeps the CPU's: the shadow holds what the
+   submission's checks saw, every CPU write from before it, so the CPU wrote that byte after the submission, while the
+   GPU ran it or after. The game waited for that work before it wrote (a write during it is a race on the console too),
+   so its byte is the newer. The shadow keeps its byte there, and the next binding copies the CPU's into the
+   mirror. Landed over it, the CPU's writes were lost to guest memory and the mirror both, and no check could see them
+   (one game's light lists, about 8,000 bytes a second, squares of wrong lighting on its characters) */
+static void land_entry(const u32* e) {
+    u64 cpu = (u64)e[0] << 12;
+    const u32* mask = e + 4;
+    const u8* data = (const u8*)(e + 132);
+    u64 p = (cpu % MIR_G) >> 12;
+    u32 any = 0;
+    g_mir_diff.land_pages++;
+    for (u32 w = 0; w < 128; w++) any |= mask[w];
+    if (!any) {
+        gpu_mem_written_cpu(cpu, 4096);
+        return;
+    }
+    /* before the landings below: a GPU-side write they make, or one on another thread, stamps a later one */
+    u64 gen = gpu_mem_generation();
+    /* Once for the page, not for each run of it: own_acquire lands whole pages, and a pending render target over a
+       run is over the page. Mostly none is, and each run asked through every GPU address that maps the page: one
+       game's mirror landings made 43 million of those asks in about 100 s, and 612 found a target */
+    own_acquire(cpu, 4096);
+    const int targets = vk_rt_pending_cpu(cpu, 4096);
+    Gran* r =
+        cpu / MIR_G < g_mir.granules ? atomic_load_explicit(&g_mir.gran[cpu / MIR_G], memory_order_relaxed) : NULL;
+    for (u32 a = 0; a < 4096;) {
+        u32 rest = mask[a / 32] >> (a % 32);
+        if (!rest) { /* none from a to the word's end */
+            a = (a / 32 + 1) * 32;
+            continue;
+        }
+        a += snx_ctz32(rest);
+        u32 b = run_end(mask, a + 1);
+        if (targets) { /* as before for each run: a target's write-back in one may change the page's owners */
+            gen = gpu_mem_generation();
+            own_acquire(cpu + a, b - a);
+            vk_rt_before_write_cpu(cpu + a, b - a);
+        }
+        /* The shadow doesn't hold bytes either put into guest memory: an owner's landing lets go of it
+           (vk_mirror_landed, so the valid bit is read after the landings above), and a render target's write-back
+           stamps a generation (any GPU-side write does, here or on another thread). Nor does a page that had other owners when it was given its bytes hold theirs
+           (own_stage), whose landing can also come just after the binding gave the page its shadow again. Compared
+           with such a shadow, their bytes read as the CPU's and the program's went: those land as before, into the
+           shadow too where the page has one, which it keeps (a binding's landed_run takes a write-back's bytes in):
+           let go of, the next binding would fill the whole page from guest memory, over bytes later submits left
+           pending there */
+        int valid = r && (atomic_load_explicit(&r->valid[p / 64], memory_order_relaxed) >> (p % 64) & 1);
+        u8 *g = GP(cpu + a), *s = valid ? r->shadow + p * 4096 + a : NULL;
+        const u8* d = data + a;
+        if (valid && gpu_mem_generation() == gen && !(r->owned_at_fill[p / 64] >> (p % 64) & 1)) {
+            u32 k = 0;
+            for (; k + 8 <= b - a; k += 8) { /* eight at a time where the CPU changed none */
+                u64 x, y;
+                memcpy(&x, g + k, 8);
+                memcpy(&y, s + k, 8);
+                if (x == y) {
+                    memcpy(g + k, d + k, 8);
+                    memcpy(s + k, d + k, 8);
+                } else
+                    for (u32 j = k; j < k + 8; j++)
+                        if (g[j] == s[j]) g[j] = s[j] = d[j];
+            }
+            for (; k < b - a; k++)
+                if (g[k] == s[k]) g[k] = s[k] = d[k];
+        } else {
+            memcpy(g, d, b - a);
+            if (s) memcpy(s, d, b - a);
+        }
+        g_mir_stats.landed_bytes += b - a;
+        a = b;
+    }
+    gpu_mem_written_cpu(cpu, 4096); /* caches built from the page take its new bytes */
+}
+
+static int u64_cmp(const void* a, const void* b) {
+    u64 x = *(const u64*)a, y = *(const u64*)b;
+    return (x > y) - (x < y);
+}
+/* the entries of the pages the mirror's programs wrote, once done, to be taken in and published (vk_mirror_publish):
+   MIR_ENTRY_PAGE words each, as the harvest wrote them */
+static u32* g_mir_q;
+static u32 g_mir_nq, g_mir_capq;
+/* The pages of an output of entries without bytes stay GPU-owned in the mirror (docs/platforms/nx/ounce.md), at the
+   next point where nothing is being recorded (vk_mirror_publish), pending until then as before. Taking them in records:
+   done here, in a landing, which runs where a command buffer is being begun (a frame's recycling, whose pool reset then
+   dropped the copies and began the buffer again), a draw set up or a submission made, it crashed in the driver. Landing
+   each page the programs wrote at every submit took most of the GPU thread in one game's menus, for pages the CPU
+   mostly never read */
+static void own_entries(const u32* out, u32 n) {
+    if (!n) return;
+    if (g_mir_nq + n > g_mir_capq) {
+        u32 cap = (g_mir_nq + n) * 2;
+        u32* grown = realloc(g_mir_q, (size_t)cap * MIR_ENTRY_PAGE * sizeof *grown);
+        if (!grown) fatal("Out of memory keeping the GPU mirror's writes");
+        g_mir_q = grown;
+        g_mir_capq = cap;
+    }
+    memcpy(g_mir_q + (size_t)g_mir_nq * MIR_ENTRY_PAGE, out + MIR_HEAD, (size_t)n * MIR_ENTRY_PAGE * sizeof *out);
+    g_mir_nq += n;
+    for (u32 i = 0; i < n; i++) {
+        u64 pg = out[MIR_HEAD + i * MIR_ENTRY_PAGE];
+        mir_pend_pages(pg, pg, 1);
+    }
+}
+/* First the CPU's changes to the pages since they were brought up to date go into the mirror: a byte both wrote keeps
+   the CPU's, as a landing of the logged bytes keeps it (land_entry). Then each run of them is published over guest
+   memory with the mirror as its owner, written by the submission holding those copies, made first. The CPU's first
+   touch lands a page whole, which is exact: none of its bytes can change in between. Publishing can write a render
+   target back, which can land again: the queue is taken first, and a publishing inside takes none */
+void vk_mirror_publish(void) {
+    static int busy;
+    if (g_mir.on <= 0 || !g_mir_nq || busy || vk_rec_unsafe()) return;
+    busy = 1;
+    u32* q = g_mir_q;
+    u32 n = g_mir_nq;
+    g_mir_q = NULL;
+    g_mir_nq = g_mir_capq = 0;
+    u64* pages = malloc((size_t)n * sizeof *pages);
+    if (!pages) fatal("Out of memory keeping the GPU mirror's writes");
+    Up u = {0};
+    int ordered = 0; /* the owners' copies after the work before them: once a publish */
+    for (u32 i = 0; i < n; i++) {
+        const u32* e = q + i * MIR_ENTRY_PAGE;
+        const u32* mask = e + 4;
+        u64 cpu = (u64)e[0] << 12, p = (cpu % MIR_G) >> 12;
+        Gran* r =
+            cpu / MIR_G < g_mir.granules ? atomic_load_explicit(&g_mir.gran[cpu / MIR_G], memory_order_relaxed) : NULL;
+        pages[i] = cpu >> 12;
+        if (!r || mirror_owns(cpu, 4096)) continue; /* the mirror's already: the CPU couldn't change it */
+        static u8 page[4096];
+        OwnRange o[16];
+        /* a page landed since it was brought up to date has no shadow: every byte the program didn't log is guest
+           memory's (sh at the page's own bytes compares none equal) */
+        int valid = atomic_load_explicit(&r->valid[p / 64], memory_order_relaxed) >> (p % 64) & 1;
+        const u8* sh = valid ? r->shadow + p * 4096 : NULL;
+        u32 owned = own_stage(cpu, 4096, page, o, 16);
+        if (owned > 16) continue; /* other owners' bytes all over it: theirs went into the mirror when it was bound */
+        if (!valid) {
+            /* every byte the program didn't log but the owned parts', which own_stage left in page as they were
+               (another page's): their owners' bytes go in from the resources (up_owned), recorded now, before the
+               copy of the bytes gathered here */
+            for (u32 a = 0, k = 0; a < 4096;) {
+                const u32 own_at = k < owned ? (u32)(o[k].addr - cpu) : 4096;
+                if (a >= own_at) {
+                    a = (u32)(o[k].addr + o[k].size - cpu);
+                    k++;
+                    continue;
+                }
+                if (bit(mask, a)) {
+                    a++;
+                    continue;
+                }
+                u32 b = a + 1;
+                while (b < own_at && !bit(mask, b)) b++;
+                memcpy(up_bytes(&u, cpu + a, b - a), page + a, b - a);
+                a = b;
+            }
+            if (owned) {
+                if (!ordered) copies_after_work();
+                ordered = 1;
+                up_owned(cpu, 4096);
+            }
+            continue;
+        }
+        for (u32 k = 0; k < owned; k++) memcpy(page + (o[k].addr - cpu), sh + (o[k].addr - cpu), o[k].size);
+        /* a page that had other owners when it was given its bytes: the shadow may not hold theirs, so a byte the
+           program logged keeps the program's, as with no shadow */
+        const u32* logged = r->owned_at_fill[p / 64] >> (p % 64) & 1 ? mask : NULL;
+        for (u32 a = 0; a < 4096;) {
+            u64 x, y;
+            if (!(a & 7)) { /* eight at a time where they agree */
+                memcpy(&x, page + a, 8);
+                memcpy(&y, sh + a, 8);
+                if (x == y) {
+                    a += 8;
+                    continue;
+                }
+            }
+            if (page[a] == sh[a] || (logged && bit(logged, a))) {
+                a++;
+                continue;
+            }
+            u32 b = a + 1;
+            while (b < 4096 && page[b] != sh[b] && !(logged && bit(logged, b))) b++;
+            memcpy(up_bytes(&u, cpu + a, b - a), page + a, b - a);
+            memcpy(r->shadow + p * 4096 + a, page + a, b - a);
+            a = b;
+        }
+    }
+    if (!up_end(&u)) fatal("vulkan: no staging to bring the GPU mirror up to date");
+    /* those copies before whatever reads the mirror next, a buffer's reader */
+    VkMemoryBarrier2 mb = {.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2,
+                           .srcStageMask = VK_PIPELINE_STAGE_2_COPY_BIT,
+                           .srcAccessMask = VK_ACCESS_2_TRANSFER_WRITE_BIT,
+                           .dstStageMask = vk_buffer_stages(),
+                           .dstAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT};
+    VkDependencyInfo d = {.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO, .memoryBarrierCount = 1, .pMemoryBarriers = &mb};
+    vk_render_end();
+    rec_CmdPipelineBarrier2(vk_cmd(), &d);
+    vk_submit(VK_NULL_HANDLE, 0, VK_NULL_HANDLE);
+    u64 submit = vk_last_submit();
+    free(q);
+    qsort(pages, n, sizeof *pages, u64_cmp);
+    VkOwnRes* res = vk_own_res_borrow(g_mir.buf);
+    if (!res) fatal("Out of memory keeping the GPU mirror's writes");
+    atomic_store_explicit(&res->written, submit, memory_order_relaxed);
+    for (u32 i = 0; i < n;) {
+        u32 j = i + 1;
+        while (j < n && pages[j] <= pages[j - 1] + 1) j++;
+        u64 cpu = pages[i] << 12, len = (pages[j - 1] + 1 - pages[i]) << 12;
+        /* where it can't own them, they land whole from the mirror now. Their shadow stays (the CPU can't change them
+           while they are owned) until they land (vk_mirror_landed) */
+        vk_own_publish_submitted(cpu, len, res, cpu);
+        i = j;
+    }
+    for (u32 i = 0; i < n; i++) mir_pend_pages(pages[i], pages[i], -1);
+    vk_own_res_unref(res);
+    g_mir_stats.owned_pages += n;
+    free(pages);
+    busy = 0;
+}
+/* guest memory [cpu, cpu + size) landed from an owner, the mirror or another: its pages' shadow is let go of, and the
+   next binding brings them up to date from guest memory whole, which holds what landed */
+/* A landing calls it without vk_lock while the GPU copies (own.c's land_start): g_mir_land_lk keeps a granule from going
+   meanwhile (gran_release, which holds vk_lock and takes it after). A binding under vk_lock that sets a page's bit
+   again just after this clears it keeps the shadow it read before the landing. That costs one compare too few, never
+   wrong bytes: the mirror holds the owner's bytes, which are the landed ones, and a later CPU write differs from the
+   old shadow, so the next binding copies it. The page had the owner when the binding gave it its bytes, so neither
+   land_entry nor vk_mirror_publish holds the program's bytes against that shadow (owned_at_fill) */
+static PMutex g_mir_land_lk = PMUTEX_INIT;
+void vk_mirror_landed(u64 cpu, u64 size) {
+    if (g_mir.on <= 0 || !size) return;
+    pm_lock(&g_mir_land_lk);
+    for (u64 pg = cpu >> 12, e = (cpu + size - 1) >> 12; pg <= e; pg++) {
+        u64 g = (pg << 12) / MIR_G, p = ((pg << 12) % MIR_G) >> 12;
+        Gran* r = g < g_mir.granules ? atomic_load_explicit(&g_mir.gran[g], memory_order_acquire) : NULL;
+        if (!r) continue;
+        atomic_fetch_and_explicit(&r->valid[p / 64], ~(1ull << (p % 64)), memory_order_relaxed);
+        atomic_store_explicit(&r->ck_lo, 0, memory_order_relaxed);
+        atomic_store_explicit(&r->ck_hi, 0, memory_order_relaxed);
+    }
+    pm_unlock(&g_mir_land_lk);
+}
+/* the pages an output couldn't take, copied by a pass of their own on a command buffer of the mirror's, waited for,
+   and landed: the work that wrote them is done, and so is all that was submitted before */
+static VkCommandPool g_mir_pool;
+static VkCommandBuffer g_mir_cb;
+static void harvest_left(const u32* left, u32 n) {
+    /* Rare: the pages past the output's room need a pass of their own, which waits for the GPU. A message names the
+       reason and a plot carries the wait's cost; no zone around a blocking wait. */
+    SNX_MSG("vk pres: mirror harvest past its room, a pass of its own",
+            sizeof("vk pres: mirror harvest past its room, a pass of its own") - 1);
+    u64 t_left = snx_tracy_attached() ? plat_ns() : 0; /* a plot's alone */
+    MirRange* r = malloc((size_t)n * sizeof *r);
+    if (!r) fatal("Out of memory landing the GPU mirror's writes");
+    for (u32 i = 0; i < n; i++) r[i] = (MirRange){left[i], (u64)left[i] + 1};
+    u32 k = ranges_join(r, n);
+    if (!g_mir_pool) {
+        VkCommandPoolCreateInfo pi = {.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,
+                                      .flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
+                                      .queueFamilyIndex = g_vk.gfx_family};
+        VkCommandBufferAllocateInfo ai = {.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,
+                                          .level = VK_COMMAND_BUFFER_LEVEL_PRIMARY,
+                                          .commandBufferCount = 1};
+        if (!VK_OK(vkCreateCommandPool(g_vk.dev, &pi, NULL, &g_mir_pool)))
+            fatal("vulkan: no command pool for the GPU mirror");
+        ai.commandPool = g_mir_pool;
+        if (!VK_OK(vkAllocateCommandBuffers(g_vk.dev, &ai, &g_mir_cb)))
+            fatal("vulkan: no command buffer for the GPU mirror");
+    }
+    u64 size = out_bytes(n, n, MIR_ENTRY);
+    VkBufferCreateInfo bci = {.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
+                              .size = size,
+                              .usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+                              .sharingMode = VK_SHARING_MODE_EXCLUSIVE};
+    DevMemWant aci = {.at = DM_CACHED, .mapped = 1};
+    VkBuffer out;
+    DevMem mem;
+    DevMemInfo info;
+    if (!VK_OK(vk_buffer_create(&bci, &aci, &out, &mem, &info)))
+        fatal("vulkan: no memory to land the GPU mirror's writes in");
+    /* its sets from a pool of its own, freed once it is done: it runs inside a landing (vk_mirror_done), where the
+       frame's sets would start the frame's command buffer (vk_desc_alloc's vk_cmd). Started there, that command buffer
+       outlived the present: the next frame's draws recorded into it after its slot came round again, past the
+       recording thread, and bound their sets at once, which crashed in the driver */
+    VkDescriptorPoolSize ps = {VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 3 * k};
+    VkDescriptorPoolCreateInfo dpi = {
+        .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO, .maxSets = k, .poolSizeCount = 1, .pPoolSizes = &ps};
+    VkDescriptorPool dpool;
+    if (!VK_OK(vkCreateDescriptorPool(g_vk.dev, &dpi, NULL, &dpool)))
+        fatal("vulkan: no descriptor pool to land the GPU mirror's writes");
+    VkCommandBufferBeginInfo bi = {.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
+                                   .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT};
+    VK_OK(vkBeginCommandBuffer(g_mir_cb, &bi));
+    if (!harvest_record(g_mir_cb, r, k, out, 0, size, n, MIR_ENTRY, dpool))
+        fatal("vulkan: no descriptor set left to land the GPU mirror's writes");
+    VK_OK(vkEndCommandBuffer(g_mir_cb));
+    vk_queue_lock(g_vk.gfx);
+    u64 value = vk_host_next(&g_mir_landed); /* makes the semaphore at the first use */
+    VkCommandBufferSubmitInfo ci = {.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO, .commandBuffer = g_mir_cb};
+    VkSemaphoreSubmitInfo done = {.sType = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO,
+                                  .semaphore = g_mir_landed.sem,
+                                  .value = value,
+                                  .stageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT};
+    VkSubmitInfo2 si = {.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO_2,
+                        .commandBufferInfoCount = 1,
+                        .pCommandBufferInfos = &ci,
+                        .signalSemaphoreInfoCount = 1,
+                        .pSignalSemaphoreInfos = &done};
+    int ok = value && VK_OK(vkQueueSubmit2(g_vk.gfx, 1, &si, VK_NULL_HANDLE));
+    vk_queue_unlock(g_vk.gfx);
+    ok = ok && vk_host_wait(&g_mir_landed, value);
+    if (!ok || !VK_OK(vk_devmem_invalidate(mem, 0, VK_WHOLE_SIZE)))
+        fatal("vulkan: could not land the GPU mirror's writes");
+    vkDestroyDescriptorPool(g_vk.dev, dpool, NULL); /* its work is done */
+    const u32* w = info.ptr;
+    for (u32 i = 0; i < w[0] && i < n; i++) land_entry(w + MIR_HEAD + i * MIR_ENTRY);
+    vk_devmem_buffer_destroy(out, mem);
+    free(r);
+    SNX_PLOT("vk pres mirror harvest wait ms", (double)(plat_ns() - t_left) / 1e6);
+    SNX_PLOT("vk pres mirror harvest left pages", (double)n);
+}
+
+/* whether page lies in batch m's ranges, which are sorted and apart (harvest_batch) */
+static int out_page_in(const MirBatch* m, u64 page) {
+    u32 lo = 0, hi = m->n;
+    while (lo < hi) {
+        u32 mid = lo + (hi - lo) / 2;
+        if (page < m->r[mid].first)
+            hi = mid;
+        else if (page >= m->r[mid].end)
+            lo = mid + 1;
+        else
+            return 1;
+    }
+    return 0;
+}
+/* Whether batch m's output is one its harvest wrote (mirror_harvest.comp): n pages taken of its pages, n - room of them
+   in the list of those left when they don't fit and none when they do, each a page of its ranges. A fault of the GPU's
+   in the submission can leave the output as the staging ring had it before, other readbacks' bytes, while the driver
+   counts the submission done and says the device is lost only later: one game landed pages terabytes past guest
+   memory, and another read its list of those left past the buffer */
+static int out_sane(const MirBatch* m) {
+    const u32 n = m->out[0], left = m->out[1], take = n < m->room ? n : m->room;
+    if (n > m->pages || left != (n > m->room ? n - m->room : 0)) return 0;
+    for (u32 i = 0; i < take; i++)
+        if (!out_page_in(m, m->out[MIR_HEAD + i * m->entry])) return 0;
+    for (u32 i = 0; i < left; i++)
+        if (!out_page_in(m, m->out[MIR_HEAD + m->room * m->entry + i])) return 0;
+    return 1;
+}
+void vk_mirror_done(u64 done) {
+    /* publishing a page can write a render target back, which can finish the commands and land through here again:
+       a batch leaves the list before it is taken in, and a landing inside one takes none */
+    static int busy;
+    if (busy) return;
+    busy = 1;
+    u64 t_done = snx_tracy_attached() ? plat_ns() : 0, landed = 0; /* CPU time and pages of taking the harvests in */
+    for (;;) {
+        u32 b = 0;
+        while (b < g_mir_nbatch && g_mir_batch[b].submit > done) b++;
+        if (b == g_mir_nbatch) break;
+        MirBatch batch = g_mir_batch[b], *m = &batch;
+        memmove(g_mir_batch + b, g_mir_batch + b + 1, (size_t)(g_mir_nbatch - b - 1) * sizeof *g_mir_batch);
+        g_mir_nbatch--;
+        if (!VK_OK(vk_devmem_invalidate(m->mem, 0, VK_WHOLE_SIZE)))
+            fatal("vulkan: could not read the GPU mirror's writes");
+        if (!out_sane(m)) { /* landed, its words go to guest addresses it never had */
+            char msg[200];
+            snprintf(msg, sizeof msg,
+                     "vulkan: the GPU mirror's results of submission %llu are not what its harvest writes: the GPU "
+                     "faulted in that submission (driver reset or crash)",
+                     (unsigned long long)m->submit);
+            vk_lost_stop(msg);
+        }
+        u32 n = m->out[0], take = n < m->room ? n : m->room;
+        vk_result_begin();
+        if (m->entry == MIR_ENTRY_PAGE)
+            own_entries(m->out, take);
+        else
+            for (u32 i = 0; i < take; i++) land_entry(m->out + MIR_HEAD + i * MIR_ENTRY);
+        if (n > m->room) { /* the pages past its room: a pass of their own, which lands them, and more room */
+            harvest_left(m->out + MIR_HEAD + m->room * m->entry, m->out[1]);
+            while (g_mir_room < n * 2 && g_mir_room < (1u << 16)) g_mir_room *= 2;
+            g_mir_stats.overflows++;
+        }
+        if (n > g_mir_span_max) g_mir_span_max = n;
+        if (++g_mir_span_n == MIR_SPAN) {
+            u32 room = MIR_ROOM_MIN;
+            while (room < g_mir_span_max * 2 && room < (1u << 16)) room *= 2;
+            g_mir_room = room;
+            g_mir_span_max = g_mir_span_n = 0;
+        }
+        vk_result_end();
+        g_mir_stats.pages += n;
+        landed += n;
+        for (u32 i = 0; i < m->n; i++) mir_pend_pages(m->r[i].first, m->r[i].end - 1, -1);
+        free(m->r);
+    }
+    SNX_PLOT("vk pres mirror land ms", (double)(plat_ns() - t_done) / 1e6);
+    SNX_PLOT("vk pres mirror land pages", (double)landed);
+    busy = 0;
+}
+
+/* a read of guest memory over pending writes: they land first, as other results do (buffer.c's land_reason) */
+static int mir_pending(u64 gva, u64 len) {
+    return len == ~0ull ? g_mir_nnow || g_mir_nbatch : pend_hit(&g_mir_pend, gva, len); /* ~0: anywhere */
+}
+/* the newest submission of a batch whose programs wrote guest memory [gva, gva + len), 0 for none, ~0 when the
+   commands being recorded wrote there. Anywhere (len ~0, as mir_pending) asks the batches alone: the walk below would
+   go over the 2^64 bytes of it a page at a time, with vk_lock held */
+static u64 mir_batch_over(u64 gva, u64 len) {
+    u64 at = 0;
+    if (len == ~0ull) {
+        for (u32 b = 0; b < g_mir_nbatch; b++)
+            if (g_mir_batch[b].submit > at) at = g_mir_batch[b].submit;
+        return g_mir_nnow ? ~0ull : at;
+    }
+    for (u64 o = 0; o < len;) {
+        u64 cpu = 0, n = gmmu_run(gva + o, len - o, &cpu);
+        if (!n) {
+            n = 0x1000 - ((gva + o) & 0xFFF);
+            if (n > len - o) n = len - o;
+            o += n;
+            continue;
+        }
+        const u64 first = cpu >> 12, end = (cpu + n + 4095) >> 12;
+        for (u32 i = 0; i < g_mir_nnow; i++)
+            if (g_mir_now[i].first < end && first < g_mir_now[i].end) return ~0ull;
+        for (u32 b = 0; b < g_mir_nbatch; b++)
+            for (u32 i = 0; i < g_mir_batch[b].n; i++)
+                if (g_mir_batch[b].r[i].first < end && first < g_mir_batch[b].r[i].end && g_mir_batch[b].submit > at)
+                    at = g_mir_batch[b].submit;
+        o += n;
+    }
+    return at;
+}
+void vk_mirror_mem_need(u64 gva, u64 len) {
+    if (g_mir.on <= 0 || !len || !mir_pending(gva, len)) return;
+    u64 t_need = snx_tracy_attached() ? plat_ns() : 0; /* a plot's alone */
+    vk_lock();
+    /* the submits the GPU has already finished are landed first, which hands over their pages with no wait at all: a
+       finish submits what is being recorded and waits for every submission the game has open, and this game's pages
+       are usually done by the time the CPU reads them */
+    u64 submitted = 0, done = 0;
+    vk_submit_progress(&submitted, &done);
+    if (done) vk_land_through(done);
+    /* pages harvested and only waiting for their publish need nothing of the GPU: published first. Then those of a
+       batch submitted already: that submission waited for and landed, not every one the game has open, nor what is
+       being recorded. In one game, a draw's writable range over such pages finished all the GPU's work about once in
+       two presents, on the thread that records the draws */
+    if (mir_pending(gva, len)) vk_mirror_publish();
+    if (mir_pending(gva, len)) {
+        const u64 at = mir_batch_over(gva, len);
+        if (at && at != ~0ull && at <= submitted) {
+            vk_wait_submit_letting_go(at);
+            vk_land_through(at);
+            vk_mirror_publish();
+        }
+    }
+    /* a finish takes what is left in, and publishing them makes them the mirror's: the CPU's touch lands them. The GPU
+       thread may record meanwhile: what it submits after is published below, and lands at the CPU's touch */
+    if (mir_pending(gva, len)) {
+        SNX_MSG("vk pres: a CPU read of pending mirror bytes needs a finish",
+                sizeof("vk pres: a CPU read of pending mirror bytes needs a finish") - 1);
+        vk_finish_letting_go(); /* the wait is outside any zone; only its total cost is plotted */
+    }
+    vk_mirror_publish();
+    vk_unlock();
+    SNX_PLOT("vk pres mirror mem need ms", (double)(plat_ns() - t_need) / 1e6);
+}
+
+/* Granule g's memory given back, in the batch of sparse binds ahead of the next submission, which waits for the
+   work submitted before it (memory.c): no binding took the granule for MIR_IDLE presents, so no command being
+   recorded reads it. 0 when it stays: a program's writes in it have not landed, or pages of it are published as the
+   mirror's own, whose only bytes are here. Those land now, as the CPU's touch would land them, and the granule goes
+   at a later call */
+static int gran_release(u64 g) {
+    Gran* r = atomic_load_explicit(&g_mir.gran[g], memory_order_relaxed);
+    const u64 base = g * MIR_G;
+    if (pend_hit_pages(&g_mir_pend, base >> 12, (base + MIR_G - 1) >> 12)) return 0;
+    if (own_any()) {
+        OwnRange o[16];
+        u32 k = own_lookup(base, MIR_G, o, 16);
+        int own = k > 16; /* more owners than looked at: one of them may be the mirror */
+        for (u32 i = 0; i < k && i < 16; i++) own |= ((const VkOwnRes*)o[i].res)->buf == g_mir.buf;
+        if (own) {
+            own_acquire(base, MIR_G);
+            return 0;
+        }
+    }
+    VkSparseMemoryBind b[2] = {{.resourceOffset = g * MIR_G, .size = MIR_G},
+                               {.resourceOffset = g * MIR_MASK_G, .size = MIR_MASK_G}};
+    if (!vk_buffer_sparse_bind(g_mir.buf, &b[0], r->mem, MIR_G, 1)) return 0; /* no batch to put it in: it stays */
+    if (!vk_buffer_sparse_bind(g_mir.mask, &b[1], r->mask, MIR_MASK_G, 1))
+        fatal("vulkan: could not unbind a granule of the GPU mirror's mask");
+    pm_lock(&g_mir_land_lk); /* a landing without vk_lock may be in vk_mirror_landed */
+    atomic_store_explicit(&g_mir.gran[g], NULL, memory_order_release);
+    pm_unlock(&g_mir_land_lk);
+    free(r->shadow);
+    free(r);
+    g_mir.bound--;
+    g_mir.released++;
+    vk_ledger_heap(VK_OWN_MIRROR, -(i64)MIR_G); /* its shadow */
+    return 1;
+}
+/* The mirror's granules that no binding took for MIR_IDLE presents give their memory back when the device's memory
+   is short (four fifths of the budget in use, where owned.c starts to land kept results). A granule is 2 MiB of the
+   device's memory, its mask, and 2 MiB of host memory for its shadow, and the mirror never let one go: in one game
+   100 of its 117 granules, bound by the programs of its menus, took no binding through most of a race, 225 MB of the
+   device's memory, while its textures were evicted for room. One bound again later takes guest memory's bytes
+   whole, as a new one does. A few a call, each a part of the granules: a landing is a round trip to the GPU */
+#define MIR_IDLE       600
+#define MIR_IDLE_TIGHT 120 /* past nine tenths of the budget: a granule bound again takes system memory where the GPU's
+                              has none, so letting it go sooner costs a copy of its bytes, not a stall */
+#define MIR_RELEASE 8
+void vk_mirror_trim(void) {
+    if (g_mir.on <= 0 || !g_mir.bound || vk_rec_unsafe()) return;
+    u64 usage, budget;
+    vk_mem_use(&usage, &budget);
+    if (usage < budget / 5 * 4) return;
+    /* Rare maintenance: the device's memory is past four fifths of its budget, so idle mirror granules give their
+       memory back. The tighter cut is a short reason for the shorter idle wait. */
+    SNX_ZONE_T(z_trim, "vk pres mirror trim", "memory past four fifths of budget, idle %u%s",
+               usage >= budget / 10 * 9 ? MIR_IDLE_TIGHT : MIR_IDLE,
+               usage >= budget / 10 * 9 ? " (tight)" : "");
+    const u32 idle = usage >= budget / 10 * 9 ? MIR_IDLE_TIGHT : MIR_IDLE;
+    u32 done = 0;
+    for (u64 n = 0; n < g_mir.granules / 8 && done < MIR_RELEASE; n++) {
+        u64 g = g_mir.trim_at++ % g_mir.granules;
+        const Gran* r = atomic_load_explicit(&g_mir.gran[g], memory_order_relaxed);
+        if (r && (u32)(g_vk_present - r->used) >= idle) {
+            gran_release(g);
+            done++;
+        }
+    }
+}
+u64 vk_mirror_released(void) { return g_mir.released; }
+u64 vk_mirror_idle(u32 presents) {
+    u64 n = 0;
+    for (u64 g = 0; g_mir.on > 0 && g < g_mir.granules; g++)
+        n += atomic_load_explicit(&g_mir.gran[g], memory_order_relaxed) &&
+             (u32)(g_vk_present - atomic_load_explicit(&g_mir.gran[g], memory_order_relaxed)->used) >= presents;
+    return n;
+}
+void vk_mirror_stats(u64* granules, u64* harvests, u64* pages, u64* landed, u64* overflows, u32* room) {
+    *granules = g_mir.bound;
+    *harvests = g_mir_stats.harvests;
+    *pages = g_mir_stats.pages;
+    *landed = g_mir_stats.landed_bytes;
+    *overflows = g_mir_stats.overflows;
+    *room = g_mir_room;
+}

@@ -1,0 +1,12 @@
+candidates: 3000 blocks, best modes individual 19, differential 199, T 1851, H 469, planar 462
+ETC1 blocks: 1639 of 2000 come back exact
+clamped gradients: 422 of 500 come back exact
+PASS picture BC1 to ETC2 RGB8A1, dB (at least): gradients 45.90 (45.4), edges 36.62 (36.1), noise 21.85 (21.3), see-through 44.22 (43.7) alpha 99.00 (99.0)
+PASS picture BC2 to ETC2 RGBA8, dB (at least): gradients 45.90 (45.4), edges 36.85 (36.3), noise 21.85 (21.3), see-through 47.20 (46.7) alpha 52.12 (51.6)
+PASS picture BC3 to ETC2 RGBA8, dB (at least): gradients 45.90 (45.4), edges 36.85 (36.3), noise 21.85 (21.3), see-through 47.20 (46.7) alpha 49.78 (49.2)
+PASS picture BC4 to EAC, dB (at least): gradients 54.73 (54.2), edges 59.65 (59.1), noise 37.20 (36.7), see-through 56.29 (55.7)
+PASS picture BC4 snorm to EAC, dB (at least): gradients 55.19 (54.6), edges 54.35 (53.8), noise 36.96 (36.4), see-through 54.94 (54.4)
+PASS picture BC5 to EAC, dB (at least): gradients 54.73 (54.2), edges 52.87 (52.3), noise 37.19 (36.6), see-through 59.11 (58.6)
+PASS picture BC5 snorm to EAC, dB (at least): gradients 55.19 (54.6), edges 50.62 (50.1), noise 36.94 (36.4), see-through 57.74 (57.2)
+PASS picture BC7 to ETC2 RGBA8, dB (at least): gradients 47.36 (46.8), edges 33.02 (32.5), noise 16.02 (15.5), see-through 52.26 (51.7) alpha 55.37 (54.8)
+BCn to ETC2 and EAC: every candidate stores its mode, exact blocks, BC1's transparency, the layout and the picture's PSNR as held

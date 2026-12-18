@@ -1,0 +1,80 @@
+[
+  {
+    "path": "src/nx/gpu/vk/format.c",
+    "sha256": "8c90eaee0feae6a23149b97fc347658471d2e6d9a2239208b7c71168744c8ff8",
+    "bytes": 41935,
+    "baseline_sha256": "acb46c6ba14582d71570c672362e4b04df021dd215370b06ef5d88357788bb57"
+  },
+  {
+    "path": "src/nx/gpu/vk/texture.c",
+    "sha256": "9e377b80294123c678e3b4553579fc84a90e7bd16b708a5c5d807fa64b6c1bd5",
+    "bytes": 303834,
+    "baseline_sha256": "bafdff2eb678313f2056a379068f613a52584c99bf12a24b06586f237dae73e7"
+  },
+  {
+    "path": "src/nx/gpu/vk/texconv.c",
+    "sha256": "069a3f89bf6c3a7e7b44633228f2fb5075f2f10b8f23a13b4b28b162a84721f7",
+    "bytes": 31737,
+    "baseline_sha256": "29ac6a6a527b2f15746fb34093a84ff156099c940fcb94b6bab974b9631d3f38"
+  },
+  {
+    "path": "src/nx/gpu/vk/bc_progress.h",
+    "sha256": "a86da3d44ac2b6e1e4de089d28a62ac4869f9a0d656b5d56bc6d113a8f4baeb2",
+    "bytes": 2811,
+    "baseline_sha256": null
+  },
+  {
+    "path": "src/nx/gpu/vk/vk.h",
+    "sha256": "61004552be9967e3edf2df5afa30282d3fb0383b2840462cf23c81a24850535a",
+    "bytes": 289798,
+    "baseline_sha256": "ca0a9901ef01b7f259f7a3d845f891bb688ea8018583d97b6c9071ed450c0c3b"
+  },
+  {
+    "path": "src/nx/gpu/vk/cmd.c",
+    "sha256": "b21defd79ad899582c53c119764b0a5c13b32cd0a668e6aa98f9fe88b66bd25a",
+    "bytes": 101758,
+    "baseline_sha256": "ea15a00ca52ccf6a88ce7a48ccdf4d8a50afe512ce094118504bbdd4c89cc032"
+  },
+  {
+    "path": "src/nx/gpu/vk/record.c",
+    "sha256": "45b64b89e9b73f1de26e8ebfd083f6e497dbff2ca243abbc8edcd0d7decface1",
+    "bytes": 108491,
+    "baseline_sha256": "d3a11d06cc9d94208f384a6583d0e7a241af2eea09624eebca6cf85baa7ef7ff"
+  },
+  {
+    "path": "src/nx/gpu/texture/texconv.glsl",
+    "sha256": "0cf5d01498ec486d98ce358e95d6e567704d02e2813c5ff527bb890cc9ba4f4d",
+    "bytes": 55344,
+    "baseline_sha256": "8d8d6ab45f6aac5619f8250eb10f3b9bc6030d4ad20df6fc581ebf6da248918f"
+  },
+  {
+    "path": "tests/vk_block_formats.c",
+    "sha256": "c028175a51b0585e67fc236714c5f831eebfc895aba75445779f8580d495f58c",
+    "bytes": 30562,
+    "baseline_sha256": "6c38d5e9711fb781b51d6707007515d667fbfded704e1acb56124f36c07c236d"
+  },
+  {
+    "path": "tests/glsl/texconv_glsl.cpp",
+    "sha256": "80a1a8264906eedf1fb5d60c2eaf39bdab5cd73824fa709707952ab82835a41b",
+    "bytes": 33892,
+    "baseline_sha256": "600aaebe7ac1f6cc089c9ce8e05ea153e54742afd3752774f690129b74bfd676"
+  },
+  {
+    "path": "tests/tex_upload_rows.c",
+    "sha256": "8a37af5742409ead3fa7216bd46488f1b41a230632375f04513b89d2851d029b",
+    "bytes": 133434,
+    "baseline_sha256": "01da18a5ad3ba705fbf4ffd7c4c708395551ef35450c145103bcf3adb2fbd69a"
+  },
+  {
+    "path": "tests/bc_progress.c",
+    "sha256": "b2c400c6159e151e15e1c5c05d973347498d319e0de20d7c242929b556934a68",
+    "bytes": 2286,
+    "baseline_sha256": null
+  },
+  {
+    "path": "tests/CMakeLists.txt",
+    "sha256": "88af2d3ebf6c35bb571527b3898e928a897736d10cb7005535be683a7c6a52bd",
+    "bytes": 446168,
+    "baseline_sha256": "2636bcf052c168eb90c74d6652718200f4e3a9bdc19bdf77869faa819ef412b2"
+  }
+]

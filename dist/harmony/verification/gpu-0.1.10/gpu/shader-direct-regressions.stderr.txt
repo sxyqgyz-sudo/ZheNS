@@ -1,0 +1,4 @@
+stage 0 no hint: ntex 1 type 1 query_mask 1 2D 1 3D 0
+stage 0 hint 3D: ntex 1 type 2 query_mask 1 2D 0 3D 1
+stage 4 no hint: ntex 1 type 1 query_mask 1 2D 1 3D 0
+stage 4 hint 3D: ntex 1 type 2 query_mask 1 2D 0 3D 1

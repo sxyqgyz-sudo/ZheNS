@@ -1,0 +1,58 @@
+[0/2] Re-checking globbed directories...
+[1/383] Performing build step for 'snx_decodetree_host'
+ninja: no work to do.
+[2/351] Performing build step for 'snx_vkcmdgen_host'
+ninja: no work to do.
+[3/349] Performing build step for 'snx_areatexgen_host'
+ninja: no work to do.
+[4/345] No install step for 'snx_decodetree_host'
+[5/345] No install step for 'snx_areatexgen_host'
+[6/345] No install step for 'snx_vkcmdgen_host'
+[7/345] Completed 'snx_decodetree_host'
+[8/345] Completed 'snx_areatexgen_host'
+[9/345] Completed 'snx_vkcmdgen_host'
+[10/345] Performing build step for 'snx_sailgen_host'
+ninja: no work to do.
+[11/307] No install step for 'snx_sailgen_host'
+[12/307] Performing build step for 'snx_hookgen_host'
+ninja: no work to do.
+[13/292] Performing build step for 'snx_settingsgen_host'
+ninja: no work to do.
+[14/76] No install step for 'snx_hookgen_host'
+[15/76] No install step for 'snx_settingsgen_host'
+[16/76] Completed 'snx_sailgen_host'
+[17/76] Completed 'snx_hookgen_host'
+[18/76] Performing build step for 'snx_glslc_kwgen_host'
+ninja: no work to do.
+[19/73] Completed 'snx_settingsgen_host'
+[20/73] No install step for 'snx_glslc_kwgen_host'
+[21/73] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/pack_loader.c.o
+[22/73] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_loader_coff.c.o
+[23/73] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_loader.c.o
+[24/73] Completed 'snx_glslc_kwgen_host'
+[25/73] cd /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony && /workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake -DSRC=/workspace/scratch/2bcebaed64a4/ScarletNX -DOUT=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/snx_commit.h -P /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/commit.cmake
+[26/73] Performing build step for 'snx_uigen_host'
+ninja: no work to do.
+[27/70] Performing build step for 'snx_svcgen_host'
+ninja: no work to do.
+[28/68] Performing build step for 'snx_swipc_host'
+ninja: no work to do.
+[29/48] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_publish_ohos.c.o
+[30/48] Building C object CMakeFiles/snx_build_info.dir/src/common/utilities/build_info.c.o
+[31/48] Linking C static library libsnx_build_info.a
+[32/48] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_jit.dir/__/arm/exec.c.o
+[33/48] No install step for 'snx_uigen_host'
+[34/48] No install step for 'snx_svcgen_host'
+[35/48] No install step for 'snx_swipc_host'
+[36/48] Completed 'snx_uigen_host'
+[37/48] Linking C static library host-tools/recompiler/libsnx_recompiler_core.a
+[38/48] Completed 'snx_svcgen_host'
+[39/48] Completed 'snx_swipc_host'
+[40/48] Building C object src/gui/CMakeFiles/scarletnx-gui.dir/harmony_launch.c.o
+[41/48] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/guest_jit.c.o
+[42/48] Linking CXX static library src/gui/libscarletnx-gui.a
+[43/48] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/main.c.o
+[44/48] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_jit.dir/jit/jit_service.c.o
+[45/48] Linking C static library host-tools/recompiler/libsnx_recompiler_jit.a
+[46/48] Linking CXX static library src/nx/libscarletnx-nx.a
+[47/48] Linking CXX shared library libmain.so

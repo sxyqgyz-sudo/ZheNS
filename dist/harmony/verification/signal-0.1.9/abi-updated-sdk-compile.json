@@ -1,0 +1,46 @@
+{
+  "source_sha256": "66a7fee773d2865f0add40f16e9a3b3ad89b08af8b86abf5bd3de4535221ab85",
+  "sdk_package": {
+    "apiVersion": "26",
+    "displayName": "Native",
+    "meta": {
+      "metaVersion": "3.0.2"
+    },
+    "path": "native",
+    "platformVersion": "26.0.0",
+    "releaseType": "Beta",
+    "version": "26.0.0.38"
+  },
+  "compiler": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin\n",
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+    "--target=aarch64-linux-ohos",
+    "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/sdk/native/sysroot",
+    "-isystem",
+    "/workspace/scratch/2bcebaed64a4/tooling/sdk/native/sysroot/usr/include/aarch64-linux-ohos",
+    "-std=c23",
+    "-O2",
+    "-fPIC",
+    "-mno-outline-atomics",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Wformat=2",
+    "-Werror",
+    "-D__OHOS__",
+    "-Isrc",
+    "-c",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/cpu/recompiler/loader/code_publish_ohos.c",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/signal-abi-review/publication-aarch64.o"
+  ],
+  "environment": {
+    "LD_LIBRARY_PATH": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/x86_64-linux-gnu"
+  },
+  "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+  "exit": 0,
+  "output": "",
+  "phone_executed": false,
+  "linked_hap": false,
+  "object_sha256": "e6b391220269f957b847cbe2912fa348dc63b5f90769ce580c92ede753374eed"
+}

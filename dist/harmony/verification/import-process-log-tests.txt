@@ -1,0 +1,237 @@
+ScarletNX HarmonyOS import, process and diagnostic verification
+Recorded: 2026-11-28 18:45 UTC (clock tool)
+Source base: 972773b3784386dcdf6b2948bd784ac35bdd1a7e plus this workspace's HarmonyOS changes.
+
+Scope and limits
+===============
+These are executed Linux-host behavioral tests and actual ARM64 OpenHarmony SDK compile checks.
+They are NOT a HarmonyOS device run, a NAPI/ArkTS execution test, a signed-HAP installation,
+or proof that a commercial Switch game boots, renders, plays sound, or accepts input.
+All containers, content and key bytes in these tests are synthetic test fixtures. No console
+keys, downloaded games or user game files were used. No fixtures are included in the deliverable.
+The hactool guards recover explicit parser/extractor error exits; this is not a complete parser
+fuzzing audit or a claim of recovery from arbitrary memory corruption.
+
+Observed results
+================
+Import stream tests: 47 checks, exit 0.
+Embedded driver thread tests: 16 checks, exit 0.
+Session log/export tests: 51 checks, exit 0.
+In-process hactool recovery tests: 114 checks, exit 0.
+Existing hactool NCZ tests: 581 checks, exit 0.
+Actual OHOS SDK compilation: 12 changed source files, all exit 0.
+
+What was exercised
+==================
+Import:
+- Read a regular FilePicker descriptor with pread, preserving its original offset.
+- Compare all bytes after a 196625-byte multi-chunk copy; private 0600 permissions.
+- Collision names preserve the previous file; traversal, separators/control characters and
+  symlink destination directories are rejected.
+- Validate matching PFS0/HEAD/DXCI/NRO0 prefixes; actual decryption/container parsing remains
+  in the existing hactool driver. The prefix is not a claim of a complete valid game.
+- Wrong size, invalid fd, interrupted copy, injected ENOSPC, and file/directory fsync failures
+  leave no partial import. Key staging is bounded to 16 MiB.
+
+Embedded driver:
+- A real process_posix.c OHOS thread path with a synthetic snx_driver (not the game runtime).
+- Serialize competing driver slots; drain more than a pipe's capacity; preserve exit status.
+- Cancellation, destruction, normal completion and injected second-dup2 failure restore both
+  stdout and stderr. Failure/destruction release the global driver lock.
+
+Logs:
+- Export startupError and environment before any native session exists.
+- Include the current and previous session console, piped driver output, runtime log and
+  threads report. No recursive scan of dumps, keys, saves or arbitrary files.
+- Read-only configure binding restores a prior crash's runtime/threads paths from the bounded
+  manifest. A simulated restart exported all prior logs before SDL started and did not rotate them.
+- Each of the eight permitted logs is limited to its last 1 MiB. Source size is measured before
+  copying. A deterministic real append during pread did not extend the export.
+- Interrupted UTF-8 is repaired, unfinished lines are retained, and truncation is identified.
+- Runtime log reuse in a new session preserves the previous game's tail in a private snapshot.
+- The runtime hook accepts g_statedir with its real trailing slash; it normalizes the join so
+  runtime and threads paths pass secure component-by-component opening. This was retested after
+  the final integration review (51 log checks, exit 0).
+- The returned byte count equals the exported file size. A duplicated destination can close
+  while the original descriptor remains valid. Source aliases are rejected before native truncate.
+- Injected ENOSPC is reported and a subsequent export succeeds.
+- Real NAPI worker cleanup/Promise behavior requires a device run. The bridge uses API-11 async
+  cleanup hooks to retain the environment until each worker closes its duplicated fd and completes;
+  a teardown skips Promise operations. Picker callbacks have an in-flight count/condition so App
+  teardown cannot free callback userdata while a completion owns it.
+
+Hactool:
+- Forty corrupt PFS0 opens return an error in the same process and preserve the fd count.
+- Extract actual synthetic DNCA ExeFS/RomFS, including a literal percent-n filename.
+- ENOSPC, buffered close/flush failure and cancellation return failure; later extraction succeeds.
+- Archive path traversal and an existing symlink output are rejected; the outside file is unchanged.
+- Existing solid/block NCZ suite reads synthetic encrypted NCAs inside NSP/NSZ and XCI/XCZ,
+  compares bytes, extracts ExeFS/RomFS and checks malformed compressed metadata/streams.
+- This host hactool harness does not define __OHOS__; OHOS-specific key-log redaction is verified
+  separately by the platform agent. The actual SDK compiles the changed hactool code for OHOS.
+
+Actual host compiler
+====================
+/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin/clang
+Debian clang version 19.1.7 (3+b1), x86_64-pc-linux-gnu.
+Working source directory: /workspace/scratch/2bcebaed64a4/ScarletNX
+Temporary binaries and synthetic fixture working directory: /tmp/snx-harmony-hac-host
+
+Executed host build/run commands
+================================
+The following paths are the paths used in this verification environment.
+
+/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin/clang -std=c23 -O2 -Wall -Wextra -Werror -Isrc tests/harmony_import.c src/gui/harmony_import.c -Wl,--wrap=write -Wl,--wrap=fsync -o /tmp/snx-harmony-import-test
+/tmp/snx-harmony-import-test
+
+/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin/clang -std=c23 -O1 -Wall -Wextra -Werror -D__OHOS__ -Isrc tests/harmony_process.c src/gui/process_posix.c src/gui/harmony_log.c -pthread -Wl,--wrap=dup2 -o /tmp/snx-harmony-process-test
+/tmp/snx-harmony-process-test
+
+/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin/clang -std=c23 -O1 -Wall -Wextra -Werror -Isrc tests/harmony_log.c src/gui/harmony_log.c -pthread -Wl,--wrap=write -Wl,--wrap=pread -o /tmp/snx-harmony-log-test
+/tmp/snx-harmony-log-test
+
+The hactool fixture build was orchestrated by Python subprocess with these exact common
+arguments (one compile per source, output /tmp/snx-harmony-hac-host/NAME.o):
+clang -std=gnu23 -O1 -g -w -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -D_FILE_OFFSET_BITS=64
+  -Isrc -I.cache/cpm/lz4/v1.10.0/lib
+  -include src/nx/runtime/driver/hactool/snx_io.h
+  -c src/nx/runtime/driver/hactool/NAME.c -o /tmp/snx-harmony-hac-host/NAME.o
+Sources: save sha aes extkeys rsa npdm bktr kip packages pki pfs0 hfs0 nca0_romfs romfs utils
+         nax0 nca xci filepath ConvertUTF storage ncz snx_hac
+The upstream lz4.c was compiled separately with clang -O1 -w -c.
+As in upstream cmake/hactool.cmake, legacy hactool warnings are disabled; the standalone GUI
+and import/log helpers were compiled with warnings as errors.
+
+Fixture links used the above objects plus lz4.o and the host OpenSSL crypto and zstd libraries:
+clang -std=gnu23 -O1 -g -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -Isrc
+  -I.cache/cpm/lz4/v1.10.0/lib tests/harmony_hactool.c OBJECTS -lcrypto -lzstd
+  -Wl,--wrap=fwrite -Wl,--wrap=fclose -o /tmp/snx-harmony-hac-host/harmony_hactool
+clang -std=gnu23 -O1 -g -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -Isrc
+  -I.cache/cpm/lz4/v1.10.0/lib tests/hactool_ncz.c OBJECTS -lcrypto -lzstd
+  -o /tmp/snx-harmony-hac-host/hactool_ncz
+/tmp/snx-harmony-hac-host/harmony_hactool
+/tmp/snx-harmony-hac-host/hactool_ncz
+
+The unrelated nso.o was excluded from these two isolated hactool fixture links because its
+ZBIC dependencies are not exercised by these suites. The complete HAP build links the full
+upstream dependency graph, reported separately by the root build.
+
+Final executed host output
+==========================
+import: exit 0
+PASS: 47 HarmonyOS file import checks (host execution; no device or game runtime claim)
+
+process: exit 0
+PASS: 16 HarmonyOS driver-thread checks (synthetic driver on host)
+
+log: exit 0
+PASS: 51 HarmonyOS log export checks (host execution, synthetic diagnostics)
+
+hactool-guard: exit 0
+PASS: 114 in-process hactool recovery checks (synthetic decrypted containers only)
+
+hactool-ncz: exit 0
+hactool ncz: a solid stream, sections from 0xc00, 0x14297 bytes as an NCA of 0x60123, read whole and 213 ways
+hactool ncz: blocks, sections from 0xc00, 0x14512 bytes as an NCA of 0x60123, read whole and 213 ways
+  blocks of 2^14: 4 kept as they are, 20 compressed
+hactool ncz: blocks, sections from 0x6000, 0x143bf bytes as an NCA of 0x60123, read whole and 213 ways
+  blocks of 2^16: 0 kept as they are, 6 compressed
+hactool ncz: a solid stream, sections from 0x6000, 0x14297 bytes as an NCA of 0x60123, read whole and 213 ways
+hactool ncz: blocks, sections from 0x4000, 0x142cd bytes as an NCA of 0x60123, read whole and 213 ways
+  blocks of 2^20: 0 kept as they are, 1 compressed
+hactool ncz: a solid stream of 33 MiB, read behind itself once, said once
+hactool ncz: an encrypted program's solid NCZ in an NSP (NSZ) read and extracted as its NCA
+hactool ncz: an encrypted program's block NCZ in an NSP (NSZ) read and extracted as its NCA
+hactool ncz: an encrypted program's block NCZ in a gamecard (XCZ) read and extracted as its NCA
+hactool ncz: an encrypted program's solid NCZ in a gamecard (XCZ) read and extracted as its NCA
+hactool ncz: 22 flaws of a header, its sections or its blocks refused, each said
+hactool ncz: a block and a stream that do not decompress, and one cut short, each said
+hactool ncz: an NSZ's NCZ whose header cannot be read, named, its NCA never read
+PASS 581 hactool ncz checks; synthetic NCAs and keys, no dumps
+
+Actual ARM64 OpenHarmony SDK compile
+===================================
+SDK: /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native
+Compiler wrapper: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang
+Target: aarch64-linux-ohos; C23; PIC; real SDK sysroot and generated project headers.
+Commands were read from build-harmony/compile_commands.json, with only the output object
+redirected into /tmp. GUI/driver sources add -Werror. The wrapper's unused compile-only -L
+argument is silenced by -Wno-unused-command-line-argument. Hactool retains its upstream -w.
+These checks compile real source against real SDK headers; no fake NAPI or SDL header stubs.
+They do not execute ARM64 objects. Final shared-library linking and HAP assembly are separate
+root verification reports.
+
+src/gui/main.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES '-DSNX_BUILD_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony"' -DSNX_GUI_HTTPS -DSNX_GUI_NO_MAIN -DSNX_GUI_VULKAN '-DSNX_SOURCE_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX"' -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/sdl3/b21ee37bbb6eeb37b76202403b7515e787d3a24a-628a18132d/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -Wframe-larger-than=262144 -Werror=frame-larger-than -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_gui_main.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/main.c -Wno-unused-command-line-argument -Werror
+
+src/gui/harmony.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES '-DSNX_BUILD_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony"' -DSNX_GUI_HTTPS -DSNX_GUI_NO_MAIN -DSNX_GUI_VULKAN '-DSNX_SOURCE_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX"' -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/sdl3/b21ee37bbb6eeb37b76202403b7515e787d3a24a-628a18132d/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -Wframe-larger-than=262144 -Werror=frame-larger-than -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_gui_harmony.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/harmony.c -Wno-unused-command-line-argument -Werror
+
+src/gui/harmony_import.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES '-DSNX_BUILD_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony"' -DSNX_GUI_HTTPS -DSNX_GUI_NO_MAIN -DSNX_GUI_VULKAN '-DSNX_SOURCE_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX"' -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/sdl3/b21ee37bbb6eeb37b76202403b7515e787d3a24a-628a18132d/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -Wframe-larger-than=262144 -Werror=frame-larger-than -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_gui_harmony_import.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/harmony_import.c -Wno-unused-command-line-argument -Werror
+
+src/gui/harmony_log.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES '-DSNX_BUILD_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony"' -DSNX_GUI_HTTPS -DSNX_GUI_NO_MAIN -DSNX_GUI_VULKAN '-DSNX_SOURCE_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX"' -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/sdl3/b21ee37bbb6eeb37b76202403b7515e787d3a24a-628a18132d/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -Wframe-larger-than=262144 -Werror=frame-larger-than -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_gui_harmony_log.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/harmony_log.c -Wno-unused-command-line-argument -Werror
+
+src/gui/process_posix.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DSNX_GUI_ZSTD -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/libdeflate/v1.26 -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_gui_process_posix.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/process_posix.c -Wno-unused-command-line-argument -Werror
+
+src/gui/browser.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DSNX_GUI_ZSTD -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/libdeflate/v1.26 -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_gui_browser.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/browser.c -Wno-unused-command-line-argument -Werror
+
+src/gui/log.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DSNX_GUI_ZSTD -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/libdeflate/v1.26 -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_gui_log.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/log.c -Wno-unused-command-line-argument -Werror
+
+src/nx/runtime/driver/extract.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot '-DSNX_BUILD_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony"' '-DSNX_COMMON_INCLUDE="/workspace/scratch/2bcebaed64a4/ScarletNX/src/common"' '-DSNX_NX_ABI_INCLUDE="/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/loader"' '-DSNX_SOURCE_DIR="/workspace/scratch/2bcebaed64a4/ScarletNX"' '-DSNX_TRACY_VERSION="0.15.0"' -DSNX_WITH_RUNTIME -D_CRT_SECURE_NO_WARNINGS -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=c23 -fPIC -pedantic-errors -Wall -Wextra -Werror=missing-prototypes -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_nx_runtime_driver_extract.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/extract.c -Wno-unused-command-line-argument -Werror
+
+src/nx/runtime/driver/hactool/snx_hac.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_FILE_OFFSET_BITS=64 -D_POSIX_C_SOURCE=200112L -D_POSIX_SOURCE -D__USE_MINGW_ANSI_STDIO=1 -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -w -include /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/snx_io.h -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_nx_runtime_driver_hactool_snx_hac.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/snx_hac.c -Wno-unused-command-line-argument
+
+src/nx/runtime/driver/hactool/filepath.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_FILE_OFFSET_BITS=64 -D_POSIX_C_SOURCE=200112L -D_POSIX_SOURCE -D__USE_MINGW_ANSI_STDIO=1 -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -w -include /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/snx_io.h -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_nx_runtime_driver_hactool_filepath.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/filepath.c -Wno-unused-command-line-argument
+
+src/nx/runtime/driver/hactool/utils.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_FILE_OFFSET_BITS=64 -D_POSIX_C_SOURCE=200112L -D_POSIX_SOURCE -D__USE_MINGW_ANSI_STDIO=1 -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -w -include /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/snx_io.h -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_nx_runtime_driver_hactool_utils.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/utils.c -Wno-unused-command-line-argument
+
+src/nx/runtime/driver/hactool/nca.c: exit 0
+COMMAND: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_FILE_OFFSET_BITS=64 -D_POSIX_C_SOURCE=200112L -D_POSIX_SOURCE -D__USE_MINGW_ANSI_STDIO=1 -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -w -include /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/snx_io.h -pthread -Werror=atomic-implicit-seq-cst -o /tmp/snx-final-src_nx_runtime_driver_hactool_nca.c.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/nca.c -Wno-unused-command-line-argument
+
+
+Verified source SHA-256
+======================
+994f75076340ef37fa8592132f63e7df40797a3c75bc7488a1a2776f12c1d8e2  src/gui/harmony.c
+7e39f5414ef22413e21ecf0bfc72ef9a25dd7fbfa995e2433a21d22b2ea5defc  src/gui/harmony.h
+33894e0e6fa5498cc818f2bc39b93c64d75d9e86623e3d8ce16ba82a6d16e9a0  src/gui/harmony_import.c
+2c4ea3fb9ad4e8d1b94822904b7d4710207632dd21b62071be6d140e3d0aa39a  src/gui/harmony_import.h
+ab2689de368b24a3c101206ee3f51444dbdd4a8cd43e7efef840e08d1ddd7574  src/gui/harmony_log.c
+0cd31ffac9559044fb71d63becb72808390bceb1f83e30c227df97094c578e5a  src/gui/harmony_log.h
+a3dcf19ad53a66b7f59173bdc24dbf8b11276a431fa7bb189021096d8c8754d7  src/gui/main.c
+e0d075f74645cf6a9e3e6f25a4cc21f01ee90a53698e3e8f2c41da91f21d2fe2  src/gui/browser.c
+91aa783d063cb91f5a0928f6714e88854f2952f61eab2da392e332a25284720e  src/gui/process_posix.c
+ca1cda8e63235e0f46b3430f6c2200e90e88682ca1e7f4b669f5c077e08a32b1  src/gui/log.c
+53cfea6ff1ef4e7a37b6ea73974339a7fb198f92fdd3b2d3c56058a4da52db1d  src/nx/runtime/driver/extract.c
+28d841fa330bf1d74a6001d673a6fb5845e8f499829c4385bf103264cee10293  src/nx/runtime/driver/hactool/snx_hac.c
+57abc0eb6ff761967f165ce11c9a107f59651946d9e6da45203254aa24efa044  src/nx/runtime/driver/hactool/snx_hac.h
+c1ae36a784f281512b9342d157be340f11d76ab8bb6e5679f62a9a7f1e29f845  src/nx/runtime/driver/hactool/snx_io.h
+5611cd9ba3d3edb5056da6e27059aad5c5f0ab00658814240e61244341943f6e  src/nx/runtime/driver/hactool/filepath.c
+9d24cd9c62a32e565a70efc62b7615afe37590841f8ac88281be3540eef7c6cd  src/nx/runtime/driver/hactool/nca.c
+1fd27474a52c99c1342a6ea0182b68bf80d0de2e8fef8ddaeb950eabe5fa4bfb  src/nx/runtime/driver/hactool/utils.c
+20a80d0223f2351cb50e5bf7e04e1d2e56dac91d4937508081f0c8f9d26ced4e  tests/harmony_import.c
+8b6aa10b4ac667c63c732017b2b86eb471a42cee2bff0395a57894a3ef0c2de6  tests/harmony_process.c
+d0c1f76c310a6b44f3d55e40debe45e39c41ac26381a61f3cf77dcf4c1c6c0e5  tests/harmony_log.c
+b7ae7c2b27f7a79a51eab1658651ff2f14e0a62c17bd636b213ab27a8ea85996  tests/harmony_hactool.c
+
+Targeted final runtime-path correction verification
+==================================================
+The runtime stores g_statedir with a trailing slash. gui_harmony_game_log now removes
+trailing separators before joining <name>.log and threads.txt. The existing runtime-log
+fixture now passes this exact directory form, including before-SDL restart recovery.
+
+/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin/clang -std=c23 -O1 -Wall -Wextra -Werror -Isrc tests/harmony_log.c src/gui/harmony_log.c -pthread -Wl,--wrap=write -Wl,--wrap=pread -o /tmp/snx-harmony-log-test
+/tmp/snx-harmony-log-test
+PASS: 51 HarmonyOS log export checks (host execution, synthetic diagnostics)
+Build exit: 0. Run exit: 0.
+
+/workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -std=c23 -fPIC -Wall -Wextra -Werror -Wno-unused-command-line-argument -Isrc -c src/gui/harmony_log.c -o /tmp/snx-final-harmony-log-join-ohos.o
+SDK compile exit: 0. No diagnostics.

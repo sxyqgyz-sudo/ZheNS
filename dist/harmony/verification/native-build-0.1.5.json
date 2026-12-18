@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+    "--target",
+    "scarletnx",
+    "--parallel",
+    "3"
+  ],
+  "exit_code": 0,
+  "seconds": 1.226,
+  "compiled_code_commit": "4919e58a39abb2ab793b5ca2a9035752af1b35cf",
+  "phone_execution": false,
+  "libraries": [
+    {
+      "name": "libmain.so",
+      "bytes": 84568432,
+      "sha256": "6abe631f664aadb98ec892c325e2cdf6845ad968638f5f2a0b7ac838f0ccd74b"
+    },
+    {
+      "name": "libSDL3.so",
+      "bytes": 2289608,
+      "sha256": "00b73deaa82d5f19220d921b24d4db5abe5ba5c6ca6841513ae5c1c39de45f14"
+    },
+    {
+      "name": "libc++_shared.so",
+      "bytes": 1262504,
+      "sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f"
+    }
+  ],
+  "clean_native_commit_marker": true
+}

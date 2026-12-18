@@ -1,0 +1,25 @@
+{
+  "input_name": "ScarletNX-20261129T000224.txt",
+  "input_sha256": "2b90b7abd042d7c8ae01febc547ead5641210b32d56e1f854e1ed8f332bb644d",
+  "current_version": "0.1.6",
+  "current_native_commit": "ba3ecf382a0f25b5852961f489457f424bfb4867",
+  "current_session_only": true,
+  "evidence": [
+    "HarmonyOS launch: stage=preflight.begin",
+    "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000",
+    "HarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0",
+    "HarmonyOS launch: stage=preflight.failed; elapsed_ms=1007.666; status=-1; reason=OHOS code publish proc.deadline failed: errno=110 (Operation timed out), signal=64, tid=0, acknowledged=0, Threads=49; code is not published"
+  ],
+  "confirmed": [
+    "Anonymous private reserve, begin RW, code write and seal RX completed before entering code publication.",
+    "The publication fallback did not complete before its one-second deadline.",
+    "At least one complete loop read process Threads=49."
+  ],
+  "not_established": [
+    "That the generated probe was actually called; the call occurs after successful publication.",
+    "That no signal was queued or handled; old counters are incomplete and deadline resets tid.",
+    "Whether task enumeration, PID namespace translation or signal reception caused the incomplete synchronization."
+  ],
+  "historical_log": "session-previous is 0.1.5 and still contains the prior memfd RX EACCES; it is not current failure evidence.",
+  "phone_execution_of_new_revision": false
+}

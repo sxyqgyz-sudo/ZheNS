@@ -1,0 +1,855 @@
+Final complete Hvigor build log.
+Command: DEVECO_SDK_HOME=<CLT>/sdk <CLT>/bin/hvigorw --mode module -p product=default -p module=entry@default -p buildMode=debug assembleHap --no-daemon
+Process exit code: 0. Unsigned HAP; no device execution.
+
+[2026-11-29T03:52:31.173] [DEBUG] debug-file - env: nodejsVersion=v24.14.1
+[2026-11-29T03:52:31.658] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: false,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  optimizationStrategy: 'memory',
+  hotCompile: undefined,
+  hotReloadBuild: undefined,
+  customizedParam: undefined
+}
+[2026-11-29T03:52:33.386] [DEBUG] debug-file - hvigorfile, require result:  { default: { system: [Function: appTasks], plugins: [] } }
+[2026-11-29T03:52:33.387] [DEBUG] debug-file - Starting plugin build process
+[2026-11-29T03:52:33.597] [DEBUG] debug-file - App plugin register hook start...
+[2026-11-29T03:52:33.604] [DEBUG] debug-file - Obtain build option for product 'default'in this build.
+[2026-11-29T03:52:33.612] [DEBUG] debug-file - Start recording SDK configuration permission data.
+[2026-11-29T03:52:33.672] [DEBUG] debug-file - Project task initialization takes 11 ms 
+[2026-11-29T03:52:33.681] [DEBUG] debug-file - failed to load cangjie to dynamically generate schemas: Error: Cannot find module '@ohos/cangjie-build-support/index'
+Require stack:
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor-ohos-plugin/src/plugin/hooks/cangjie-register.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor-ohos-plugin/src/plugin/strategy/stage-init-strategy.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor-ohos-plugin/src/plugin/builder/abstract-plugin-builder.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor-ohos-plugin/src/plugin/builder/app-plugin-builder.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor-ohos-plugin/src/plugin/factory/plugin-factory.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor-ohos-plugin/index.js
+- /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/hvigorfile.ts
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor/src/base/internal/lifecycle/configuration.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor/src/base/boot/index.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor/src/cli/main/cli.js
+- /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/hvigor/hvigor/bin/hvigor.js
+[2026-11-29T03:52:33.708] [DEBUG] debug-file - project has submodules:entry
+[2026-11-29T03:52:33.693] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-11-29T03:52:33.710] [DEBUG] debug-file - start to load updatedOhPackageInfo to the disk
+[2026-11-29T03:52:33.714] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-11-29T03:52:33.723] [DEBUG] debug-file - entry : clean cost memory 0.154754638671875
+[2026-11-29T03:52:33.726] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2026-11-29T03:52:33.727] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2026-11-29T03:52:33.735] [DEBUG] debug-file - Executing task :entry:default@PreBuild
+[2026-11-29T03:52:33.897] [DEBUG] debug-file - Executing task :entry:default@GenerateMetadata
+[2026-11-29T03:52:33.906] [DEBUG] debug-file - Executing task :entry:default@CreateBuildProfile
+[2026-11-29T03:52:33.908] [DEBUG] debug-file - Executing task :entry:default@PreCheckSyscap
+[2026-11-29T03:52:33.911] [DEBUG] debug-file - Executing task :entry:default@GeneratePkgContextInfo
+[2026-11-29T03:52:33.924] [DEBUG] debug-file - Executing task :entry:default@ProcessIntegratedHsp
+[2026-11-29T03:52:33.926] [DEBUG] debug-file - Executing task :entry:default@BuildNativeWithCmake
+[2026-11-29T03:52:33.928] [DEBUG] debug-file - Executing task :entry:default@MakePackInfo
+[2026-11-29T03:52:33.931] [DEBUG] debug-file - Executing task :entry:default@SyscapTransform
+[2026-11-29T03:52:33.934] [DEBUG] debug-file - Executing task :entry:default@ProcessProfile
+[2026-11-29T03:52:34.075] [DEBUG] debug-file - Executing task :entry:default@ProcessShareConfig
+[2026-11-29T03:52:34.071] [DEBUG] debug-file - Executing task :entry:default@ProcessRouterMap
+[2026-11-29T03:52:34.079] [DEBUG] debug-file - Executing task :entry:default@ProcessStartupConfig
+[2026-11-29T03:52:34.082] [DEBUG] debug-file - Executing task :entry:default@BuildNativeWithNinja
+[2026-11-29T03:52:34.086] [DEBUG] debug-file - Executing task :entry:default@ProcessResource
+[2026-11-29T03:52:34.090] [DEBUG] debug-file - Executing task :entry:default@GenerateLoaderJson
+[2026-11-29T03:52:34.098] [DEBUG] debug-file - Executing task :entry:default@ProcessLibs
+[2026-11-29T03:52:31.175] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  modelVersion: '6.1.1',
+  dependencies: {},
+  execution: {},
+  logging: {},
+  debugging: {},
+  nodeOptions: {}
+}
+[2026-11-29T03:52:31.658] [DEBUG] debug-file - Since current hvigor version 6.26.4 differs from last hvigor version 
+      undefined, delete file-cache.json and task-cache.json.
+[2026-11-29T03:52:33.386] [DEBUG] debug-file - hvigorfile, binding system plugins [Function: appTasks]
+[2026-11-29T03:52:33.388] [DEBUG] debug-file - App plugin prepare start...
+[2026-11-29T03:52:33.598] [DEBUG] debug-file - App plugin register hook end...
+[2026-11-29T03:52:33.605] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2026-11-29T03:52:33.660] [DEBUG] debug-file - Sdk init in 55 ms 
+[2026-11-29T03:52:33.672] [DEBUG] debug-file - hvigorfile, begin to bind custom plugins...
+[2026-11-29T03:52:33.694] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-29T03:52:33.711] [DEBUG] debug-file - load to the disk finished
+[2026-11-29T03:52:33.716] [DEBUG] debug-file - Module entry Collected Dependency: /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/cpp/types/libSDL3,/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/cpp/types/libmain
+[2026-11-29T03:52:33.723] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 76 ms 
+[2026-11-29T03:52:33.726] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxPoolNum: undefined,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2026-11-29T03:52:33.729] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2026-11-29T03:52:33.739] [DEBUG] debug-file - Task 'entry:default@PreBuild' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:33.898] [DEBUG] debug-file - Task 'entry:default@GenerateMetadata' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:33.906] [DEBUG] debug-file - Task 'entry:default@CreateBuildProfile' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:33.909] [DEBUG] debug-file - entry : default@PreCheckSyscap cost memory 0.0167083740234375
+[2026-11-29T03:52:33.919] [DEBUG] debug-file - Task 'entry:default@GeneratePkgContextInfo' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:33.925] [DEBUG] debug-file - entry : default@ProcessIntegratedHsp cost memory 0.03246307373046875
+[2026-11-29T03:52:33.926] [DEBUG] debug-file - entry : default@BuildNativeWithCmake cost memory 0.01544952392578125
+[2026-11-29T03:52:33.929] [DEBUG] debug-file - Module Pack Info:  {
+  summary: {
+    app: { bundleName: 'o***y', bundleType: 'app', version: [Object] },
+    modules: [ [Object] ]
+  },
+  packages: [
+    {
+      deviceType: [Array],
+      moduleType: 'entry',
+      deliveryWithInstall: true,
+      name: 'entry-default'
+    }
+  ]
+}
+[2026-11-29T03:52:33.931] [DEBUG] debug-file - File: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/syscap.json' from 'sysCapJsonPath' is not exists, just ignore.
+[2026-11-29T03:52:33.935] [DEBUG] debug-file - Task 'entry:default@ProcessProfile' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.076] [DEBUG] debug-file - entry : default@ProcessShareConfig cost memory 0.06473541259765625
+[2026-11-29T03:52:34.073] [DEBUG] debug-file - entry : default@ProcessRouterMap cost memory 0.07720184326171875
+[2026-11-29T03:52:34.079] [DEBUG] debug-file - Task 'entry:default@ProcessStartupConfig' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.082] [DEBUG] debug-file - entry : default@BuildNativeWithNinja cost memory 0.02175140380859375
+[2026-11-29T03:52:34.086] [DEBUG] debug-file - Task 'entry:default@ProcessResource' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.092] [DEBUG] debug-file - Task 'entry:default@GenerateLoaderJson' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.098] [DEBUG] debug-file - Task 'entry:default@ProcessLibs' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:31.177] [DEBUG] debug-file - env: daemon=false
+[2026-11-29T03:52:31.659] [DEBUG] debug-file - Cache service initialization finished in 1 ms 
+[2026-11-29T03:52:33.388] [DEBUG] debug-file - App plugin prepare end...
+[2026-11-29T03:52:33.598] [DEBUG] debug-file - Plugin build process completed
+[2026-11-29T03:52:33.607] [DEBUG] debug-file - Local scan or download HarmonyOS sdk components toolchains,ets,js,native,previewer
+[2026-11-29T03:52:33.672] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/hvigorfile.ts
+[2026-11-29T03:52:33.694] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-29T03:52:33.711] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-11-29T03:52:33.716] [DEBUG] debug-file - Module entry's total dependency: 2
+[2026-11-29T03:52:33.724] [INFO] debug-file - Finished :entry:clean... after 2 ms 
+[2026-11-29T03:52:33.742] [WARN] debug-file - The version number of the 'entry' module does not comply with the SemVer specification.
+               This will affect the installation and publication by ohpm.
+               Make sure the value of version in the oh-package.json5 file of the module complies with the SemVer specification.
+[2026-11-29T03:52:33.899] [DEBUG] debug-file - entry : default@GenerateMetadata cost memory -0.21691131591796875
+[2026-11-29T03:52:33.907] [DEBUG] debug-file - entry : default@CreateBuildProfile cost memory 0.0766754150390625
+[2026-11-29T03:52:33.909] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 262 ms 
+[2026-11-29T03:52:33.919] [DEBUG] debug-file - entry : default@GeneratePkgContextInfo cost memory 0.4708404541015625
+[2026-11-29T03:52:33.925] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 278 ms 
+[2026-11-29T03:52:33.926] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 280 ms 
+[2026-11-29T03:52:33.930] [DEBUG] debug-file - entry : default@MakePackInfo cost memory 0.13239288330078125
+[2026-11-29T03:52:33.931] [DEBUG] debug-file - Task 'entry:default@SyscapTransform' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:33.936] [DEBUG] debug-file - [
+  '/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/tool/node/bin/node',
+  '/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/ets/build-tools/ets-loader/bin/ark/ts2abc.js',
+  '--target-api-version',
+  '16'
+]
+[2026-11-29T03:52:34.077] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 430 ms 
+[2026-11-29T03:52:34.073] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 426 ms 
+[2026-11-29T03:52:34.080] [DEBUG] debug-file - entry : default@ProcessStartupConfig cost memory 0.0933074951171875
+[2026-11-29T03:52:34.082] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 436 ms 
+[2026-11-29T03:52:34.087] [DEBUG] debug-file - entry : default@ProcessResource cost memory 0.10305023193359375
+[2026-11-29T03:52:34.096] [DEBUG] debug-file - entry : default@GenerateLoaderJson cost memory 0.6617965698242188
+[2026-11-29T03:52:34.101] [DEBUG] debug-file - Worker dispatch failed, running processLibs on main thread.
+[2026-11-29T03:52:31.177] [DEBUG] debug-file - no-daemon, use the parent process.execArgv --max-old-space-size=8192,--max-semi-space-size=16,--expose-gc
+[2026-11-29T03:52:31.661] [DEBUG] debug-file - hvigorfile, resolving /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/hvigorfile.ts
+[2026-11-29T03:52:33.388] [DEBUG] debug-file - App plugin creating...
+[2026-11-29T03:52:33.609] [DEBUG] debug-file - Local scan or download hmscore sdk components toolchains,ets,native
+[2026-11-29T03:52:33.599] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2026-11-29T03:52:33.672] [DEBUG] debug-file - hvigorfile, resolve finished /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/hvigorfile.ts
+[2026-11-29T03:52:33.694] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-29T03:52:33.713] [DEBUG] debug-file - Module ScarletNX-Harmony-prebuilt Collected Dependency: 
+[2026-11-29T03:52:33.718] [DEBUG] debug-file - Configuration phase cost:2 s 60 ms 
+[2026-11-29T03:52:33.890] [DEBUG] debug-file - current product is not Atomic service.
+[2026-11-29T03:52:33.899] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 253 ms 
+[2026-11-29T03:52:33.907] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 261 ms 
+[2026-11-29T03:52:33.909] [INFO] debug-file - Finished :entry:default@PreCheckSyscap... after 1 ms 
+[2026-11-29T03:52:33.925] [INFO] debug-file - Finished :entry:default@ProcessIntegratedHsp... after 1 ms 
+[2026-11-29T03:52:33.919] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 273 ms 
+[2026-11-29T03:52:33.927] [INFO] debug-file - Finished :entry:default@BuildNativeWithCmake... after 1 ms 
+[2026-11-29T03:52:33.932] [DEBUG] debug-file - entry : default@SyscapTransform cost memory 0.06053924560546875
+[2026-11-29T03:52:34.068] [DEBUG] debug-file - 12.0.6.0
+[2026-11-29T03:52:33.930] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 283 ms 
+[2026-11-29T03:52:34.077] [INFO] debug-file - Finished :entry:default@ProcessShareConfig... after 3 ms 
+[2026-11-29T03:52:34.073] [INFO] debug-file - Finished :entry:default@ProcessRouterMap... after 2 ms 
+[2026-11-29T03:52:34.080] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 433 ms 
+[2026-11-29T03:52:34.082] [INFO] debug-file - Finished :entry:default@BuildNativeWithNinja... after 1 ms 
+[2026-11-29T03:52:34.087] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 441 ms 
+[2026-11-29T03:52:34.096] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 449 ms 
+[2026-11-29T03:52:33.600] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2026-11-29T03:52:33.673] [DEBUG] debug-file - hvigorfile, resolving /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/hvigorfile.ts
+[2026-11-29T03:52:33.694] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=release
+[2026-11-29T03:52:33.713] [DEBUG] debug-file - Module ScarletNX-Harmony-prebuilt's total dependency: 0
+[2026-11-29T03:52:33.721] [DEBUG] debug-file - Configuration task cost before running: 2 s 74 ms 
+[2026-11-29T03:52:33.890] [DEBUG] debug-file - Use tool [linux: JAVA_HOME, CLASSPATH]
+ [ { JAVA_HOME: undefined }, { CLASSPATH: undefined } ]
+[2026-11-29T03:52:33.900] [INFO] debug-file - Finished :entry:default@GenerateMetadata... after 3 ms 
+[2026-11-29T03:52:33.907] [INFO] debug-file - Finished :entry:default@CreateBuildProfile... after 2 ms 
+[2026-11-29T03:52:33.920] [INFO] debug-file - Finished :entry:default@GeneratePkgContextInfo... after 9 ms 
+[2026-11-29T03:52:33.932] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 286 ms 
+[2026-11-29T03:52:34.069] [DEBUG] debug-file - No need to add fake ui ability because of not in preview process.
+[2026-11-29T03:52:33.930] [INFO] debug-file - Finished :entry:default@MakePackInfo... after 3 ms 
+[2026-11-29T03:52:34.080] [INFO] debug-file - Finished :entry:default@ProcessStartupConfig... after 2 ms 
+[2026-11-29T03:52:34.084] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@ProcessResource
+[2026-11-29T03:52:34.088] [INFO] debug-file - Finished :entry:default@ProcessResource... after 3 ms 
+[2026-11-29T03:52:34.097] [INFO] debug-file - Finished :entry:default@GenerateLoaderJson... after 6 ms 
+[2026-11-29T03:52:34.152] [DEBUG] debug-file - Link /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/libs/arm64-v8a/libmain.so to /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/libs/default/arm64-v8a/libmain.so successfully.
+[2026-11-29T03:52:33.600] [DEBUG] debug-file - Product 'default' build option initialized
+[2026-11-29T03:52:33.680] [DEBUG] debug-file - hvigorfile, require result:  { default: { system: [Function: hapTasks], plugins: [] } }
+[2026-11-29T03:52:33.694] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-29T03:52:33.721] [DEBUG] debug-file - Executing task :entry:clean
+[2026-11-29T03:52:33.891] [DEBUG] debug-file - Use tool [linux: NODE_HOME]
+ [ { NODE_HOME: undefined } ]
+[2026-11-29T03:52:33.900] [DEBUG] debug-file - Executing task :entry:default@ConfigureCmake
+[2026-11-29T03:52:33.920] [DEBUG] debug-file - Executing task :entry:default@GeneratePkgSdkInfo
+[2026-11-29T03:52:33.932] [INFO] debug-file - Finished :entry:default@SyscapTransform... after 2 ms 
+[2026-11-29T03:52:34.069] [DEBUG] debug-file - entry : default@ProcessProfile cost memory 0.5176620483398438
+[2026-11-29T03:52:33.600] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2026-11-29T03:52:33.680] [DEBUG] debug-file - hvigorfile, binding system plugins [Function: hapTasks]
+[2026-11-29T03:52:33.695] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-29T03:52:33.722] [DEBUG] debug-file - clean: Worker pool is inactive.
+[2026-11-29T03:52:33.892] [DEBUG] debug-file - entry : default@PreBuild cost memory 15.523414611816406
+[2026-11-29T03:52:33.901] [DEBUG] debug-file - entry : default@ConfigureCmake cost memory 0.01345062255859375
+[2026-11-29T03:52:33.922] [DEBUG] debug-file - Task 'entry:default@GeneratePkgSdkInfo' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.069] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 422 ms 
+[2026-11-29T03:52:33.680] [DEBUG] debug-file - Starting plugin build process
+[2026-11-29T03:52:33.695] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-29T03:52:33.892] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 246 ms 
+[2026-11-29T03:52:33.901] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 254 ms 
+[2026-11-29T03:52:33.922] [DEBUG] debug-file - entry : default@GeneratePkgSdkInfo cost memory 0.16318511962890625
+[2026-11-29T03:52:34.069] [INFO] debug-file - Finished :entry:default@ProcessProfile... after 135 ms 
+[2026-11-29T03:52:33.681] [DEBUG] debug-file - Hap plugin creating...
+[2026-11-29T03:52:33.695] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-11-29T03:52:33.893] [INFO] debug-file - Finished :entry:default@PreBuild... after 158 ms 
+[2026-11-29T03:52:33.901] [INFO] debug-file - Finished :entry:default@ConfigureCmake... after 1 ms 
+[2026-11-29T03:52:33.922] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 275 ms 
+[2026-11-29T03:52:33.695] [DEBUG] debug-file - Target 'default' config initialized
+[2026-11-29T03:52:33.894] [DEBUG] debug-file - Executing task :entry:default@CreateModuleInfo
+[2026-11-29T03:52:33.902] [DEBUG] debug-file - Executing task :entry:default@MergeProfile
+[2026-11-29T03:52:33.922] [INFO] debug-file - Finished :entry:default@GeneratePkgSdkInfo... after 2 ms 
+[2026-11-29T03:52:33.696] [DEBUG] debug-file - Module 'entry' target 'default' build option initialized
+[2026-11-29T03:52:33.895] [DEBUG] debug-file - Task 'entry:default@CreateModuleInfo' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:33.902] [DEBUG] debug-file - Task 'entry:default@MergeProfile' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:33.696] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-11-29T03:52:33.895] [DEBUG] debug-file - entry : default@CreateModuleInfo cost memory 0.04962158203125
+[2026-11-29T03:52:33.903] [DEBUG] debug-file - Change app api release type with 'Release'
+[2026-11-29T03:52:34.155] [DEBUG] debug-file - Link /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/libs/arm64-v8a/libc++_shared.so to /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/libs/default/arm64-v8a/libc++_shared.so successfully.
+[2026-11-29T03:52:33.696] [DEBUG] debug-file - Obtain build option for module 'entry' target 'default'in this build.
+[2026-11-29T03:52:33.895] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 249 ms 
+[2026-11-29T03:52:33.903] [DEBUG] debug-file - Change app compile API version with '26.0.0.105'
+[2026-11-29T03:52:33.707] [DEBUG] debug-file - Module entry task initialization takes 11 ms 
+[2026-11-29T03:52:33.896] [INFO] debug-file - Finished :entry:default@CreateModuleInfo... after 2 ms 
+[2026-11-29T03:52:33.903] [DEBUG] debug-file - Change app target API version with '50004016'
+[2026-11-29T03:52:33.707] [DEBUG] debug-file - Hap plugin register hook start...
+[2026-11-29T03:52:33.903] [DEBUG] debug-file - Change app minimum API version with '50004016'
+[2026-11-29T03:52:33.707] [DEBUG] debug-file - Hap plugin register hook end...
+[2026-11-29T03:52:33.903] [DEBUG] debug-file - Use cli appEnvironment
+[2026-11-29T03:52:33.707] [DEBUG] debug-file - Plugin build process completed
+[2026-11-29T03:52:33.905] [DEBUG] debug-file - The permissions of moduleJson5 is null.
+[2026-11-29T03:52:33.707] [DEBUG] debug-file - hvigorfile, begin to bind custom plugins...
+[2026-11-29T03:52:33.905] [DEBUG] debug-file - entry : default@MergeProfile cost memory 0.16217041015625
+[2026-11-29T03:52:33.707] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/hvigorfile.ts
+[2026-11-29T03:52:33.905] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 258 ms 
+[2026-11-29T03:52:33.707] [DEBUG] debug-file - hvigorfile, resolve finished /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/hvigorfile.ts
+[2026-11-29T03:52:34.156] [DEBUG] debug-file - Link /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/libs/arm64-v8a/libSDL3.so to /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/libs/default/arm64-v8a/libSDL3.so successfully.
+[2026-11-29T03:52:33.905] [INFO] debug-file - Finished :entry:default@MergeProfile... after 4 ms 
+[2026-11-29T03:52:34.156] [DEBUG] debug-file - entry : default@ProcessLibs cost memory -7.774688720703125
+[2026-11-29T03:52:34.158] [DEBUG] debug-file - Executing task :entry:default@CompileResource
+[2026-11-29T03:52:34.156] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 510 ms 
+[2026-11-29T03:52:34.161] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 338636800,
+  heapTotal: 165502976,
+  heapUsed: 133488656,
+  external: 3866986,
+  arrayBuffers: 58773
+} os memoryUsage :1.3143310546875
+[2026-11-29T03:52:34.160] [DEBUG] debug-file - Use tool [/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/toolchains/restool]
+ [
+  '/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/toolchains/restool',
+  '-l',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resConfig.json'
+]
+[2026-11-29T03:52:34.156] [INFO] debug-file - Finished :entry:default@ProcessLibs... after 59 ms 
+[2026-11-29T03:52:34.157] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@CompileResource
+[2026-11-29T03:52:34.174] [DEBUG] debug-file - Info: Pack: normal pack mode
+
+[2026-11-29T03:52:34.274] [DEBUG] debug-file - Info: hardware concurrency count is : 9
+Info: thread count is : 9
+
+[2026-11-29T03:52:34.274] [DEBUG] debug-file - Info: thread pool is started
+
+[2026-11-29T03:52:34.275] [DEBUG] debug-file - Info: GenericCompiler::CompileFiles
+
+[2026-11-29T03:52:34.279] [DEBUG] debug-file - Info: GenericCompiler::CompileFiles
+
+[2026-11-29T03:52:34.279] [DEBUG] debug-file - Warning: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/resources/base/media/app_icon.png' is defined repeatedly.
+Info: GenericCompiler::CompileFiles
+
+[2026-11-29T03:52:34.281] [DEBUG] debug-file - 11-29 03:52:34.281    51    51 I C01400/SvgDecodeUtils: SvgDecodeUtils::IsSvgFormat probe svg format, path:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/resources/base/media/app_icon.png.
+11-29 03:52:34.281    51    51 E C01400/ImageTranscoderUtils: DecodeToRGBA IN
+11-29 03:52:34.281    51    51 I C01400/SvgDecodeUtils: SvgDecodeUtils::IsSvgFormat probe svg format, path:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/resources/base/media/app_icon.png.
+
+[2026-11-29T03:52:34.281] [DEBUG] debug-file - 11-29 03:52:34.281    51    51 E C01400/ImageTranscoderUtils: ImageFilter IN /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/resources/base/media/app_icon.png
+
+[2026-11-29T03:52:34.282] [DEBUG] debug-file - 11-29 03:52:34.282    51    51 E C01400/ImageTranscoder: TranscodeSLR Only zoom-out is supported.
+
+[2026-11-29T03:52:34.283] [DEBUG] debug-file - Warning: ScaleImage failed, error message: INVALID_PARAMETERS, file path = /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/resources/base/media/app_icon.png
+Warning: The width or height of the png file referenced by the icon exceeds the limit (41 pixels)
+at /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/resources/base/media/app_icon.png
+Warning: The width or height of the png file referenced by the startWindowIcon exceeds the limit (144 pixels)
+at /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/resources/base/media/app_icon.png
+
+[2026-11-29T03:52:34.283] [DEBUG] debug-file - Info: restool resources compile success.
+
+[2026-11-29T03:52:34.284] [DEBUG] debug-file - Info: thread pool is stopped
+
+[2026-11-29T03:52:34.289] [DEBUG] debug-file - entry : default@CompileResource cost memory 0.8357467651367188
+[2026-11-29T03:52:34.289] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 642 ms 
+[2026-11-29T03:52:34.291] [DEBUG] debug-file - Executing task :entry:default@DoNativeStrip
+[2026-11-29T03:52:34.289] [INFO] debug-file - Finished :entry:default@CompileResource... after 131 ms 
+[2026-11-29T03:52:34.291] [DEBUG] debug-file - File: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/binxo/default' from 'doBinxoNativeLibs' is not exists, just ignore.
+[2026-11-29T03:52:34.291] [DEBUG] debug-file - Task 'entry:default@DoNativeStrip' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.293] [DEBUG] debug-file - default@DoNativeStrip work[0] is submitted.
+[2026-11-29T03:52:34.294] [DEBUG] debug-file - default@DoNativeStrip work[0] is pushed to ready queue.
+[2026-11-29T03:52:34.299] [DEBUG] debug-file - Executing task :entry:default@CompileArkTS
+[2026-11-29T03:52:34.319] [DEBUG] debug-file - Executing task :entry:default@BuildJS
+[2026-11-29T03:52:34.294] [DEBUG] debug-file - A work dispatched to worker[8] failed because unable to get work from ready queue.
+[2026-11-29T03:52:34.300] [DEBUG] debug-file - obfuscationOptions: undefined
+[2026-11-29T03:52:34.320] [DEBUG] debug-file - Task 'entry:default@BuildJS' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.294] [DEBUG] debug-file - Create  resident worker with id: 7.
+[2026-11-29T03:52:34.302] [DEBUG] debug-file - Task 'entry:default@CompileArkTS' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:34.321] [DEBUG] debug-file - entry : default@BuildJS cost memory 0.14443206787109375
+[2026-11-29T03:52:34.296] [DEBUG] debug-file - default@DoNativeStrip work[0] has been dispatched to worker[7].
+[2026-11-29T03:52:34.314] [DEBUG] debug-file - build config:
+[2026-11-29T03:52:34.321] [DEBUG] debug-file - runTaskFromQueue task cost before running: 2 s 674 ms 
+[2026-11-29T03:52:34.296] [DEBUG] debug-file - default@DoNativeStrip work[0] is dispatched.
+[2026-11-29T03:52:34.314] [DEBUG] debug-file - {
+  moduleType: 'entry',
+  perf: 0,
+  targetName: '.default',
+  packageManagerType: 'ohpm',
+  localPropertiesPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/local.properties',
+  isPreview: false,
+  isOhosTest: false,
+  isLocalTest: false,
+  buildMode: 'Debug',
+  hotReloadBuild: undefined,
+  watchMode: 'false',
+  aceProfilePath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources/base/profile',
+  etsLoaderPath: '/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/ets/build-tools/ets-loader',
+  modulePath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry',
+  testFrameworkPar: {
+    testMode: undefined,
+    coveragePathFilter: undefined,
+    coverageMode: undefined
+  },
+  needCoverageInsert: false,
+  debugLine: false,
+  projectTopDir: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt',
+  compileSdkVersion: 26,
+  compatibleSdkVersion: 16,
+  originCompatibleSdkVersion: '5.0.4(16)',
+  compatibleSdkVersionStage: undefined,
+  bundleName: 'o***y',
+  etsLoaderVersion: '26.0.0.105',
+  etsLoaderReleaseType: 'Release',
+  aotCompileMode: 'type',
+  apPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/modules.ap',
+  entryModuleName: 'entry',
+  entryModuleVersion: '0.1.0',
+  entryPackageName: 'entry',
+  allModuleNameHash: '1f5b412a10de24f3b720c6e5d1273412dc9ed6e5db060ab52b12438e2707aa87',
+  externalApiPaths: [
+    '/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/hms/ets'
+  ],
+  compilerTypes: [],
+  isCrossplatform: false,
+  hvigorPluginFile: undefined,
+  compilePluginPath: undefined,
+  buildGeneratedProfilePath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/profile/default',
+  bundleType: 'app',
+  arkTSVersion: undefined,
+  apiVersion: 26,
+  needCompleteSourcesMap: false,
+  isFaMode: false,
+  buildDir: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build',
+  buildCacheProjectDir: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt',
+  deviceTypes: [ 'phone', 'tablet' ],
+  pkgContextInfo: {
+    'libSDL3.so': {
+      packageName: 'libSDL3.so',
+      bundleName: '*****',
+      moduleName: '',
+      version: '',
+      entryPath: 'Index',
+      isSO: true,
+      dependencyAlias: ''
+    },
+    'libmain.so': {
+      packageName: 'libmain.so',
+      bundleName: '*****',
+      moduleName: '',
+      version: '',
+      entryPath: 'Index',
+      isSO: true,
+      dependencyAlias: ''
+    },
+    entry: {
+      packageName: 'entry',
+      bundleName: '*****',
+      moduleName: '',
+      version: '',
+      entryPath: 'src/main/',
+      isSO: false,
+      dependencyAlias: ''
+    },
+    'libc++_shared.so': {
+      packageName: 'libc++_shared.so',
+      bundleName: '*****',
+      moduleName: '',
+      version: '',
+      entryPath: '',
+      isSO: true,
+      dependencyAlias: ''
+    }
+  },
+  ohPackagePathMap: {},
+  dependencyAliasMap: {},
+  permission: { requestPermissions: [], definePermissions: undefined },
+  useGetCurrentBundleName: false,
+  projectArkOption: undefined,
+  sourceMapDir: undefined,
+  branchElimination: false,
+  transformLib: undefined,
+  tsImportSendable: false,
+  resolveConflictMode: true,
+  depName2RootPath: {},
+  depName2DepInfo: {},
+  depName2OhExports: {},
+  rootPathSet: [ '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt' ],
+  useNativeResolver: true,
+  shouldEmitJs: true,
+  useUnifiedAst: false,
+  useTscResolve: false,
+  singleFileEmit: false,
+  userProjectConfig: {
+    autoLazyImport: false,
+    allowEmptyBundleName: false,
+    reExportCheckMode: 'noCheck',
+    executionMode: 'memory',
+    usePathPlaceholder: false,
+    writeRollupCache: true,
+    isExpandImportEnabled: false,
+    expandImportExclude: '',
+    lazyImportExclude: '',
+    lazyImportInclude: '',
+    ignoreCrossplatformCheck: false,
+    isHarDeduplicateEnabled: false,
+    skipOhModulesLint: false,
+    enableStrictCheckOHModule: false,
+    disableSendableCheckRules: [],
+    useDeclarationFileSignature: false,
+    customizedOptions: undefined,
+    integratedHsp: false,
+    tsImportSoCheck: false,
+    isPreloadSoEnabled: false
+  },
+  executionMode: 'memory',
+  arkCompileCachePath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/cache/default/default@CompileArkTS/esmodule',
+  autoLazyFilter: undefined,
+  isHarDeduplicateEnabled: false,
+  intermediateHarDuplicateDirPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/har_duplicate/default',
+  autoLazyImport: false,
+  allowEmptyBundleName: false,
+  reExportCheckMode: 'noCheck',
+  usePathPlaceholder: false,
+  writeRollupCache: true,
+  isExpandImportEnabled: false,
+  expandImportExclude: '',
+  lazyImportExclude: '',
+  lazyImportInclude: '',
+  ignoreCrossplatformCheck: false,
+  skipOhModulesLint: false,
+  enableStrictCheckOHModule: false,
+  disableSendableCheckRules: [],
+  useDeclarationFileSignature: false,
+  customizedOptions: undefined,
+  integratedHsp: false,
+  tsImportSoCheck: false,
+  isPreloadSoEnabled: false,
+  strictMode: {
+    caseSensitiveCheck: true,
+    useNormalizedOHMUrl: true,
+    noExternalImportByPath: true
+  },
+  useNormalizedOHMUrl: true,
+  caseSensitiveCheck: false,
+  strictCheckerOnly: false,
+  aceModuleJsonPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/ark_module.json',
+  appResource: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/ResourceTable.txt',
+  rawFileResource: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources/rawfile',
+  resourceTableHash: '204e1d4c3eda1a7b299b766cd1bb1048b04b003e85f9c486cc5bbdada93b7616',
+  runtimeOS: 'HarmonyOS',
+  sdkInfo: 'false:26:26.0.0.105:Release',
+  aceModuleRoot: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/ets',
+  compileMode: 'esmodule',
+  aceSuperVisualPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/supervisual',
+  aceBuildJson: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/loader.json',
+  cachePath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/cache/default/default@CompileArkTS/esmodule/debug',
+  aceModuleBuild: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader_out/default/ets',
+  supportChunks: true,
+  declaredFilesPath: undefined,
+  shouldCollectDirectImportees: false,
+  isByteCodeHarOptimize: false,
+  expandImportPath: undefined,
+  resourceTableTs: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/r/default/ResourceTable.ts',
+  moduleMetaInfoFiles: [
+    {
+      filePath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/r/default/ResourceTable.ts',
+      ohmurl: '&entry/build/generated/r/ResourceTable&'
+    }
+  ],
+  pkgNameToPkgBriefInfo: {
+    entry: {
+      pkgRoot: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry',
+      originalSourceRoots: undefined,
+      sourceRoots: [Array],
+      pkgName: 'entry'
+    }
+  },
+  projectModel: {
+    '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main': {
+      moduleName: 'entry',
+      modulePkgPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry',
+      belongProjectPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt'
+    },
+    '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry': {
+      moduleName: 'entry',
+      modulePkgPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry',
+      belongProjectPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt'
+    },
+    '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt': {
+      moduleName: 'ScarletNX-Harmony-prebuilt',
+      modulePkgPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt',
+      belongProjectPath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt'
+    }
+  },
+  pkgJsonFileHash: '2f65eaddc9565cac4bc0963844ad10617a4fb9f8dcf2416c6335caf4a99d17c7',
+  allModulePaths: [
+    '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry'
+  ],
+  routerMap: {},
+  obfuscationOptions: undefined,
+  byteCodeHarToDependencyKeys: undefined,
+  compileBlockPkg: [],
+  mockParams: {
+    decorator: '@MockSetup',
+    packageName: '@ohos/hamock',
+    etsSourceRootPath: 'src/main/ets',
+    mockConfigPath: undefined,
+    mockConfigKey2ModuleInfo: {},
+    source2ModuleIdMap: {}
+  },
+  copyCodeResourceEnable: false,
+  copyCodeResourceExcludes: [],
+  copyCodeResourceIncludes: undefined,
+  uiTransformOptimization: false,
+  sdkPath: '/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk',
+  needPreloadSoFileSet: {},
+  preloadSoFilePath: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/preload/default/preload.json',
+  useSourceHash: false,
+  localModuleParamMap: {},
+  otherPaths: {
+    'entry/*': [ '../*', '../../../build/default/generated/profile/default/*' ]
+  },
+  collectImportersConfig: undefined
+}
+[2026-11-29T03:52:34.321] [INFO] debug-file - Finished :entry:default@BuildJS... after 2 ms 
+[2026-11-29T03:52:34.296] [DEBUG] debug-file - entry : default@DoNativeStrip cost memory 0.2661285400390625
+[2026-11-29T03:52:34.315] [DEBUG] debug-file - Compile arkts with external api path: /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/hms/ets
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - before submitting ArkTS compile task to worker pool, config.buildDir: /workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - default@CompileArkTS work[1] is submitted.
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - default@CompileArkTS work[1] is pushed to ready queue.
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - A work dispatched to worker[8] failed because unable to get work from ready queue.
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - A work dispatched to worker[7] failed because of worker busy.
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - A work dispatched to worker[6] failed because unable to get work from ready queue.
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - A work dispatched to worker[5] failed because unable to get work from ready queue.
+[2026-11-29T03:52:34.316] [DEBUG] debug-file - Create  resident worker with id: 4.
+[2026-11-29T03:52:34.317] [DEBUG] debug-file - default@CompileArkTS work[1] has been dispatched to worker[4].
+[2026-11-29T03:52:34.317] [DEBUG] debug-file - default@CompileArkTS work[1] is dispatched.
+[2026-11-29T03:52:34.318] [DEBUG] debug-file - entry : default@CompileArkTS cost memory 1.4323577880859375
+[2026-11-29T03:52:35.339] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 556871680,
+  heapTotal: 83841024,
+  heapUsed: 55206664,
+  external: 5009775,
+  arrayBuffers: 31375
+} os memoryUsage :1.5126838684082031
+[2026-11-29T03:52:35.354] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 557658112,
+  heapTotal: 83841024,
+  heapUsed: 55605096,
+  external: 5011863,
+  arrayBuffers: 31375
+} os memoryUsage :1.5126762390136719
+[2026-11-29T03:52:35.362] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 557658112,
+  heapTotal: 83841024,
+  heapUsed: 55727392,
+  external: 5011863,
+  arrayBuffers: 31375
+} os memoryUsage :1.514801025390625
+[2026-11-29T03:52:35.878] [DEBUG] debug-file - worker[7] has one work done.
+[2026-11-29T03:52:35.879] [DEBUG] debug-file - default@DoNativeStrip work[0] done.
+[2026-11-29T03:52:35.883] [DEBUG] debug-file - Executing task :entry:default@CacheNativeLibs
+[2026-11-29T03:52:35.880] [DEBUG] debug-file - A work dispatched to worker[7] failed because unable to get work from ready queue.
+[2026-11-29T03:52:35.884] [DEBUG] debug-file - File: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/binxo/default' from 'cacheBinxoNativeLibs' is not exists, just ignore.
+[2026-11-29T03:52:35.881] [INFO] debug-file - Finished :entry:default@DoNativeStrip... after 565 ms 
+[2026-11-29T03:52:35.884] [DEBUG] debug-file - Task 'entry:default@CacheNativeLibs' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:35.884] [DEBUG] debug-file - default@CacheNativeLibs work[2] is submitted.
+[2026-11-29T03:52:35.884] [DEBUG] debug-file - default@CacheNativeLibs work[2] is pushed to ready queue.
+[2026-11-29T03:52:35.884] [DEBUG] debug-file - A work dispatched to worker[8] failed because unable to get work from ready queue.
+[2026-11-29T03:52:35.885] [DEBUG] debug-file - default@CacheNativeLibs work[2] has been dispatched to worker[7].
+[2026-11-29T03:52:35.885] [DEBUG] debug-file - default@CacheNativeLibs work[2] is dispatched.
+[2026-11-29T03:52:35.885] [DEBUG] debug-file - entry : default@CacheNativeLibs cost memory 0.47650909423828125
+[2026-11-29T03:52:35.889] [DEBUG] debug-file - worker[7] has one work done.
+[2026-11-29T03:52:35.889] [DEBUG] debug-file - default@CacheNativeLibs work[2] done.
+[2026-11-29T03:52:35.889] [DEBUG] debug-file - A work dispatched to worker[7] failed because unable to get work from ready queue.
+[2026-11-29T03:52:35.889] [INFO] debug-file - Finished :entry:default@CacheNativeLibs... after 5 ms 
+[2026-11-29T03:52:40.926] [DEBUG] debug-file - Ark compile task finished.finished time is 4859990600669
+[2026-11-29T03:52:40.926] [DEBUG] debug-file - worker[4] has one work done.
+[2026-11-29T03:52:40.929] [DEBUG] debug-file - default@CompileArkTS work[1] done.
+[2026-11-29T03:52:40.949] [DEBUG] debug-file - Executing task :entry:default@PackageHap
+[2026-11-29T03:52:40.954] [DEBUG] debug-file - default@PackageHap work[3] is submitted.
+[2026-11-29T03:52:40.930] [DEBUG] debug-file - A work dispatched to worker[4] failed because unable to get work from ready queue.
+[2026-11-29T03:52:40.953] [DEBUG] debug-file - Use tool [/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/toolchains/lib/app_packing_tool.jar]
+ [
+  'java',
+  '-Dfile.encoding=utf-8',
+  '-jar',
+  '/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/toolchains/lib/app_packing_tool.jar',
+  '--mode',
+  'hap',
+  '--force',
+  'true',
+  '--lib-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/stripped_native_libs/default',
+  '--json-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/package/default/module.json',
+  '--resources-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources',
+  '--index-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources.index',
+  '--pack-info-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/pack.info',
+  '--out-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/entry-default-unsigned.hap',
+  '--ets-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader_out/default/ets',
+  '--pkg-context-path',
+  '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json'
+]
+[2026-11-29T03:52:40.955] [DEBUG] debug-file - default@PackageHap work[3] is pushed to ready queue.
+[2026-11-29T03:52:40.932] [INFO] debug-file - Finished :entry:default@CompileArkTS... after 4 s 422 ms 
+[2026-11-29T03:52:40.955] [DEBUG] debug-file - A work dispatched to worker[8] failed because unable to get work from ready queue.
+[2026-11-29T03:52:40.936] [DEBUG] debug-file - Executing task :entry:default@GeneratePkgModuleJson
+[2026-11-29T03:52:40.955] [DEBUG] debug-file - default@PackageHap work[3] has been dispatched to worker[7].
+[2026-11-29T03:52:40.936] [DEBUG] debug-file - File: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/preload/default/preload.json' from 'preloadSoJsonPath' is not exists, just ignore.
+[2026-11-29T03:52:40.955] [DEBUG] debug-file - default@PackageHap work[3] is dispatched.
+[2026-11-29T03:52:40.936] [DEBUG] debug-file - Error occurs while handling @Input 'shouldDeduplicateHar': The "data" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined
+[2026-11-29T03:52:40.956] [DEBUG] debug-file - entry : default@PackageHap cost memory 0.3560943603515625
+[2026-11-29T03:52:40.936] [DEBUG] debug-file - Task 'entry:default@GeneratePkgModuleJson' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:40.940] [DEBUG] debug-file - entry : default@GeneratePkgModuleJson cost memory 0.120208740234375
+[2026-11-29T03:52:40.940] [DEBUG] debug-file - runTaskFromQueue task cost before running: 9 s 293 ms 
+[2026-11-29T03:52:40.940] [INFO] debug-file - Finished :entry:default@GeneratePkgModuleJson... after 4 ms 
+[2026-11-29T03:52:40.942] [DEBUG] debug-file - Executing task :entry:default@ProcessCompiledResources
+[2026-11-29T03:52:40.943] [DEBUG] debug-file - File: '/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/preload/default/preload.json' from 'preloadSoJsonPath' is not exists, just ignore.
+[2026-11-29T03:52:40.943] [DEBUG] debug-file - Task 'entry:default@ProcessCompiledResources' cost while wrapping incremental declarations: 1 ms 
+[2026-11-29T03:52:40.944] [DEBUG] debug-file - entry : default@ProcessCompiledResources cost memory 0.0457916259765625
+[2026-11-29T03:52:40.944] [DEBUG] debug-file - runTaskFromQueue task cost before running: 9 s 297 ms 
+[2026-11-29T03:52:40.944] [INFO] debug-file - Finished :entry:default@ProcessCompiledResources... after 2 ms 
+[2026-11-29T03:52:40.959] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 899063808,
+  heapTotal: 83841024,
+  heapUsed: 56630488,
+  external: 5011863,
+  arrayBuffers: 31375
+} os memoryUsage :1.9411048889160156
+[2026-11-29T03:52:41.764] [DEBUG] debug-file - worker[7] has one work done.
+[2026-11-29T03:52:41.764] [DEBUG] debug-file - default@PackageHap work[3] done.
+[2026-11-29T03:52:41.785] [DEBUG] debug-file - Executing task :entry:default@SignHap
+[2026-11-29T03:52:41.770] [DEBUG] debug-file - Executing task :entry:default@PackingCheck
+[2026-11-29T03:52:41.792] [DEBUG] debug-file - Executing task :entry:default@CollectDebugSymbol
+[2026-11-29T03:52:41.764] [DEBUG] debug-file - A work dispatched to worker[7] failed because unable to get work from ready queue.
+[2026-11-29T03:52:41.786] [WARN] debug-file - No signingConfig found for product default
+[2026-11-29T03:52:41.793] [DEBUG] debug-file - entry : default@CollectDebugSymbol cost memory 0.08911895751953125
+[2026-11-29T03:52:41.781] [DEBUG] debug-file - entry : default@PackingCheck cost memory 0.9372406005859375
+[2026-11-29T03:52:41.765] [INFO] debug-file - Finished :entry:default@PackageHap... after 813 ms 
+[2026-11-29T03:52:41.789] [DEBUG] debug-file - entry : default@SignHap cost memory 0.05499267578125
+[2026-11-29T03:52:41.793] [DEBUG] debug-file - runTaskFromQueue task cost before running: 10 s 146 ms 
+[2026-11-29T03:52:41.781] [DEBUG] debug-file - runTaskFromQueue task cost before running: 10 s 135 ms 
+[2026-11-29T03:52:41.789] [DEBUG] debug-file - runTaskFromQueue task cost before running: 10 s 142 ms 
+[2026-11-29T03:52:41.793] [INFO] debug-file - Finished :entry:default@CollectDebugSymbol... after 2 ms 
+[2026-11-29T03:52:41.782] [INFO] debug-file - Finished :entry:default@PackingCheck... after 12 ms 
+[2026-11-29T03:52:41.789] [INFO] debug-file - Finished :entry:default@SignHap... after 5 ms 
+[2026-11-29T03:52:41.795] [DEBUG] debug-file - Executing task :entry:assembleHap
+[2026-11-29T03:52:41.795] [DEBUG] debug-file - entry : assembleHap cost memory 0.01141357421875
+[2026-11-29T03:52:41.795] [DEBUG] debug-file - runTaskFromQueue task cost before running: 10 s 148 ms 
+[2026-11-29T03:52:41.795] [INFO] debug-file - Finished :entry:assembleHap... after 1 ms 
+[2026-11-29T03:52:41.801] [INFO] debug-file - BUILD SUCCESSFUL in 10 s 154 ms 
+[2026-11-29T03:52:41.805] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/app.json5 cache by regenerate.
+[2026-11-29T03:52:41.806] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/module.json5 cache by regenerate.
+[2026-11-29T03:52:41.806] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/build-profile.json5 cache by regenerate.
+[2026-11-29T03:52:41.806] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build-profile.json5 cache by regenerate.
+[2026-11-29T03:52:41.806] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/resources/base/profile/main_pages.json cache by regenerate.
+[2026-11-29T03:52:41.806] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/hvigor/hvigor-config.json5 cache by regenerate.
+[2026-11-29T03:52:41.806] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/oh-package.json5 cache by regenerate.
+[2026-11-29T03:52:41.806] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/oh-package.json5 cache by regenerate.
+[2026-11-29T03:52:41.807] [DEBUG] debug-file - Incremental task entry:default@PreBuild post-execution cost:2 ms .
+[2026-11-29T03:52:41.807] [DEBUG] debug-file - Update task entry:default@CreateModuleInfo output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/profile/default/ModuleInfo.ts cache.
+[2026-11-29T03:52:41.807] [DEBUG] debug-file - Incremental task entry:default@CreateModuleInfo post-execution cost:1 ms .
+[2026-11-29T03:52:41.807] [DEBUG] debug-file - Update task entry:default@GenerateMetadata input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/module.json5 cache by regenerate.
+[2026-11-29T03:52:41.807] [DEBUG] debug-file - Update task entry:default@GenerateMetadata output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/hap_metadata/default/output_metadata.json cache.
+[2026-11-29T03:52:41.807] [DEBUG] debug-file - Incremental task entry:default@GenerateMetadata post-execution cost:1 ms .
+[2026-11-29T03:52:41.807] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/app.json5 cache by regenerate.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/build-profile.json5 cache by regenerate.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/module.json5 cache by regenerate.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@MergeProfile output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/merge_profile/default/module.json cache.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Incremental task entry:default@MergeProfile post-execution cost:1 ms .
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@CreateBuildProfile input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/app.json5 cache by regenerate.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@CreateBuildProfile input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/build-profile.json5 cache by regenerate.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@CreateBuildProfile output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/profile/default/BuildProfile.ets cache.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Incremental task entry:default@CreateBuildProfile post-execution cost:1 ms .
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@GeneratePkgContextInfo output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Incremental task entry:default@GeneratePkgContextInfo post-execution cost:1 ms .
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@GeneratePkgSdkInfo output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgSdkInfo.json cache.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Incremental task entry:default@GeneratePkgSdkInfo post-execution cost:1 ms .
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Update task entry:default@ProcessIntegratedHsp output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/build/cache/default/integrated_hsp/integratedHspCache.json cache.
+[2026-11-29T03:52:41.808] [DEBUG] debug-file - Incremental task entry:default@ProcessIntegratedHsp post-execution cost:1 ms .
+[2026-11-29T03:52:41.809] [DEBUG] debug-file - Update task entry:default@MakePackInfo input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/app.json5 cache by regenerate.
+[2026-11-29T03:52:41.809] [DEBUG] debug-file - Update task entry:default@MakePackInfo input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/module.json5 cache by regenerate.
+[2026-11-29T03:52:41.809] [DEBUG] debug-file - Update task entry:default@MakePackInfo input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/build-profile.json5 cache by regenerate.
+[2026-11-29T03:52:41.809] [DEBUG] debug-file - Update task entry:default@MakePackInfo output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/pack.info cache.
+[2026-11-29T03:52:41.809] [DEBUG] debug-file - Incremental task entry:default@MakePackInfo post-execution cost:1 ms .
+[2026-11-29T03:52:41.809] [DEBUG] debug-file - Update task entry:default@SyscapTransform input file:/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/toolchains/syscap_tool cache by regenerate.
+[2026-11-29T03:52:41.809] [DEBUG] debug-file - Update task entry:default@SyscapTransform input file:/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/ets/api/device-define cache by regenerate.
+[2026-11-29T03:52:41.810] [DEBUG] debug-file - Update task entry:default@SyscapTransform output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/syscap/default/rpcid.sc cache.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Incremental task entry:default@SyscapTransform post-execution cost:2 ms .
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessProfile input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/merge_profile/default/module.json cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessProfile output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/process_profile/default/module.json cache.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Incremental task entry:default@ProcessProfile post-execution cost:1 ms .
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/oh-package.json5 cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/oh-package.json5 cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/module.json5 cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/router_map/default/temp-router-map.json cache.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/router_map/default/loader-router-map.json cache.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Incremental task entry:default@ProcessRouterMap post-execution cost:1 ms .
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessShareConfig input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/oh-package.json5 cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessShareConfig input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/oh-package.json5 cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessShareConfig input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/module.json5 cache by regenerate.
+[2026-11-29T03:52:41.811] [DEBUG] debug-file - Update task entry:default@ProcessShareConfig input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache by regenerate.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@ProcessShareConfig output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/share_config/default/temp-share-config.json cache.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Incremental task entry:default@ProcessShareConfig post-execution cost:1 ms .
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@ProcessStartupConfig input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache by regenerate.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@ProcessStartupConfig output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/startup/default/startup_config.json cache.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Incremental task entry:default@ProcessStartupConfig post-execution cost:1 ms .
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@ProcessResource output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resConfig.json cache.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@ProcessResource output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/opt-compression.json cache.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Incremental task entry:default@ProcessResource post-execution cost:1 ms .
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@GenerateLoaderJson input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache by regenerate.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@GenerateLoaderJson input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/router_map/default/temp-router-map.json cache by regenerate.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Update task entry:default@GenerateLoaderJson output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/loader.json cache.
+[2026-11-29T03:52:41.812] [DEBUG] debug-file - Incremental task entry:default@GenerateLoaderJson post-execution cost:1 ms .
+[2026-11-29T03:52:41.813] [DEBUG] debug-file - Update task entry:default@ProcessLibs input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/libs cache by regenerate.
+[2026-11-29T03:52:41.813] [DEBUG] debug-file - Update task entry:default@ProcessLibs input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/build-profile.json5 cache by regenerate.
+[2026-11-29T03:52:41.813] [DEBUG] debug-file - Update task entry:default@ProcessLibs input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build-profile.json5 cache by regenerate.
+[2026-11-29T03:52:41.813] [DEBUG] debug-file - Update task entry:default@ProcessLibs output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/libs/default cache.
+[2026-11-29T03:52:41.813] [DEBUG] debug-file - Incremental task entry:default@ProcessLibs post-execution cost:1 ms .
+[2026-11-29T03:52:41.814] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/resources cache by regenerate.
+[2026-11-29T03:52:41.815] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/AppScope/resources cache by regenerate.
+[2026-11-29T03:52:41.815] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/process_profile/default/module.json cache by regenerate.
+[2026-11-29T03:52:41.816] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resConfig.json cache by regenerate.
+[2026-11-29T03:52:41.816] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default cache.
+[2026-11-29T03:52:41.818] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/r/default/ResourceTable.h cache.
+[2026-11-29T03:52:41.819] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/r/default/ResourceTable.ts cache.
+[2026-11-29T03:52:41.819] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/r/default cache.
+[2026-11-29T03:52:41.819] [DEBUG] debug-file - Incremental task entry:default@CompileResource post-execution cost:6 ms .
+[2026-11-29T03:52:41.819] [DEBUG] debug-file - Update task entry:default@DoNativeStrip input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/libs/default cache by regenerate.
+[2026-11-29T03:52:41.819] [DEBUG] debug-file - Update task entry:default@DoNativeStrip output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/stripped_native_libs/default cache.
+[2026-11-29T03:52:41.819] [DEBUG] debug-file - Incremental task entry:default@DoNativeStrip post-execution cost:1 ms .
+[2026-11-29T03:52:41.820] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default cache by regenerate.
+[2026-11-29T03:52:41.820] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources/rawfile cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/ResourceTable.txt cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/ark_module.json cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources/base/profile cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/ets cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/profile/default/BuildProfile.ets cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/src/main/cpp/types cache by regenerate.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Update task entry:default@CompileArkTS output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader_out/default/ets cache.
+[2026-11-29T03:52:41.823] [DEBUG] debug-file - Incremental task entry:default@CompileArkTS post-execution cost:5 ms .
+[2026-11-29T03:52:41.824] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default cache by regenerate.
+[2026-11-29T03:52:41.824] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources/rawfile cache by regenerate.
+[2026-11-29T03:52:41.825] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/ResourceTable.txt cache by regenerate.
+[2026-11-29T03:52:41.825] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/ark_module.json cache by regenerate.
+[2026-11-29T03:52:41.825] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources/base/profile cache by regenerate.
+[2026-11-29T03:52:41.825] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache by regenerate.
+[2026-11-29T03:52:41.825] [DEBUG] debug-file - Update task entry:default@BuildJS output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader_out/default/js cache.
+[2026-11-29T03:52:41.825] [DEBUG] debug-file - Incremental task entry:default@BuildJS post-execution cost:2 ms .
+[2026-11-29T03:52:41.825] [DEBUG] debug-file - Update task entry:default@CacheNativeLibs input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/stripped_native_libs/default cache by regenerate.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@CacheNativeLibs input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/libs/default cache by regenerate.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@CacheNativeLibs output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/patch/default/base_native_libs.json cache.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@CacheNativeLibs output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/patch/default/binxo_native_libs.json cache.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Incremental task entry:default@CacheNativeLibs post-execution cost:1 ms .
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@GeneratePkgModuleJson input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/module.json cache by regenerate.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@GeneratePkgModuleJson output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/package/default/module.json cache.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Incremental task entry:default@GeneratePkgModuleJson post-execution cost:1 ms .
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Incremental task entry:default@ProcessCompiledResources post-execution cost:1 ms .
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/pack.info cache by regenerate.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/stripped_native_libs/default cache by regenerate.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/module.json cache by regenerate.
+[2026-11-29T03:52:41.826] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources cache by regenerate.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/res/default/resources.index cache by regenerate.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader_out/default/ets cache by regenerate.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache by regenerate.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/package/default/module.json cache by regenerate.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader_out/default/ets/sourceMaps.map cache by regenerate.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/generated/profile/default/BuildProfile.ets cache by regenerate.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/entry-default-unsigned.hap cache.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/source_map/default/sourceMaps.map cache.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@PackageHap output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/mapping/sourceMaps.map cache.
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Incremental task entry:default@PackageHap post-execution cost:3 ms .
+[2026-11-29T03:52:41.828] [DEBUG] debug-file - Update task entry:default@SignHap input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/entry-default-unsigned.hap cache by regenerate.
+[2026-11-29T03:52:41.829] [DEBUG] debug-file - Update task entry:default@SignHap output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/entry-default-signed.hap cache.
+[2026-11-29T03:52:41.829] [DEBUG] debug-file - Incremental task entry:default@SignHap post-execution cost:1 ms .
+[2026-11-29T03:52:41.829] [DEBUG] debug-file - Update task entry:default@CollectDebugSymbol input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/loader_out/default/ets/sourceMaps.map cache by regenerate.
+[2026-11-29T03:52:41.829] [DEBUG] debug-file - Update task entry:default@CollectDebugSymbol input file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/intermediates/libs/default cache by regenerate.
+[2026-11-29T03:52:41.829] [DEBUG] debug-file - Update task entry:default@CollectDebugSymbol output file:/workspace/scratch/2bcebaed64a4/ScarletNX-Harmony-prebuilt/entry/build/default/outputs/default/symbol cache.
+[2026-11-29T03:52:41.829] [DEBUG] debug-file - Incremental task entry:default@CollectDebugSymbol post-execution cost:1 ms .
+[2026-11-29T03:52:41.845] [DEBUG] debug-file - Current worker pool is stopped or closed.
+[2026-11-29T03:52:41.845] [DEBUG] debug-file - Clear worker 0.
+[2026-11-29T03:52:41.846] [DEBUG] debug-file - Clear worker 1.
+[2026-11-29T03:52:41.846] [DEBUG] debug-file - Clear worker 4.
+[2026-11-29T03:52:41.846] [DEBUG] debug-file - Clear worker 7.
+[2026-11-29T03:52:41.847] [DEBUG] debug-file - hvigor build process will be closed.
+[2026-11-29T03:52:41.852] [DEBUG] debug-file - worker[1] exits with exit code 1.
+[2026-11-29T03:52:41.852] [DEBUG] debug-file - Worker 1 has been cleared.
+[2026-11-29T03:52:41.852] [DEBUG] debug-file - Current idle worker size: 0.
+[2026-11-29T03:52:41.852] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-11-29T03:52:41.861] [DEBUG] debug-file - Current worker pool is terminated.
+[2026-11-29T03:52:41.864] [DEBUG] debug-file - worker[0] exits with exit code 1.
+[2026-11-29T03:52:41.864] [DEBUG] debug-file - Worker 0 has been cleared.
+[2026-11-29T03:52:41.864] [DEBUG] debug-file - Current idle worker size: 0.
+[2026-11-29T03:52:41.864] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-11-29T03:52:41.864] [DEBUG] debug-file - Current worker pool is terminated.
+[2026-11-29T03:52:41.873] [DEBUG] debug-file - worker[7] exits with exit code 1.
+[2026-11-29T03:52:41.873] [DEBUG] debug-file - Worker 7 has been cleared.
+[2026-11-29T03:52:41.873] [DEBUG] debug-file - Current idle worker size: 0.
+[2026-11-29T03:52:41.873] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-11-29T03:52:41.873] [DEBUG] debug-file - Current worker pool is terminated.
+[2026-11-29T03:52:41.874] [DEBUG] debug-file - worker[4] exits with exit code 1.
+[2026-11-29T03:52:41.874] [DEBUG] debug-file - Worker 4 has been cleared.
+[2026-11-29T03:52:41.874] [DEBUG] debug-file - Current idle worker size: 0.
+[2026-11-29T03:52:41.874] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-11-29T03:52:41.874] [DEBUG] debug-file - Current worker pool is terminated.

@@ -1,0 +1,12 @@
+HarmonyOS code publish ABI: siginfo_size=128, pid_offset=16, uid_offset=20, value_offset=24; zero sender requires local process and full epoch/slot/thread synchronization
+HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000
+HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000
+HarmonyOS code memory: probe backend=anonymous-wx, page=4096, file_backed=0
+HarmonyOS code probe: stage=reserved, address=0x7f9b97e7c000, bytes=4096, prot=0
+HarmonyOS code probe: stage=writable, address=0x7f9b97e7c000, bytes=4096, prot=0x3
+HarmonyOS code memory map: operation=observe, snapshot=probe.before-seal, status=matched, range=0x7f9b97e7c000-0x7f9b97e7d000, permissions=rw-p, covers_request=1, read_bytes=5819, errno=0
+HarmonyOS code probe: stage=sealed, address=0x7f9b97e7c000, bytes=4096, prot=0x5
+HarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete, proc_pid=20, syscall_pid=20, proc_self_tid=20, syscall_self_tid=20, namespace_index=0, namespace_levels=1, task_count=1, queue_ok=0, handler_zero_sender_seen=0
+HarmonyOS code probe: stage=published, code_bytes=6
+HarmonyOS code probe: stage=executed, expected=42, returned=42, result=matched
+PASS: probe_file_execute_denied: 7 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution

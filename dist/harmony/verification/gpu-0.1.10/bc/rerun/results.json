@@ -1,0 +1,483 @@
+[
+  {
+    "name": "compiler-version",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-settingsgen",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=c23",
+      "-O1",
+      "tools/settingsgen/settingsgen.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/settingsgen-tool"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "settingsgen",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/settingsgen-tool",
+      "--out",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/settingsgen",
+      "--bans",
+      "src/common/gpu/vk/extension_bans.txt",
+      "--hooks",
+      "src/nx/nn/hooks.hook",
+      "src/nx/runtime/settings.txt"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-vk-block-formats",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-missing-field-initializers",
+      "-Isrc",
+      "-I/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/settingsgen",
+      "-I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0",
+      "-I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include",
+      "tests/vk_block_formats.c",
+      "src/nx/gpu/vk/format.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0/volk.c",
+      "-ldl",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/vk-block-formats"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "vk-block-formats",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/vk-block-formats"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-vk-block-formats-ohos",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-missing-field-initializers",
+      "-Isrc",
+      "-I/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/settingsgen",
+      "-I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0",
+      "-I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include",
+      "-D__OHOS__=1",
+      "tests/vk_block_formats.c",
+      "src/nx/gpu/vk/format.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0/volk.c",
+      "-ldl",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/vk-block-formats-ohos"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "vk-block-formats-ohos",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/vk-block-formats-ohos"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-bc-progress",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "tests/bc_progress.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bc-progress"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "bc-progress",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bc-progress"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-bc-report-throttle",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bc-report-throttle-production.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bc-report-throttle"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "bc-report-throttle",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bc-report-throttle"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-ref-etc2",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O2",
+      "-g",
+      "-Isrc",
+      "-Itests",
+      "-c",
+      "tests/support/etc2.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/etc2.o"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-ref-bcn",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O2",
+      "-g",
+      "-Isrc",
+      "-Itests",
+      "-c",
+      "tests/support/bcn.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn.o"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-ref-half",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O2",
+      "-g",
+      "-Isrc",
+      "-Itests",
+      "-c",
+      "tests/support/half.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/half.o"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-texconv-glsl",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "--driver-mode=g++",
+      "-std=c++23",
+      "-O2",
+      "-g",
+      "-Isrc",
+      "-Itests/glsl",
+      "tests/glsl/texconv_glsl.cpp",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/etc2.o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn.o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/half.o",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-glsl"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "texconv-glsl",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-glsl"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-bcn-decode",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O2",
+      "-g",
+      "-Isrc",
+      "-Itests",
+      "tests/bcn_decode.c",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn.o",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn-decode"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "bcn-decode",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn-decode"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-bcn-etc2-glsl",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "--driver-mode=g++",
+      "-std=c++23",
+      "-O2",
+      "-g",
+      "-Isrc",
+      "-Itests/glsl",
+      "tests/glsl/bcn_etc2_glsl.cpp",
+      "tests/glsl/bcn_etc2_cpu.cpp",
+      "tests/glsl/bc7_cpu.cpp",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/etc2.o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn.o",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn-etc2-glsl"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "bcn-etc2-glsl",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/bcn-etc2-glsl"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "build-tex-upload-rows",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-missing-field-initializers",
+      "-Isrc",
+      "-I/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/settingsgen",
+      "-I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0",
+      "-I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wl,--gc-sections",
+      "tests/tex_upload_rows.c",
+      "tests/tracy_stubs.c",
+      "src/nx/gpu/texture/blocklinear.c",
+      "src/common/platform/time.c",
+      "src/common/utilities/base.c",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/settingsgen/settings.c",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/tex-upload-rows"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "tex-upload-rows",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/tex-upload-rows"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "spirv-val-version",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "glsl-texconv-plain",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/glslang-tools-linux-x86_64/16.6.0/bin/glslangValidator",
+      "-V",
+      "--target-env",
+      "vulkan1.3",
+      "-S",
+      "comp",
+      "-Isrc/nx/gpu/texture",
+      "src/nx/gpu/texture/texconv.comp",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-plain.spv"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "validate-texconv-plain",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+      "--target-env",
+      "vulkan1.3",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-plain.spv"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "glsl-texconv-etc2",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/glslang-tools-linux-x86_64/16.6.0/bin/glslangValidator",
+      "-V",
+      "--target-env",
+      "vulkan1.3",
+      "-S",
+      "comp",
+      "-Isrc/nx/gpu/texture",
+      "-DSNX_TC_ETC2=1",
+      "src/nx/gpu/texture/texconv.comp",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-etc2.spv"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "validate-texconv-etc2",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+      "--target-env",
+      "vulkan1.3",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-etc2.spv"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "glsl-texconv-etc2-dot",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/glslang-tools-linux-x86_64/16.6.0/bin/glslangValidator",
+      "-V",
+      "--target-env",
+      "vulkan1.3",
+      "-S",
+      "comp",
+      "-Isrc/nx/gpu/texture",
+      "-DSNX_TC_ETC2=1",
+      "-DSNX_BC7_DOT=1",
+      "src/nx/gpu/texture/texconv.comp",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-etc2-dot.spv"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  },
+  {
+    "name": "validate-texconv-etc2-dot",
+    "argv": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+      "--target-env",
+      "vulkan1.3",
+      "/workspace/scratch/2bcebaed64a4/verification010/bc/rerun/texconv-etc2-dot.spv"
+    ],
+    "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "passed": true
+  }
+]

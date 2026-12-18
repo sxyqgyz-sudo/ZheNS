@@ -1,0 +1,12 @@
+[
+  {
+    "command": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 -std=gnu23 -O1 -g -Isrc -I.cache/cpm/libdeflate/v1.26 -ffunction-sections -fdata-sections -Wall -Wextra -Werror tests/harmony_file_io.c src/common/utilities/base.c src/common/utilities/common.c src/common/platform/file_replace.c -Wl,--gc-sections -Wl,--wrap=fopen,--wrap=fread,--wrap=ferror,--wrap=fwrite,--wrap=fflush,--wrap=fsync,--wrap=fclose,--wrap=rename,--wrap=link,--wrap=linkat,--wrap=chmod -o /workspace/scratch/2bcebaed64a4/verification/linkat-fix/harmony-file-io-test",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "/workspace/scratch/2bcebaed64a4/verification/linkat-fix/harmony-file-io-test",
+    "exit_code": 0,
+    "output": "harmony_file_io: 102 checks passed; fault injection, prior-data preservation, same-file/range and >4 GiB offsets\n"
+  }
+]

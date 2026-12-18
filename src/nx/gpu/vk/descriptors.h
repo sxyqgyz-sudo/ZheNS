@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Copyright 2026 the ScarletNX contributors */
+#ifndef SNX_VK_DESCRIPTORS_H
+#define SNX_VK_DESCRIPTORS_H
+#include "nx/gpu/vk/vk.h"
+/* Graphics descriptor buffers. Compute keeps its independently retired descriptor pools. */
+void vk_descriptors_layout(VkDescriptorSetLayout layout, const VkDescriptorSetLayoutBinding* bindings, u32 count);
+/* cb_addr: the constant buffer slots that heaps take by address (vk_cb_addr_mask); descriptor buffers write them all */
+VkDescriptorSet vk_descriptors_write(VkDescriptorSetLayout layout, u32 count, const VkWriteDescriptorSet* writes,
+                                     u32 cb_addr);
+/* ndyn dynamic offsets dyn of the sets' dynamic constant buffers (cb_dynamic.h), in the order of set and binding: only
+   with descriptor sets, 0 otherwise */
+void vk_descriptors_bind(VkCommandBuffer cb, VkPipelineLayout layout, u32 first, u32 count, const VkDescriptorSet* sets,
+                         u32 ndyn, const u32* dyn);
+/* Heap bindings invalidate legacy descriptor state across both pipeline bind points. */
+void vk_descriptors_invalidate(void);
+void vk_descriptors_reset(u32 slot);
+/* whether the device has the memory the frames' descriptor tables live in (host-visible, coherent and cached) */
+int vk_descriptors_memory(VkPhysicalDevice phys);
+/* whether the frame slot's descriptor memory holds the tables of one more draw: else vk_frame_check moves on to the
+   next frame before the draw's setup starts, which must not submit */
+int vk_descriptors_room(u32 slot);
+void vk_descriptors_stats(void);
+typedef struct {
+    u64 tables, full_layout_bytes, arena_bytes, payload_bytes;
+    u64 buffer_requests, buffer_driver_calls, buffer_hits, buffer_evictions;
+    u64 image_requests, image_driver_calls, image_hits, image_evictions, image_replicas;
+    u64 address_queries, frame_advances, peak_used_bytes, arena_allocated_bytes, cache_allocated_bytes;
+} VkDescriptorStats;
+/* Monotonic counters; allocated bytes and peak use are gauges. Log reporting does not reset these counters. */
+void vk_descriptors_get_stats(VkDescriptorStats* stats);
+VkResult vk_buffer_create(const VkBufferCreateInfo* info, const DevMemWant* allocation, VkBuffer* buffer,
+                          DevMem* memory, DevMemInfo* details);
+void rec_CmdBindDescriptorBuffersEXT(VkCommandBuffer cb, VkDeviceAddress address);
+void rec_CmdSetDescriptorBufferOffsetsEXT(VkCommandBuffer cb, VkPipelineLayout layout, u32 first, u32 count,
+                                         const VkDeviceSize* offsets);
+/* the same at another bind point, a compute pipeline's (vk_descriptors_bind_compute) */
+void rec_CmdSetDescriptorBufferOffsetsBP(VkCommandBuffer cb, VkPipelineBindPoint bp, VkPipelineLayout layout, u32 first,
+                                         u32 count, const VkDeviceSize* offsets);
+/* a compute dispatch's set, at the compute bind point: descriptor sets, or descriptor buffers where the renderer
+   uses them (descriptor heaps have no compute path) */
+void vk_descriptors_bind_compute(VkCommandBuffer cb, VkPipelineLayout layout, u32 first, VkDescriptorSet set);
+#endif

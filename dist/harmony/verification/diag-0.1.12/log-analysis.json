@@ -1,0 +1,79 @@
+{
+  "input_name": "ScarletNX-20261203T000139.txt?source=broker",
+  "bytes": 4982601,
+  "lines": 63480,
+  "sha256": "bd70ee16fe9305aa8aabad828b88f542b9cf7f570d1637a4710976394d3d2588",
+  "current": {
+    "version": "0.1.11-reconv",
+    "commit": "a49bbc0",
+    "pid": 12229,
+    "failed_operation": "seal.mprotect",
+    "errno": 22,
+    "errno_text": "Invalid argument",
+    "address": "0x5b13ba7000",
+    "bytes": 4096,
+    "page_bytes": 4096,
+    "prot": "0x5",
+    "aligned": true,
+    "preflight_ms": 2.488,
+    "counts": {
+      "preflight.begin": 1,
+      "preflight.failed": 1,
+      "preflight.complete": 0,
+      "runtime.enter": 0,
+      "seal.mprotect": 2,
+      "errno=22": 2
+    },
+    "runtime_entered": false
+  },
+  "previous": {
+    "version": "0.1.10-gpu",
+    "commit": "c047290",
+    "pid": 56661,
+    "preflight_ms": 10.698,
+    "preflight_passed": true,
+    "historical_gpu_crash": true
+  },
+  "unchanged_sources": [
+    {
+      "path": "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+      "c047290_sha256": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+      "a49bbc0_sha256": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+      "identical": true
+    },
+    {
+      "path": "src/common/cpu/recompiler/loader/code_publish_ohos.c",
+      "c047290_sha256": "66a7fee773d2865f0add40f16e9a3b3ad89b08af8b86abf5bd3de4535221ab85",
+      "a49bbc0_sha256": "66a7fee773d2865f0add40f16e9a3b3ad89b08af8b86abf5bd3de4535221ab85",
+      "identical": true
+    },
+    {
+      "path": "src/common/cpu/recompiler/loader/code_loader.c",
+      "c047290_sha256": "b157a141ebfb191203b949bf7267e84be632d9c9663ff79913903d596bea8697",
+      "a49bbc0_sha256": "b157a141ebfb191203b949bf7267e84be632d9c9663ff79913903d596bea8697",
+      "identical": true
+    },
+    {
+      "path": "src/gui/harmony_launch.c",
+      "c047290_sha256": "112e0353792d3b24d44daa465ac48d38e89a590c3ec419f69463f21645a04d67",
+      "a49bbc0_sha256": "112e0353792d3b24d44daa465ac48d38e89a590c3ec419f69463f21645a04d67",
+      "identical": true
+    },
+    {
+      "path": "dist/harmony/entry/src/main/module.json5",
+      "c047290_sha256": "11203a200a22417d75e322a8b0db80a0994ddaf20d0af3cffa13bafd8e484fac",
+      "a49bbc0_sha256": "11203a200a22417d75e322a8b0db80a0994ddaf20d0af3cffa13bafd8e484fac",
+      "identical": true
+    }
+  ],
+  "user_reported": {
+    "same_sideload_tool_and_signing_config": true,
+    "overlay_install": true,
+    "secure_shield_enabled": false
+  },
+  "not_established": [
+    "Reason for EINVAL",
+    "Installed kernel ACL state",
+    "GPU reconvergence workaround result"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Private storage/environment initialization; host synthetic tests and OHOS SDK 26 link, not phone execution",
+  "sdk_command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/ohos-clang",
+    "--target=aarch64-linux-ohos",
+    "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+    "-fuse-ld=lld",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared",
+    "-Wl,--no-undefined",
+    "src/gui/harmony_storage.c",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/import-commit-0.1.2/storage-env-sdk.so"
+  ],
+  "sdk_exit_code": 0,
+  "sdk_output": "",
+  "sdk_relevant_symbols": [
+    "11: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mkdirat",
+    "12: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND openat",
+    "19: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND setenv",
+    "20: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND unsetenv",
+    "23: 0000000000002174  1220 FUNC    GLOBAL DEFAULT   12 gui_harmony_prepare_storage",
+    "24: 000000000000283c  1640 FUNC    GLOBAL DEFAULT   12 gui_harmony_configure_environment"
+  ],
+  "sdk_sha256": "9f36d75c517f28b3558e92c48422649bcf183bd2799f9930f920e0af0fe3e485",
+  "test_exit_code": 0,
+  "test_output": "PASS: 239 HarmonyOS private storage/environment checks (host execution, synthetic files; environment isolated in child)\n",
+  "runner_environment_unchanged": true,
+  "test_compile_command": "cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/harmony_storage.c src/gui/harmony_storage.c -Wl,--wrap=setenv,--wrap=unsetenv -o storage-env-test",
+  "asan_options": "detect_leaks=0",
+  "limitations": [
+    "Host execution of synthetic files; no phone claim.",
+    "LeakSanitizer disabled for ptrace/container compatibility.",
+    "Environment mutation is confined to a forked test child."
+  ],
+  "source_sha256": {
+    "src/gui/harmony_storage.c": "199d5b217b8e05b09800c03845896b72fc102ddb1f1517e6459ea739fa7d373f",
+    "src/gui/harmony_storage.h": "03b78c40efed8763d3c7a5720daf91c10286dc3080b87e29bf5e300a83adf427",
+    "tests/harmony_storage.c": "6696a88937648404793a5ef250e05665af57a03dbc856845f4c55652ccfe6cd7"
+  }
+}

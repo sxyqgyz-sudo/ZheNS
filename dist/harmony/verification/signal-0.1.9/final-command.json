@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "java",
+    "-jar",
+    "/workspace/scratch/2bcebaed64a4/tooling/sdk/toolchains/lib/app_packing_tool.jar",
+    "--mode",
+    "hap",
+    "--json-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/module.json",
+    "--resources-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/resources",
+    "--ets-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/ets",
+    "--index-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/resources.index",
+    "--pack-info-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/pack.info",
+    "--lib-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/libs",
+    "--pkg-context-path",
+    "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/pkgContextInfo.json",
+    "--out-path",
+    "/workspace/scratch/2bcebaed64a4/deliverables/ScarletNX-Harmony-0.1.9-signal-arm64-unsigned.hap"
+  ],
+  "packager_sha256": "fc094966ac80712fdd7fd985ccb3beb092a625d8ba0f6d59c80a0f80eb97cf2b"
+}

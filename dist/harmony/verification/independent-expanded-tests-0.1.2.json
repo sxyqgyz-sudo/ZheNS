@@ -1,0 +1,97 @@
+[
+  {
+    "name": "storage-env",
+    "command": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Isrc",
+      "tests/harmony_storage.c",
+      "src/gui/harmony_storage.c",
+      "-Wl,--wrap=setenv,--wrap=unsetenv",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/storage-env"
+    ],
+    "compile_exit": 0,
+    "compile_output": "",
+    "run_exit": 0,
+    "run_output": "PASS: 239 HarmonyOS private storage/environment checks (host execution, synthetic files; environment isolated in child)\n",
+    "source_sha256": {
+      "src/gui/harmony_storage.c": "199d5b217b8e05b09800c03845896b72fc102ddb1f1517e6459ea739fa7d373f",
+      "tests/harmony_storage.c": "6696a88937648404793a5ef250e05665af57a03dbc856845f4c55652ccfe6cd7"
+    }
+  },
+  {
+    "name": "harmony-log",
+    "command": [
+      "cc",
+      "-Wno-error=format-truncation",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Isrc",
+      "tests/harmony_log.c",
+      "src/gui/harmony_log.c",
+      "-Wl,--wrap=write,--wrap=pread,--wrap=openat,--wrap=fsync",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/harmony-log"
+    ],
+    "compile_exit": 0,
+    "compile_output": "tests/harmony_log.c: In function \u2018main\u2019:\ntests/harmony_log.c:105:36: warning: \u2018/session-current.log\u2019 directive output may be truncated writing 20 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  105 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |                                    ^~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:105:5: note: \u2018snprintf\u2019 output between 21 and 4116 bytes into a destination of size 4096\n  105 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:108:36: warning: \u2018/test.log\u2019 directive output may be truncated writing 9 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  108 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |                                    ^~~~~~~~~\ntests/harmony_log.c:108:5: note: \u2018snprintf\u2019 output between 10 and 4105 bytes into a destination of size 4096\n  108 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:111:63: warning: \u2018snprintf\u2019 output may be truncated before the last format character [-Wformat-truncation=]\n  111 |     snprintf(runtime_directory, sizeof runtime_directory, \"%s/\", game); /* g_statedir has this form */\n      |                                                               ^\ntests/harmony_log.c:111:5: note: \u2018snprintf\u2019 output between 2 and 4097 bytes into a destination of size 4096\n  111 |     snprintf(runtime_directory, sizeof runtime_directory, \"%s/\", game); /* g_statedir has this form */\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:113:36: warning: \u2018/threads.txt\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  113 |     snprintf(path, sizeof path, \"%s/threads.txt\", game);\n      |                                    ^~~~~~~~~~~~\ntests/harmony_log.c:113:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  113 |     snprintf(path, sizeof path, \"%s/threads.txt\", game);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:135:36: warning: \u2018/test.log\u2019 directive output may be truncated writing 9 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  135 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |                                    ^~~~~~~~~\ntests/harmony_log.c:135:5: note: \u2018snprintf\u2019 output between 10 and 4105 bytes into a destination of size 4096\n  135 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:143:36: warning: \u2018/session-current.log\u2019 directive output may be truncated writing 20 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  143 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |                                    ^~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:143:5: note: \u2018snprintf\u2019 output between 21 and 4116 bytes into a destination of size 4096\n  143 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+    "run_exit": 0,
+    "run_output": "PASS: 71 HarmonyOS log export checks (host execution, synthetic diagnostics)\n",
+    "source_sha256": {
+      "src/gui/harmony_log.c": "d9a69fcd256d8563fbc489469d0e46f4c6257369b26e25f5aefb8fc178c7574a",
+      "tests/harmony_log.c": "95796e28075b989bbef1f098954ed54cbee111c589a0556090e293eefdf73427"
+    },
+    "initial_compile_exit": 1,
+    "initial_compile_output": "tests/harmony_log.c: In function \u2018main\u2019:\ntests/harmony_log.c:105:36: error: \u2018/session-current.log\u2019 directive output may be truncated writing 20 bytes into a region of size between 1 and 4096 [-Werror=format-truncation=]\n  105 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |                                    ^~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:105:5: note: \u2018snprintf\u2019 output between 21 and 4116 bytes into a destination of size 4096\n  105 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:108:36: error: \u2018/test.log\u2019 directive output may be truncated writing 9 bytes into a region of size between 1 and 4096 [-Werror=format-truncation=]\n  108 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |                                    ^~~~~~~~~\ntests/harmony_log.c:108:5: note: \u2018snprintf\u2019 output between 10 and 4105 bytes into a destination of size 4096\n  108 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:111:63: error: \u2018snprintf\u2019 output may be truncated before the last format character [-Werror=format-truncation=]\n  111 |     snprintf(runtime_directory, sizeof runtime_directory, \"%s/\", game); /* g_statedir has this form */\n      |                                                               ^\ntests/harmony_log.c:111:5: note: \u2018snprintf\u2019 output between 2 and 4097 bytes into a destination of size 4096\n  111 |     snprintf(runtime_directory, sizeof runtime_directory, \"%s/\", game); /* g_statedir has this form */\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:113:36: error: \u2018/threads.txt\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Werror=format-truncation=]\n  113 |     snprintf(path, sizeof path, \"%s/threads.txt\", game);\n      |                                    ^~~~~~~~~~~~\ntests/harmony_log.c:113:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  113 |     snprintf(path, sizeof path, \"%s/threads.txt\", game);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:135:36: error: \u2018/test.log\u2019 directive output may be truncated writing 9 bytes into a region of size between 1 and 4096 [-Werror=format-truncation=]\n  135 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |                                    ^~~~~~~~~\ntests/harmony_log.c:135:5: note: \u2018snprintf\u2019 output between 10 and 4105 bytes into a destination of size 4096\n  135 |     snprintf(path, sizeof path, \"%s/test.log\", game);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:143:36: error: \u2018/session-current.log\u2019 directive output may be truncated writing 20 bytes into a region of size between 1 and 4096 [-Werror=format-truncation=]\n  143 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |                                    ^~~~~~~~~~~~~~~~~~~~\ntests/harmony_log.c:143:5: note: \u2018snprintf\u2019 output between 21 and 4116 bytes into a destination of size 4096\n  143 |     snprintf(path, sizeof path, \"%s/session-current.log\", logs);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n"
+  },
+  {
+    "name": "atomic-copy",
+    "command": [
+      "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-Isrc",
+      "-I.cache/cpm/libdeflate/v1.26",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "tests/harmony_file_io.c",
+      "src/common/utilities/base.c",
+      "src/common/utilities/common.c",
+      "src/common/platform/file_replace.c",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=fopen,--wrap=fread,--wrap=ferror,--wrap=fwrite,--wrap=fflush,--wrap=fsync,--wrap=fclose,--wrap=rename,--wrap=link,--wrap=linkat,--wrap=chmod",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/atomic-copy"
+    ],
+    "compile_exit": 0,
+    "compile_output": "",
+    "run_exit": 0,
+    "run_output": "harmony_file_io: 102 checks passed; fault injection, prior-data preservation, same-file/range and >4 GiB offsets\n",
+    "source_sha256": {
+      "src/common/utilities/common.c": "a9ea415747bc933961e0bf50ac34c0acf4e935e4f44feb4aa508e6dc93f76eb2",
+      "src/common/utilities/common.h": "9654db2be7965034f0356a7fc10d6f82b622180a8dc77a1f58c4f90bee524600",
+      "src/nx/runtime/driver/recompile.c": "bdee9ba797fc31a60e88ba3b83cc59d265b610184e7e10d0d1f645086118f4d3",
+      "src/nx/runtime/platform/plat_sdl.c": "287a751ea5eb09417878d17f4c89ca05ec11f31c2c2369814fc96bfe75404063",
+      "tests/harmony_file_io.c": "6db96f7ff2ec5336d8561676df9003d4f9e484e0031990b58546680c172a91f0"
+    }
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "scope": "Diagnostic-only change: real host mappings with injected mprotect/procfs failures; OHOS target compilation; not phone execution.",
+  "commands": [
+    {
+      "name": "diagnostics-build",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin/clang",
+        "-std=gnu2x",
+        "-O1",
+        "-g",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "tests/harmony_code_memory_diagnostics.c",
+        "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+        "-Wl,--wrap=mprotect,--wrap=open,--wrap=read,--wrap=close,--wrap=sysconf",
+        "-o",
+        "/workspace/scratch/2bcebaed64a4/verification012/wx-memory/diagnostics-test"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit": 0,
+      "output_file": "diagnostics-build.txt"
+    },
+    {
+      "name": "diagnostics-run",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification012/wx-memory/diagnostics-test"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit": 0,
+      "output_file": "diagnostics-run.txt"
+    },
+    {
+      "name": "probe-build",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin/clang",
+        "-std=gnu2x",
+        "-O1",
+        "-g",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSNX_OHOS_PUBLISH_TEST",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize=function",
+        "-fno-omit-frame-pointer",
+        "tests/harmony_publish_rendezvous.c",
+        "src/common/cpu/recompiler/loader/code_publish_ohos.c",
+        "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+        "src/common/platform/vm.c",
+        "src/common/utilities/base.c",
+        "-Wl,--gc-sections",
+        "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap,--wrap=mprotect",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/2bcebaed64a4/verification012/wx-memory/probe-test"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit": 0,
+      "output_file": "probe-build.txt"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification012/wx-memory/probe-test",
+        "probe"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit": 0,
+      "output_file": "probe.txt"
+    },
+    {
+      "name": "probe_execute_denied",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification012/wx-memory/probe-test",
+        "probe_execute_denied"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit": 0,
+      "output_file": "probe_execute_denied.txt"
+    },
+    {
+      "name": "probe_file_execute_denied",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/verification012/wx-memory/probe-test",
+        "probe_file_execute_denied"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit": 0,
+      "output_file": "probe_file_execute_denied.txt"
+    },
+    {
+      "name": "ohos-code_publish_ohos",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang",
+        "--target=aarch64-linux-ohos",
+        "--gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm",
+        "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/sdk/native/sysroot",
+        "-D_CRT_SECURE_NO_WARNINGS",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/src",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/host-tools/recompiler/sailgen",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/tools/sailgen/td",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64",
+        "-fdata-sections",
+        "-ffunction-sections",
+        "-funwind-tables",
+        "-fstack-protector-strong",
+        "-no-canonical-prefixes",
+        "-fno-addrsig",
+        "-Wa,--noexecstack",
+        "-Wformat",
+        "-Werror=format-security",
+        "-D__MUSL__",
+        "-O2",
+        "-g0",
+        "-std=gnu23",
+        "-fPIC",
+        "-Wall",
+        "-Wextra",
+        "-Werror=missing-prototypes",
+        "-pthread",
+        "-Werror=atomic-implicit-seq-cst",
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/cpu/recompiler/loader/code_publish_ohos.c",
+        "-fsyntax-only",
+        "-Werror"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+      "exit": 0,
+      "output_file": "ohos-code_publish_ohos.txt"
+    },
+    {
+      "name": "ohos-code_memory_ohos",
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang",
+        "--target=aarch64-linux-ohos",
+        "--gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm",
+        "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/sdk/native/sysroot",
+        "-D_CRT_SECURE_NO_WARNINGS",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/src",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/host-tools/recompiler/sailgen",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/tools/sailgen/td",
+        "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64",
+        "-fdata-sections",
+        "-ffunction-sections",
+        "-funwind-tables",
+        "-fstack-protector-strong",
+        "-no-canonical-prefixes",
+        "-fno-addrsig",
+        "-Wa,--noexecstack",
+        "-Wformat",
+        "-Werror=format-security",
+        "-D__MUSL__",
+        "-O2",
+        "-g0",
+        "-std=gnu23",
+        "-fPIC",
+        "-Wall",
+        "-Wextra",
+        "-Werror=missing-prototypes",
+        "-pthread",
+        "-Werror=atomic-implicit-seq-cst",
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/cpu/recompiler/loader/code_memory_ohos.c",
+        "-fsyntax-only",
+        "-Werror"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+      "exit": 0,
+      "output_file": "ohos-code_memory_ohos.txt"
+    }
+  ],
+  "passed": true,
+  "sources": {
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": "e574170de0738b4f2c0b5322016e0c2dc112d0cde680ebbc94ab713d0b8774eb",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.h": "90e3464d31af6177bf202e44cf0663733403db4d98985aa64d2b433da8413374",
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c": "29699e89d57e44c31518f87aec9c1d2b5796b85af94bf17b4d66426e35f82372",
+    "tests/harmony_code_memory_diagnostics.c": "74449e792968a0b67ea7f08e13775d351f96ad1492731b3b49ff2bb494caa182"
+  },
+  "final_review_delta": "Final-source verification: 38 diagnostic checks, three actual host probe scenarios, and both complete OHOS TUs with strict syntax checks. Ordinary successful arena operations do not read procfs."
+}

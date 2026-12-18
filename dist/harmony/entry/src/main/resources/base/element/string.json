@@ -1,0 +1,9 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "ZheNS 鸿蒙前端" },
+    { "name": "EntryAbility_desc", "value": "ZheNS 鸿蒙前端" },
+    { "name": "EntryAbility_label", "value": "ZheNS" },
+    { "name": "perm_reason_accelerometer", "value": "用于在游戏前台运行期间提供本机体感加速度模拟输入，数据仅在本地实时计算，不存储、不上传。" },
+    { "name": "perm_reason_gyroscope", "value": "用于在游戏前台运行期间提供本机体感陀螺仪瞄准与姿态输入，数据仅在本地实时计算，不存储、不上传。" }
+  ]
+}

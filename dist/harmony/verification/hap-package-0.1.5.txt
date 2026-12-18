@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "hap": "ScarletNX-Harmony-0.1.5-arm64-unsigned.hap",
+  "bytes": 74516626,
+  "sha256": "60f25de1e4473aeeb5c589c69711a0bb0806244c704110be8a92ac84e4000230"
+}

@@ -1,0 +1,65 @@
+{
+  "release": "0.1.4",
+  "date_asia_shanghai": "2026-11-29",
+  "compiled_code_commit": "56448abece53c28ae38e94b4a53bc5f59955b5b0",
+  "phone_execution": false,
+  "signed": false,
+  "bundle_name": "org.scarletnx.harmony",
+  "hap": {
+    "hap": "ScarletNX-Harmony-0.1.4-arm64-unsigned.hap",
+    "bytes": 74516498,
+    "sha256": "714211d9067a4c9b7b3697c5d06f1a9f98399bd2a5a5050d7117ee56307f178e",
+    "status": "PASS"
+  },
+  "native_build_exit": 0,
+  "candidate_build_exit": 0,
+  "hap_build_exit": 0,
+  "hap_tasks": 34,
+  "tests": {
+    "rendezvous": {
+      "scenarios": 23,
+      "checks": 554,
+      "passed": true,
+      "scope": "Real host pthread/signals/futex/proc/dual aliases and x86-64 generated code; OHOS membarrier results injected and ARM64 ISB replaced by host fence. No device claim."
+    },
+    "loader_publication": {
+      "checks": 101,
+      "passed": true,
+      "scope": "host executable loader, injected publication outcomes"
+    },
+    "gui_preflight": {
+      "checks": 75,
+      "passed": true,
+      "scope": "production handoff/UI state snippets, 7 synthetic probes"
+    },
+    "native_pack": {
+      "checks": 69,
+      "passed": true,
+      "scope": "real host main, A32-descriptor and NRO packs, no ARM64 game execution"
+    }
+  },
+  "sanitizers": {
+    "address": "passed targeted host suites",
+    "undefined_behavior": "passed targeted host suites",
+    "leak": "disabled under traced container, not claimed"
+  },
+  "package_checks": [
+    "ZIP CRC and duplicate member check",
+    "bundle/version/buildVersion",
+    "ArkTS and export-log markers",
+    "exactly three ARM64 libraries",
+    "all allocated ELF sections match native build",
+    "clean native commit marker",
+    "current publication and preflight markers",
+    "35 license contents"
+  ],
+  "warnings": [
+    "> hvigor WARN: The version number of the 'entry' module does not comply with the SemVer specification.",
+    "> hvigor WARN: No signingConfig found for product default"
+  ],
+  "limitations": [
+    "Not executed on the user phone. Host fences do not validate ARM64 instruction cache behavior.",
+    "Preflight validates one page and a tiny function, not the full game allocation, relocation, GPU or gameplay.",
+    "Unsigned HAP requires the existing device signing process."
+  ]
+}

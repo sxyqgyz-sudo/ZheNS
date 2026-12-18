@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/ohos-clang",
+    "--target=aarch64-linux-ohos",
+    "--gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm",
+    "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+    "-std=c23",
+    "-pedantic-errors",
+    "-fsyntax-only",
+    "-xc",
+    "-"
+  ],
+  "source": "#define _GNU_SOURCE\n#include <fcntl.h>\n_Static_assert(00200000 == O_DIRECTORY, \"old hard-coded directory flag is not target O_DIRECTORY\");\n",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "<stdin>:3:16: error: static assertion failed due to requirement '65536 == 16384': old hard-coded directory flag is not target O_DIRECTORY\n    3 | _Static_assert(00200000 == O_DIRECTORY, \"old hard-coded directory flag is not target O_DIRECTORY\");\n      |                ^~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+  "expected_failure": true
+}

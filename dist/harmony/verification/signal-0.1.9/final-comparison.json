@@ -1,0 +1,469 @@
+{
+  "name": "ScarletNX-Harmony-0.1.9-signal-arm64-unsigned.hap",
+  "bytes": 74521051,
+  "sha256": "b1a9ce7aa7de36d02c45d1f9306ec3c0bdfc3169bf6e0ec4bcc381b698a0c9da",
+  "base_sha256": "7568a6416cc9eef03e503bab1ac44b009c8522b07f21c496daea665e347c69d0",
+  "native_commit": "4731d3ec8079d9d2548816bee76758b80b0f2f91",
+  "version_name": "0.1.9-signal",
+  "version_code": 10010,
+  "build_version": "11",
+  "entry_count": 46,
+  "changed_entries": [
+    "module.json",
+    "libs/arm64-v8a/libSDL3.so",
+    "libs/arm64-v8a/libc++_shared.so",
+    "libs/arm64-v8a/libmain.so",
+    "resources/rawfile/licenses/OHOS-libcxx/NOTICE",
+    "pack.info"
+  ],
+  "identical_payload_count": 40,
+  "crc_ok": true,
+  "every_packaged_payload_matches_staged_input": true,
+  "native_libraries": [
+    {
+      "unstripped": {
+        "name": "libmain.so",
+        "bytes": 84574440,
+        "sha256": "b880a4cfdf45ea3367580462a9b9bb30a22df9f7bfd4ed4e111aa9efb340d969",
+        "elf_class": "ELF64",
+        "machine": "AArch64 (183)",
+        "type": "ET_DYN",
+        "soname": "libmain.so",
+        "needed": [
+          "libSDL3.so",
+          "libace_napi.z.so",
+          "libc++_shared.so",
+          "libc.so",
+          "libhilog_ndk.z.so"
+        ],
+        "gnu_build_id": "f058fea32c08fb593364bf55cecea9e728d14c03",
+        "checked_exports": [
+          "SDL_main"
+        ]
+      },
+      "packaged": {
+        "name": "libmain.so",
+        "bytes": 70960304,
+        "sha256": "c868743b2a0027b6cbe3f38c9e189492494d0b6a962449388d94c89aa4c24ac6",
+        "elf_class": "ELF64",
+        "machine": "AArch64 (183)",
+        "type": "ET_DYN",
+        "soname": "libmain.so",
+        "needed": [
+          "libSDL3.so",
+          "libace_napi.z.so",
+          "libc++_shared.so",
+          "libc.so",
+          "libhilog_ndk.z.so"
+        ],
+        "gnu_build_id": "f058fea32c08fb593364bf55cecea9e728d14c03",
+        "checked_exports": [
+          "SDL_main"
+        ]
+      },
+      "strip_command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/bin/llvm-strip",
+        "--strip-all",
+        "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/libs/arm64-v8a/libmain.so"
+      ],
+      "loaded_sections_and_program_headers_identical": true
+    },
+    {
+      "unstripped": {
+        "name": "libSDL3.so",
+        "bytes": 2289632,
+        "sha256": "3c51a553360aec9f9b6c4bde73dc460f4bd9c23160980125acecc35f72a444f1",
+        "elf_class": "ELF64",
+        "machine": "AArch64 (183)",
+        "type": "ET_DYN",
+        "soname": "libSDL3.so",
+        "needed": [
+          "libability_runtime.so",
+          "libace_napi.z.so",
+          "libace_ndk.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libimage_receiver.so",
+          "libnative_buffer.so",
+          "libnative_display_manager.so",
+          "libnative_image.so",
+          "libohbattery_info.so",
+          "libohcamera.so",
+          "libohcommonevent.so",
+          "libohimage.so",
+          "libpasteboard.so",
+          "librawfile.z.so",
+          "libudmf.so"
+        ],
+        "gnu_build_id": "d036533424d4216922a920bf2fe9584cf1aababc",
+        "checked_exports": [
+          "SDL_GetVersion",
+          "SDL_Init"
+        ]
+      },
+      "packaged": {
+        "name": "libSDL3.so",
+        "bytes": 1908832,
+        "sha256": "4a936843aa817792ce324c1d0d28a2a1363be147f6f9dcfbf74c13f9b1ffe46f",
+        "elf_class": "ELF64",
+        "machine": "AArch64 (183)",
+        "type": "ET_DYN",
+        "soname": "libSDL3.so",
+        "needed": [
+          "libability_runtime.so",
+          "libace_napi.z.so",
+          "libace_ndk.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libimage_receiver.so",
+          "libnative_buffer.so",
+          "libnative_display_manager.so",
+          "libnative_image.so",
+          "libohbattery_info.so",
+          "libohcamera.so",
+          "libohcommonevent.so",
+          "libohimage.so",
+          "libpasteboard.so",
+          "librawfile.z.so",
+          "libudmf.so"
+        ],
+        "gnu_build_id": "d036533424d4216922a920bf2fe9584cf1aababc",
+        "checked_exports": [
+          "SDL_GetVersion",
+          "SDL_Init"
+        ]
+      },
+      "strip_command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/bin/llvm-strip",
+        "--strip-all",
+        "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/libs/arm64-v8a/libSDL3.so"
+      ],
+      "loaded_sections_and_program_headers_identical": true
+    },
+    {
+      "unstripped": {
+        "name": "libc++_shared.so",
+        "bytes": 1262248,
+        "sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+        "elf_class": "ELF64",
+        "machine": "AArch64 (183)",
+        "type": "ET_DYN",
+        "soname": "libc++_shared.so",
+        "needed": [
+          "libc.so"
+        ],
+        "gnu_build_id": "cc43b88777e50c8432da0f3bf929950fcd876c58",
+        "checked_exports": [
+          "_Znwm"
+        ]
+      },
+      "packaged": {
+        "name": "libc++_shared.so",
+        "bytes": 1262248,
+        "sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+        "elf_class": "ELF64",
+        "machine": "AArch64 (183)",
+        "type": "ET_DYN",
+        "soname": "libc++_shared.so",
+        "needed": [
+          "libc.so"
+        ],
+        "gnu_build_id": "cc43b88777e50c8432da0f3bf929950fcd876c58",
+        "checked_exports": [
+          "_Znwm"
+        ]
+      },
+      "strip_command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/bin/llvm-strip",
+        "--strip-all",
+        "/workspace/scratch/2bcebaed64a4/packaging-0.1.9/final-inputs/libs/arm64-v8a/libc++_shared.so"
+      ],
+      "loaded_sections_and_program_headers_identical": true
+    }
+  ],
+  "payloads": [
+    {
+      "name": "module.json",
+      "bytes": 1512,
+      "sha256": "00fc46646015f181946d3846e5789b2736731f02107a10a85c583cabf60b8832",
+      "unchanged": false
+    },
+    {
+      "name": "resources.index",
+      "bytes": 736,
+      "sha256": "e6e6a93ff61243d52b57ebcb16b28b53f29da8e711cd576f3fb3cc7addc68cb2",
+      "unchanged": true
+    },
+    {
+      "name": "libs/arm64-v8a/libSDL3.so",
+      "bytes": 1908832,
+      "sha256": "4a936843aa817792ce324c1d0d28a2a1363be147f6f9dcfbf74c13f9b1ffe46f",
+      "unchanged": false
+    },
+    {
+      "name": "libs/arm64-v8a/libmain.so",
+      "bytes": 70960304,
+      "sha256": "c868743b2a0027b6cbe3f38c9e189492494d0b6a962449388d94c89aa4c24ac6",
+      "unchanged": false
+    },
+    {
+      "name": "libs/arm64-v8a/libc++_shared.so",
+      "bytes": 1262248,
+      "sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "unchanged": false
+    },
+    {
+      "name": "resources/rawfile/licenses/rnnoise/LICENSE",
+      "bytes": 1581,
+      "sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/enet/LICENSE",
+      "bytes": 1060,
+      "sha256": "a29cd246638974da7c6edf423a0a69d4a6f7d759940b7cfa9a2bc3442ac3834c",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/lz4/LICENSE",
+      "bytes": 1311,
+      "sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/lunasvg/LICENSE",
+      "bytes": 1104,
+      "sha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSES/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSES/MIT.txt",
+      "bytes": 1084,
+      "sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSE.md",
+      "bytes": 495,
+      "sha256": "95ad366d23fadf701d355bc45fb8b82ae2d700239471d35d41286ac3b08ff903",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/FidelityFX-FSR2/LICENSE.txt",
+      "bytes": 1165,
+      "sha256": "6a12d0fdb5410839473f80b5395cf9493e8c007f76faed9f3fa41ab2f273803e",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/MUSL-NOTICE.txt",
+      "bytes": 1353,
+      "sha256": "60b921115bf08721c03abb8bf1b070d48eac48ccec1c05c6001a3a5c7cd25450",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/FONT-NOTICE.txt",
+      "bytes": 6258,
+      "sha256": "93e6c7435d5a4b93350389943eeb9aab0c2044b268ff721f0c57d1a5094f353c",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/cgltf/LICENSE",
+      "bytes": 1066,
+      "sha256": "f619925f80ef862497aaf8e8155ef218fa6a2190055129523ca3df9119a9ba95",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/OpenSSL/LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/plutovg/FTL.TXT",
+      "bytes": 6718,
+      "sha256": "e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/plutovg/LICENSE",
+      "bytes": 1104,
+      "sha256": "a55d1e78eaf75779c336b4ba061e74aae56a21195d234474fb24a398935d6ce1",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/Noto/OFL.txt",
+      "bytes": 4396,
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/OHOS-libcxx/NOTICE",
+      "bytes": 166564,
+      "sha256": "afedd7b02786399f7403218d34fea07ff33e7110d6467d12f17c0351516473b0",
+      "unchanged": false
+    },
+    {
+      "name": "resources/rawfile/licenses/zstd/LICENSE",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/hactool/LICENSE",
+      "bytes": 739,
+      "sha256": "bde8a8c9f1fdcecaec2dd6f4733ed939a5ff2317a72126668e61ecae049eb5ab",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/libdeflate/LICENSE",
+      "bytes": 1078,
+      "sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/dav1d/COPYING",
+      "bytes": 1317,
+      "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/xxhash/LICENSE",
+      "bytes": 1389,
+      "sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/SDL3/0001-window-handoff.patch",
+      "bytes": 10071,
+      "sha256": "830b429a89dfb3d749f9e57e536916399777650384d9b3f9a45ca27f5a57f1db",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/SDL3/LICENSE.txt",
+      "bytes": 884,
+      "sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/yyjson/LICENSE",
+      "bytes": 1084,
+      "sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/Montserrat/OFL.txt",
+      "bytes": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/0002-h264-bigendian.patch",
+      "bytes": 1134,
+      "sha256": "3ecfe5c09da97217943d1beada2665f28852ac854277ff9e7ea31d03285ac9c0",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/0001-vp9-nvdec.patch",
+      "bytes": 3955,
+      "sha256": "eb54010fc2aab088689a705c610bb82a1c27880a66861ab2906169938ab8d8b5",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/COPYING.LGPLv2.1",
+      "bytes": 26517,
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/LICENSE.md",
+      "bytes": 4346,
+      "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/volk/LICENSE.md",
+      "bytes": 1066,
+      "sha256": "04a0693a84f19e53d281ca98bbb0c86ca77251ab13769c6168e6684feb9a1436",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/Ryujinx/LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "3e34a7cf70adef2b404c29c769cd1b3ae2a95aeca44cef278861fddc7325426d",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/miniz/LICENSE",
+      "bytes": 1184,
+      "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/renderdoc_app/LICENSE.txt",
+      "bytes": 1307,
+      "sha256": "d1d5f5c8ab2ecfc5e3267ff0393a6006f71bc8c88f0a3022745a25bc04ae2aab",
+      "unchanged": true
+    },
+    {
+      "name": "resources/rawfile/licenses/curl/COPYING",
+      "bytes": 1088,
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+      "unchanged": true
+    },
+    {
+      "name": "resources/base/media/app_icon.png",
+      "bytes": 12525,
+      "sha256": "0ace4d6faf0ed9de1e2d43d774ba1e4ca43b3e356bab4ea1f6c89c9594a46900",
+      "unchanged": true
+    },
+    {
+      "name": "resources/base/profile/main_pages.json",
+      "bytes": 23,
+      "sha256": "93846868ae31b5507d3e0675b3a364dab27a9e2ea7edb2a39c9a2bb70846d1f6",
+      "unchanged": true
+    },
+    {
+      "name": "ets/modules.abc",
+      "bytes": 36604,
+      "sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+      "unchanged": true
+    },
+    {
+      "name": "ets/sourceMaps.map",
+      "bytes": 13839,
+      "sha256": "3cd6da6a3f18a8e63c04191d53c57666818b2efe5456f84b238a6882d61dee45",
+      "unchanged": true
+    },
+    {
+      "name": "pack.info",
+      "bytes": 577,
+      "sha256": "f2143aa821eb129010336c9da2ad35bd29e7f8ab0dcaa8d6f55620f21c95f3cf",
+      "unchanged": false
+    },
+    {
+      "name": "pkgContextInfo.json",
+      "bytes": 563,
+      "sha256": "2262806da441ae24a1d886dae6634d60756842f20cfcbf8a3ff2422de3b6f06f",
+      "unchanged": true
+    }
+  ],
+  "arkts_recompiled": false,
+  "native_recompiled": true,
+  "phone_tested": false,
+  "signed": false,
+  "arkts_scope": "Unchanged delivered bytecode; source-only ExecutionPolicy additions are not compiled into this HAP."
+}

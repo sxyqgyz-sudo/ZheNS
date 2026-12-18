@@ -1,0 +1,238 @@
+publish_handler: address=0x2f30, bytes=948, architecture=EM_AARCH64
+00002f30: sub       sp, sp, #0x30 
+00002f34: stp       x29, x30, [sp, #0x10] 
+00002f38: stp       x20, x19, [sp, #0x20] 
+00002f3c: add       x29, sp, #0x10 
+00002f40: mov       x19, x1 
+00002f44: mov       w20, w0 
+00002f48: bl        #0x2f48 [__errno_location + 0x0]
+00002f4c: adrp      x8, #0x2000 [.bss + 0x8050]
+00002f50: add       x8, x8, #0 [.bss + 0x8050]
+00002f54: ldr       w10, [x0] 
+00002f58: ldar      x11, [x8] 
+00002f5c: cbz       x11, #0x3160 
+00002f60: adrp      x8, #0x2000 [.bss + 0x8058]
+00002f64: add       x8, x8, #0 [.bss + 0x8058]
+00002f68: ldxr      x9, [x8] 
+00002f6c: add       x9, x9, #1 
+00002f70: stxr      w12, x9, [x8] 
+00002f74: cbnz      w12, #0x2f68 
+00002f78: cbz       x19, #0x2fc0 
+00002f7c: ldr       w8, [x19, #0x10] 
+00002f80: cbnz      w8, #0x2f9c 
+00002f84: adrp      x9, #0x2000 [.bss + 0x8060]
+00002f88: add       x9, x9, #0 [.bss + 0x8060]
+00002f8c: ldxr      x12, [x9] 
+00002f90: add       x12, x12, #1 
+00002f94: stxr      w13, x12, [x9] 
+00002f98: cbnz      w13, #0x2f8c 
+00002f9c: adrp      x9, #0x2000 [.bss + 0x0]
+00002fa0: ldr       w9, [x9] [.bss + 0x0]
+00002fa4: cmp       w9, w20 
+00002fa8: b.ne      #0x2fc8 
+00002fac: ldr       w9, [x19, #8] 
+00002fb0: cmn       w9, #1 
+00002fb4: b.eq      #0x309c 
+00002fb8: mov       w8, #3 
+00002fbc: b         #0x2fcc 
+00002fc0: mov       w8, #1 
+00002fc4: b         #0x2fcc 
+00002fc8: mov       w8, #2 
+00002fcc: adrp      x9, #0x2000 [.bss + 0x18078]
+00002fd0: add       x9, x9, #0 [.bss + 0x18078]
+00002fd4: ldxr      x12, [x9] 
+00002fd8: add       x12, x12, #1 
+00002fdc: stxr      w13, x12, [x9] 
+00002fe0: cbnz      w13, #0x2fd4 
+00002fe4: adrp      x9, #0x2000 [.bss + 0x18080]
+00002fe8: add       x9, x9, #0 [.bss + 0x18080]
+00002fec: mov       w12, #1 
+00002ff0: ldaxr     w13, [x9] 
+00002ff4: cbnz      w13, #0x305c 
+00002ff8: stxr      w13, w12, [x9] 
+00002ffc: cbnz      w13, #0x2ff0 
+00003000: adrp      x12, #0x3000 [.bss + 0x18088]
+00003004: ldr       x12, [x12] [.bss + 0x18088]
+00003008: cmp       x12, x11 
+0000300c: b.hs      #0x315c 
+00003010: adrp      x13, #0x3000 [.bss + 0x18090]
+00003014: mov       x12, x0 
+00003018: mov       x0, xzr 
+0000301c: str       w8, [x13] [.bss + 0x18090]
+00003020: mov       x1, xzr 
+00003024: mov       x2, xzr 
+00003028: mov       x3, xzr 
+0000302c: mov       x4, xzr 
+00003030: mov       x5, xzr 
+00003034: mov       w8, #0xb2 
+00003038: svc       #0 
+0000303c: mov       x8, x0 
+00003040: cmn       x0, #0xfff 
+00003044: b.lo      #0x3064 
+00003048: neg       w13, w8 
+0000304c: mov       x8, #-1 
+00003050: mov       x0, x12 
+00003054: str       w13, [x12] 
+00003058: b         #0x3068 
+0000305c: clrex      
+00003060: b         #0x3160 
+00003064: mov       x0, x12 
+00003068: adrp      x12, #0x3000 [.bss + 0x18094]
+0000306c: adrp      x13, #0x3000 [.bss + 0x18098]
+00003070: str       w8, [x12] [.bss + 0x18094]
+00003074: str       w20, [x13] [.bss + 0x18098]
+00003078: cbz       x19, #0x3134 
+0000307c: ldr       w8, [x19, #8] 
+00003080: adrp      x12, #0x3000 [.bss + 0x1809c]
+00003084: str       w8, [x12] [.bss + 0x1809c]
+00003088: adrp      x12, #0x3000 [.bss + 0x180a0]
+0000308c: ldr       w8, [x19, #0x10] 
+00003090: str       w8, [x12] [.bss + 0x180a0]
+00003094: ldr       x8, [x19, #0x18] 
+00003098: b         #0x3148 
+0000309c: adrp      x9, #0x3000 [.bss + 0x8048]
+000030a0: ldr       w9, [x9] [.bss + 0x8048]
+000030a4: cbz       w8, #0x3174 
+000030a8: cmp       w8, w9 
+000030ac: b.ne      #0x31c4 
+000030b0: ldr       x9, [x19, #0x18] 
+000030b4: mov       w8, #5 
+000030b8: cmp       x9, #1, lsl #12 
+000030bc: b.lo      #0x2fcc 
+000030c0: tbnz      x9, #0x3f, #0x2fcc 
+000030c4: cmp       x11, x9, lsr #12 
+000030c8: b.ne      #0x31cc 
+000030cc: and       x8, x9, #0xfff 
+000030d0: adrp      x12, #0x3000 [.bss + 0x8068]
+000030d4: add       x12, x12, #0 [.bss + 0x8068]
+000030d8: add       x8, x12, x8, lsl #4 
+000030dc: add       x13, x8, #8 
+000030e0: ldar      x12, [x13] 
+000030e4: cmp       x12, x9 
+000030e8: b.ne      #0x31d4 
+000030ec: mov       x12, x0 
+000030f0: mov       x0, xzr 
+000030f4: ldr       w14, [x8] 
+000030f8: mov       x1, xzr 
+000030fc: mov       x2, xzr 
+00003100: mov       x3, xzr 
+00003104: mov       x4, xzr 
+00003108: mov       x5, xzr 
+0000310c: mov       w8, #0xb2 
+00003110: svc       #0 
+00003114: mov       x8, x0 
+00003118: cmn       x0, #0xfff 
+0000311c: b.lo      #0x31dc 
+00003120: neg       w15, w8 
+00003124: mov       x8, #-1 
+00003128: mov       x0, x12 
+0000312c: str       w15, [x12] 
+00003130: b         #0x31e0 
+00003134: adrp      x12, #0x3000 [.bss + 0x1809c]
+00003138: adrp      x13, #0x3000 [.bss + 0x180a0]
+0000313c: mov       x8, xzr 
+00003140: str       wzr, [x12] [.bss + 0x1809c]
+00003144: str       wzr, [x13] [.bss + 0x180a0]
+00003148: adrp      x12, #0x3000 [.bss + 0x180a8]
+0000314c: str       x8, [x12] [.bss + 0x180a8]
+00003150: adrp      x8, #0x3000 [.bss + 0x18088]
+00003154: add       x8, x8, #0 [.bss + 0x18088]
+00003158: stlr      x11, [x8] 
+0000315c: stlr      wzr, [x9] 
+00003160: str       w10, [x0] 
+00003164: ldp       x20, x19, [sp, #0x20] 
+00003168: ldp       x29, x30, [sp, #0x10] 
+0000316c: add       sp, sp, #0x30 
+00003170: ret        
+00003174: mov       x12, x0 
+00003178: mov       x0, xzr 
+0000317c: mov       x1, xzr 
+00003180: mov       x2, xzr 
+00003184: mov       x3, xzr 
+00003188: mov       x4, xzr 
+0000318c: mov       x5, xzr 
+00003190: mov       w8, #0xac 
+00003194: svc       #0 
+00003198: mov       x8, x0 
+0000319c: cmn       x0, #0xfff 
+000031a0: b.lo      #0x31b8 
+000031a4: neg       w13, w8 
+000031a8: mov       x8, #-1 
+000031ac: mov       x0, x12 
+000031b0: str       w13, [x12] 
+000031b4: b         #0x31bc 
+000031b8: mov       x0, x12 
+000031bc: cmp       w9, w8 
+000031c0: b.eq      #0x30b0 
+000031c4: mov       w8, #4 
+000031c8: b         #0x2fcc 
+000031cc: mov       w8, #6 
+000031d0: b         #0x2fcc 
+000031d4: mov       w8, #7 
+000031d8: b         #0x2fcc 
+000031dc: mov       x0, x12 
+000031e0: cmp       w14, w8 
+000031e4: b.ne      #0x32d0 
+000031e8: isb        
+000031ec: orr       x8, x9, #0x8000000000000000 
+000031f0: ldxr      x14, [x13] 
+000031f4: cmp       x14, x9 
+000031f8: b.ne      #0x32d8 
+000031fc: stlxr     w14, x8, [x13] 
+00003200: cbnz      w14, #0x31f0 
+00003204: adrp      x13, #0x3000 [.bss + 0x18068]
+00003208: add       x13, x13, #0 [.bss + 0x18068]
+0000320c: ldar      x8, [x13] 
+00003210: cmp       x8, x11 
+00003214: b.hs      #0x3160 
+00003218: adrp      x14, #0x3000 [.rodata.cst16 + 0x20]
+0000321c: add       x14, x14, #0 [.rodata.cst16 + 0x20]
+00003220: adrp      x9, #0x3000 [.bss + 0x18070]
+00003224: add       x9, x9, #0 [.bss + 0x18070]
+00003228: adrp      x15, #0x3000 [.bss + 0x18070]
+0000322c: adrp      x16, #0x3000 [.bss + 0x18074]
+00003230: add       x16, x16, #0 [.bss + 0x18074]
+00003234: b         #0x324c 
+00003238: mov       x0, x12 
+0000323c: tbnz      x8, #0x3f, #0x329c 
+00003240: ldar      x8, [x13] 
+00003244: cmp       x8, x11 
+00003248: b.hs      #0x3160 
+0000324c: ldr       w2, [x15] [.bss + 0x18070]
+00003250: ldar      x8, [x13] 
+00003254: cmp       x8, x11 
+00003258: b.hs      #0x3160 
+0000325c: ldr       q0, [x14] 
+00003260: mov       x0, x9 
+00003264: mov       x3, sp 
+00003268: mov       w1, #0x80 
+0000326c: mov       x4, xzr 
+00003270: mov       x5, xzr 
+00003274: str       q0, [sp] 
+00003278: mov       w8, #0x62 
+0000327c: svc       #0 
+00003280: mov       x8, x0 
+00003284: cmn       x0, #0xfff 
+00003288: b.lo      #0x3238 
+0000328c: neg       w8, w8 
+00003290: mov       x0, x12 
+00003294: str       w8, [x12] 
+00003298: b         #0x32a0 
+0000329c: ldr       w8, [x0] 
+000032a0: cmp       w8, #4 
+000032a4: ccmp      w8, #0xb, #4, ne 
+000032a8: b.eq      #0x3240 
+000032ac: cmp       w8, #0x6e 
+000032b0: b.eq      #0x3240 
+000032b4: ldxr      w17, [x16] 
+000032b8: cbnz      w17, #0x32c8 
+000032bc: stlxr     w17, w8, [x16] 
+000032c0: cbnz      w17, #0x32b4 
+000032c4: b         #0x3240 
+000032c8: clrex      
+000032cc: b         #0x3240 
+000032d0: mov       w8, #8 
+000032d4: b         #0x2fcc 
+000032d8: mov       w8, #9 
+000032dc: clrex      
+000032e0: b         #0x2fcc 

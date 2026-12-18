@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "scope": "Independent read-only inspection of final HAP and actual native libraries; no rebuilding, tests, signing or phone execution. A separate in-memory ELF parser compares all allocated sections.",
+  "hap": "/workspace/scratch/2bcebaed64a4/deliverables/ScarletNX-Harmony-0.1.6-arm64-unsigned.hap",
+  "bytes": 74516882,
+  "sha256": "f1eb68dfa0da96f1f403027565b1cbf61579e01aafa92ba1e557b1216d536b0e",
+  "compiled_code_commit": "ba3ecf382a0f25b5852961f489457f424bfb4867",
+  "libraries": [
+    {
+      "name": "libSDL3.so",
+      "architecture": "AArch64 ELF64 ET_DYN",
+      "packed_sha256": "fc511c8f32c8577f554448928681a1a7397542814cd7eaff78f22ac24080d793",
+      "original_sha256": "00b73deaa82d5f19220d921b24d4db5abe5ba5c6ca6841513ae5c1c39de45f14",
+      "all_allocated_sections_equal": true,
+      "allocated_sections": 26
+    },
+    {
+      "name": "libc++_shared.so",
+      "architecture": "AArch64 ELF64 ET_DYN",
+      "packed_sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "original_sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "all_allocated_sections_equal": true,
+      "allocated_sections": 24
+    },
+    {
+      "name": "libmain.so",
+      "architecture": "AArch64 ELF64 ET_DYN",
+      "packed_sha256": "3d3cbdb08f1aec1c52d657c0985c22e02afc795b6c074668e219cfd86659320b",
+      "original_sha256": "0febdf7571b12bc61f4222c863a1c5b60fcbcbcd1ace63171741dae035a99e3f",
+      "all_allocated_sections_equal": true,
+      "allocated_sections": 26
+    }
+  ],
+  "phone_execution": false,
+  "version": {
+    "bundleName": "org.scarletnx.harmony",
+    "versionName": "0.1.6",
+    "versionCode": 10006,
+    "buildVersion": "7"
+  },
+  "arkts": {
+    "bytes": 36604,
+    "sha256": "7917607622699ccc69a33a19495bdc6786b2f4cfee18dd94bec8591f9d067e8e",
+    "exportLogs_present": true
+  },
+  "native_identity": {
+    "clean_marker": "ScarletNX port/harmonyos-arm64-20261129 ba3ecf3",
+    "dirty_marker_absent": true,
+    "implementation_markers": [
+      "backend=anonymous-wx",
+      "begin.mprotect",
+      "seal.mprotect",
+      "discard.mprotect",
+      "loader disabled after unpublished-page rollback failed",
+      "stage=preflight.begin",
+      "stage=preflight.failed",
+      "task_open_flags=",
+      "path=%s, open_flags=",
+      "signal-rendezvous"
+    ],
+    "obsolete_probe_execute_view_absent": true
+  },
+  "zip_crc": "PASS",
+  "matches_primary_report": true
+}

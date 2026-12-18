@@ -1,0 +1,16 @@
+{
+  "native_code_commit": "ba3ecf382a0f25b5852961f489457f424bfb4867",
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+    "--target",
+    "scarletnx",
+    "--parallel",
+    "3"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 1.664,
+  "clean_tree_after": true,
+  "phone_execution": false
+}

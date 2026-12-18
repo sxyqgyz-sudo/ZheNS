@@ -1,0 +1,28 @@
+{
+  "command": [
+    "cc",
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-Isrc",
+    "tests/memory_startup_diagnostic.c",
+    "src/nx/memory/startup_diagnostic.c",
+    "-Wl,--wrap=getrlimit,--wrap=open,--wrap=read,--wrap=close",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.3/memory-startup-independent"
+  ],
+  "compile_exit": 0,
+  "compile_output": "",
+  "run_exit": 0,
+  "run_output": "PASS: 47 bounded startup memory diagnostic checks (host execution; no phone memory-limit claim)\n",
+  "source_sha256": {
+    "src/nx/memory/startup_diagnostic.c": "4b65b5fed77b6a83c6dab8223b32ffae01c57ffffa01d497da923f04b5bda0a7",
+    "src/nx/memory/mem.c": "e91f74cc5d251d4717c7d1f86b84be8d654e30ce53cf6e48a61bde2fafa7d4e2",
+    "tests/memory_startup_diagnostic.c": "fd28de3cc42537764529017f8f964527c8dd7dedf2c7a451dc8187281456dbae"
+  }
+}

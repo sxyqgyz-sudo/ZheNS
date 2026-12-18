@@ -1,0 +1,26 @@
+{
+  "scope": "Actual importer cross-compile/link against SDK 26; not device execution",
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/ohos-clang",
+    "--target=aarch64-linux-ohos",
+    "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+    "-fuse-ld=lld",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared",
+    "-Wl,--no-undefined",
+    "src/gui/harmony_import.c",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/commit-review-0.1.2/import-sdk-probe.so"
+  ],
+  "exit_code": 0,
+  "output": "",
+  "relevant_imports": [
+    "22: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND renameat2",
+    "23: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND unlinkat"
+  ],
+  "sha256": "8c5402d7f6f3160621113211d940de70b86723e11c1edc835adf6d26ec0e0937"
+}

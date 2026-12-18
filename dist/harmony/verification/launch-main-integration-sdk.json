@@ -1,0 +1,18 @@
+[
+  {
+    "source": "src/nx/runtime/main.c",
+    "source_sha256": "4f863484f5fcb67f2eab63015d7209a661f79bf68cae0eb2910c6d7dfc867f6f",
+    "exit_code": 0,
+    "seconds": 0.62,
+    "output": "/workspace/scratch/2bcebaed64a4/verification/release-0.1.3/main-integration-sdk.txt",
+    "actual_production_compile_arguments": true
+  },
+  {
+    "source": "src/nx/runtime/entry.c",
+    "source_sha256": "5c72fe8ee4adfc559eeda0e4b9a5ca95efa046e293ac95738a8d7040c535fff5",
+    "exit_code": 0,
+    "seconds": 0.13,
+    "output": "/workspace/scratch/2bcebaed64a4/verification/release-0.1.3/entry-integration-sdk.txt",
+    "actual_production_compile_arguments": true
+  }
+]

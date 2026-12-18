@@ -1,0 +1,43 @@
+{
+  "source_sha256": "f2ea9d96f86d184dacf4b5de26bfeacee8ac7c06e8f1366ce1d30093ae028123",
+  "results": [
+    {
+      "command": [
+        "cc",
+        "-std=gnu2x",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DSNX_OHOS_PUBLISH_TEST",
+        "-Isrc",
+        "-c",
+        "src/common/cpu/recompiler/loader/code_publish_ohos.c",
+        "-o",
+        "/workspace/scratch/2bcebaed64a4/verification/proc-audit-0.1.7/publication-host.o"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/bin/clang",
+        "--target=aarch64-linux-ohos",
+        "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+        "-std=gnu2x",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-D__OHOS__",
+        "-Isrc",
+        "-c",
+        "src/common/cpu/recompiler/loader/code_publish_ohos.c",
+        "-o",
+        "/workspace/scratch/2bcebaed64a4/verification/proc-audit-0.1.7/publication-aarch64.o"
+      ],
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

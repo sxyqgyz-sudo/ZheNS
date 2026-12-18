@@ -1,0 +1,1 @@
+PASS: 239 HarmonyOS private storage/environment checks (host execution, synthetic files; environment isolated in child)

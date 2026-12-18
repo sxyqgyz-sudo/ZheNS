@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/clang-19_19.1.7-3+b1_amd64.deb",
+    "filename": "clang-19_19.1.7-3+b1_amd64.deb",
+    "bytes": 116584,
+    "sha256": "bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4"
+  },
+  {
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libclang-common-19-dev_19.1.7-3+b1_amd64.deb",
+    "filename": "libclang-common-19-dev_19.1.7-3+b1_amd64.deb",
+    "bytes": 739932,
+    "sha256": "4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc"
+  },
+  {
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libclang-cpp19_19.1.7-3+b1_amd64.deb",
+    "filename": "libclang-cpp19_19.1.7-3+b1_amd64.deb",
+    "bytes": 13191148,
+    "sha256": "a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47"
+  },
+  {
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libclang-rt-19-dev_19.1.7-3+b1_amd64.deb",
+    "filename": "libclang-rt-19-dev_19.1.7-3+b1_amd64.deb",
+    "bytes": 3690176,
+    "sha256": "0c03a0a8fa37228e2de6c36d02ff0806643885c515a8137d1bcd22e248497cd6"
+  },
+  {
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/llvm-19-linker-tools_19.1.7-3+b1_amd64.deb",
+    "filename": "llvm-19-linker-tools_19.1.7-3+b1_amd64.deb",
+    "bytes": 1263460,
+    "sha256": "874a0a5cde797cda3e94e9310a0a9958608f526f177637414a8ce9620c804818"
+  }
+]

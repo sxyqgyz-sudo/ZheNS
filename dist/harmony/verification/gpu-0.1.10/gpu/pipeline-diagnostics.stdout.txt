@@ -1,0 +1,1 @@
+pipeline diagnostics: exact SPIR-V/state, in-flight retention, caps, rotation, failures and no-follow writes passed

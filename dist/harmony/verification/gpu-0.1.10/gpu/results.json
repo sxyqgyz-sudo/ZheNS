@@ -1,0 +1,283 @@
+{
+  "generated_utc": "2026-12-02T23:22:02.334329+00:00",
+  "scope": "Host-only verification. No Harmony phone or Maleoon driver execution, no commercial game shaders in fixtures.",
+  "tests": [
+    {
+      "name": "host-compiler-version",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "host-compiler-version.stdout.txt",
+      "stderr": "host-compiler-version.stderr.txt"
+    },
+    {
+      "name": "spirv-tools-version",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "spirv-tools-version.stdout.txt",
+      "stderr": "spirv-tools-version.stderr.txt"
+    },
+    {
+      "name": "shader-direct-regressions",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/gpu-tests/shader_direct_regressions",
+        "/workspace/scratch/2bcebaed64a4/gpu-tests/shader-fixtures"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "shader-direct-regressions.stdout.txt",
+      "stderr": "shader-direct-regressions.stderr.txt"
+    },
+    {
+      "name": "pipeline-diagnostics",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/gpu-tests/vk_pipeline_diagnostics"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "pipeline-diagnostics.stdout.txt",
+      "stderr": "pipeline-diagnostics.stderr.txt"
+    },
+    {
+      "name": "pipeline-diagnostics-asan-ubsan",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/gpu-tests/vk_pipeline_diagnostics_asan"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "pipeline-diagnostics-asan-ubsan.stdout.txt",
+      "stderr": "pipeline-diagnostics-asan-ubsan.stderr.txt"
+    },
+    {
+      "name": "spirv-val-raw_surface_3_4",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification010/gpu/synthetic-spirv/raw_surface_3_4.spv"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "spirv-val-raw_surface_3_4.stdout.txt",
+      "stderr": "spirv-val-raw_surface_3_4.stderr.txt",
+      "fixture_sha256": "9f90b8129d41953f2329837fa13a81f42c5f2b34fc6bddd0f5641b2a9cadc0db",
+      "fixture_bytes": 4160
+    },
+    {
+      "name": "spirv-val-raw_surface_3_5",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification010/gpu/synthetic-spirv/raw_surface_3_5.spv"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "spirv-val-raw_surface_3_5.stdout.txt",
+      "stderr": "spirv-val-raw_surface_3_5.stderr.txt",
+      "fixture_sha256": "acd7aae4465c30e321efffdeffa29360e77f004c052fe308571ce36b7ef46c73",
+      "fixture_bytes": 4180
+    },
+    {
+      "name": "spirv-val-raw_surface_4_4",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification010/gpu/synthetic-spirv/raw_surface_4_4.spv"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "spirv-val-raw_surface_4_4.stdout.txt",
+      "stderr": "spirv-val-raw_surface_4_4.stderr.txt",
+      "fixture_sha256": "6ad673ccc870f9f63475b3b26206880f3f6d35f1064c958ddbedc6548ed60453",
+      "fixture_bytes": 4256
+    },
+    {
+      "name": "spirv-val-raw_surface_4_5",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification010/gpu/synthetic-spirv/raw_surface_4_5.spv"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "spirv-val-raw_surface_4_5.stdout.txt",
+      "stderr": "spirv-val-raw_surface_4_5.stderr.txt",
+      "fixture_sha256": "2515b105e16af73c5b19b1ea7093c346b49c7e3ef46ae135937ff7a510bdbd9b",
+      "fixture_bytes": 4276
+    },
+    {
+      "name": "spirv-val-raw_surface_5_4",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification010/gpu/synthetic-spirv/raw_surface_5_4.spv"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "spirv-val-raw_surface_5_4.stdout.txt",
+      "stderr": "spirv-val-raw_surface_5_4.stderr.txt",
+      "fixture_sha256": "074f57216f935ce0a2be97738a565c14566cbba4079ff685a1783f53015ec662",
+      "fixture_bytes": 2240
+    },
+    {
+      "name": "spirv-val-raw_surface_5_5",
+      "argv": [
+        "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/spirv-tools/bin/spirv-val",
+        "--target-env",
+        "vulkan1.3",
+        "/workspace/scratch/2bcebaed64a4/verification010/gpu/synthetic-spirv/raw_surface_5_5.spv"
+      ],
+      "cwd": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+      "exit_code": 0,
+      "stdout": "spirv-val-raw_surface_5_5.stdout.txt",
+      "stderr": "spirv-val-raw_surface_5_5.stderr.txt",
+      "fixture_sha256": "503aec32dd6bc2ace723312d252d347f8c41fcb5c2cc566cecba13d4ad608a42",
+      "fixture_bytes": 2260
+    }
+  ],
+  "shader_host_build": {
+    "compiler": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+    "compiler_library_path": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/x86_64-linux-gnu",
+    "translation_units": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/shader.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/decode.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/corpus.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/shipped.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/spirv_translate.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/spirv_compute.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/structure.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/shared_reach.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/registers.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/forms.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/dataflow.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/direct_eval.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/emit_int.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/emit_float.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/emit_memory.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/emit_texture.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/emit_io.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/emit_flow.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/fuse.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/warp_idioms.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/sm86_lone.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/sm86_decode.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/sm86_translate.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/sm86_eval.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/advanced_blend_spirv.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/coverage_spirv.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/capture_tiles_spirv.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/depth_stencil_spirv.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/write_log.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/minmax_spirv.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/hmma_bench.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/gpu/shader/sm53_sail.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/utilities/spirv_emit.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/utilities/spirv_opt.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/support/spv_eval.c",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/shader_direct_regressions.c"
+    ],
+    "flags": [
+      "-std=gnu23",
+      "-O1",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DVK_NO_PROTOTYPES"
+    ],
+    "include_directories": [
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/src",
+      "/workspace/scratch/2bcebaed64a4/gpu-tests/generated",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/tests",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0",
+      "/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include"
+    ],
+    "link_flags": [
+      "-Wl,--gc-sections",
+      "-lm",
+      "-lpthread"
+    ],
+    "generation": "The restored build-harmony decodetree-host and sailgen-host tools ran their exact build.ninja commands with only -o changed to gpu-tests/generated. No target-native objects were linked into the host test."
+  },
+  "diagnostics_build": {
+    "compiler": "cc",
+    "flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-I.cache/cpm/vulkan-headers/v1.4.367/include",
+      "tests/vk_pipeline_diagnostics.c",
+      "-pthread"
+    ],
+    "sanitizers": [
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer"
+    ],
+    "asan_options": "detect_leaks=0",
+    "leak_sanitizer": "not_run",
+    "tested_boundaries": [
+      "actual SPIR-V bytes and input lifetime",
+      "graphics/layout structure capture",
+      "concurrent in-flight reservations not overwritten",
+      "driver result begin/complete",
+      "byte caps and module-cache eviction",
+      "current/previous rotation and repeat-init retention",
+      "symlink and hardlink rejection before truncation",
+      "reported fsync failures",
+      "real uid65534 access through search-only (0111) ancestor to an accessible application anchor",
+      "GPL link library handles explicitly mark missing referenced object state INCOMPLETE"
+    ],
+    "exact_normal_command": [
+      "cc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-I.cache/cpm/vulkan-headers/v1.4.367/include",
+      "tests/vk_pipeline_diagnostics.c",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/gpu-tests/vk_pipeline_diagnostics"
+    ],
+    "exact_sanitized_command": [
+      "cc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-I.cache/cpm/vulkan-headers/v1.4.367/include",
+      "tests/vk_pipeline_diagnostics.c",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-o",
+      "/workspace/scratch/2bcebaed64a4/gpu-tests/vk_pipeline_diagnostics_asan"
+    ],
+    "compiler_version": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "source_sha256": {
+    "src/nx/gpu/shader/forms.c": "e8aa4f9d86033c0e7f650f7482e65d41ab90e083054a5794d309bb775883c94b",
+    "src/nx/gpu/shader/spirv_translate.c": "05f925b96edbe459c0dc28d510e9a35f309683a22e4f5ed6a9d110bebe7fd424",
+    "src/nx/gpu/shader/emit_texture.c": "6290b418b447b7ad58f00cb1be482e84de845ff93258567bac3cef1cf9e380b1",
+    "src/nx/gpu/vk/pipeline_diagnostics.h": "86d3df1c02ccd3e1efcc1df2722a1f49d5424c5a8e7580fb57159fd2e9c2b7e5",
+    "src/nx/gpu/vk/pipeline.c": "5157523636bc133e1edf9e2d73bb17a7f716ec5833fd8617d8de9f423eea67f3",
+    "tests/vk_pipeline_diagnostics.c": "5ce73d575a2c2c61e506a052feed53bbd95b2934e0f9c506d1fdaba8ed34b826",
+    "tests/shader_direct_regressions.c": "77f1796b019ff7f261af2b85ffcdc543868cc4fcd24e73f2758498451ebcfad8",
+    "tests/shader_direct_test.py": "cc30c8ae64eedc3e153b28f55fd28f165e17a4a69ab95f23de19bc5dc8ecb437"
+  }
+}

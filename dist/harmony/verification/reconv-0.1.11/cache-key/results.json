@@ -1,0 +1,40 @@
+{
+  "scope": "Host-only production key and real pipeline_file.c disk-cache integration; no GPU/Vulkan driver. Build identity and device held fixed, only maximal_reconvergence differs.",
+  "baseline": {
+    "commit": "c047290875764ee74a10b308fbfff5da09a5a3d3",
+    "pipeline_c_sha256": "5157523636bc133e1edf9e2d73bb17a7f716ec5833fd8617d8de9f423eea67f3",
+    "build_exit": 0,
+    "test_exit": 1,
+    "expected_failure": "The production SPIR-V key tails are equal for feature values 0 and 1.",
+    "log": "baseline-test.log"
+  },
+  "fixed": {
+    "build_exit": 0,
+    "test_exit": 0,
+    "checks": 70,
+    "log": "fixed-test.log",
+    "compiler_warnings_as_errors": true,
+    "features_tested": [
+      "1 to 0",
+      "0 to 1"
+    ],
+    "actual_key_prefix_unchanged": true,
+    "only_changed_tail_field": "reconvergence",
+    "per_transition": {
+      "source_rebuild_callbacks": 2,
+      "old_shader_load_callbacks": 0,
+      "source_less_shader_dropped": true,
+      "pipeline_mapped_to_new_source_modules": true,
+      "subsequent_same_key_warm_read": true
+    }
+  },
+  "source_sha256": {
+    "src/nx/gpu/vk/pipeline.c": "65607ebc23d86ed1a2115e3b313fb5147cd1b6dae1834c6d53d1ad42d7905925",
+    "tests/vk_pipeline_file_key.c": "bc13318efdfa927c886b5d64ad1ddd13ecd039b65d8002efa43f6f4619890a84",
+    "tests/CMakeLists.txt": "5215e0b7398cd36e11d4cae5774e0ef5aa92e17ddca35634f9ba6595d25743f1"
+  },
+  "not_run": [
+    "Full CMake host test configuration (uses standalone exact source build command instead).",
+    "Maleoon driver execution."
+  ]
+}

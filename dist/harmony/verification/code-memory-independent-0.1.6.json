@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "Read-only source review; no test rerun or phone execution",
+  "initial_blocker": "MAP_FIXED begin failure could lose reservation ownership and failed begin range was not tracked",
+  "blocker_resolved": "All helper transitions now use mprotect; entire attempted begin range tracked before the call, failed discard poisons loader",
+  "source_sha256": {
+    "src/common/cpu/recompiler/loader/code_loader.c": "b157a141ebfb191203b949bf7267e84be632d9c9663ff79913903d596bea8697",
+    "src/common/cpu/recompiler/loader/code_loader_int.h": "3c3364bd6c8eacf2800c1200129b2ab302ffc645cc6d88868685e8914bcc9753",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.h": "ccefa78474d8c96d6864bec1f7a30a1f17acf98ab8e242dd4ea0ac1abdb0a546",
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c": "74f2267ac6902dee965090f680a6258c86fa7a9cd3c243d5a589a0d1461c586b",
+    "src/common/cpu/recompiler/loader/pack_loader.c": "13cfbb11675b5c4b6d648ff9b951073df8a84b99414b7f31eae896839131fb79"
+  }
+}

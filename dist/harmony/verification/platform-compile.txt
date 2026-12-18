@@ -1,0 +1,505 @@
+ScarletNX OpenHarmony platform compile and component link verification
+Recorded UTC: 2026-11-28T18:27:05.891187+00:00
+Scope: actual ScarletNX sources compiled for aarch64-linux-ohos using the real OHOS SDK sysroot and runtime libraries.
+This is compile/link evidence only. No phone execution, game compatibility, Vulkan rendering or complete HAP installation is claimed.
+The temporary linked component is a validation artifact outside the app project; it is not an emulator app and is not packaged in the HAP.
+
+[upstream checkout]
+$ git rev-parse HEAD
+972773b3784386dcdf6b2948bd784ac35bdd1a7e
+exit_status=0
+
+[compiler]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --version
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/bin
+exit_status=0
+SDK metadata: {
+  "apiVersion": "26",
+  "displayName": "Native",
+  "meta": {
+    "metaVersion": "3.0.2"
+  },
+  "path": "native",
+  "platformVersion": "26.0.0",
+  "releaseType": "Release",
+  "version": "26.0.0.105"
+}
+Compiler resource include: /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/lib/clang/19/include
+Compiler resource libraries: /workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib
+LD_LIBRARY_PATH=/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/lib
+Generated verification headers use the upstream generators, not replacement declarations or stubs.
+
+[settings headers]
+$ /workspace/scratch/2bcebaed64a4/ohos-platform-check/settingsgen --out /workspace/scratch/2bcebaed64a4/ohos-platform-check --bans src/common/gpu/vk/extension_bans.txt --hooks src/nx/nn/hooks.hook src/nx/runtime/settings.txt
+exit_status=0
+
+[A64 decoder headers]
+$ /workspace/scratch/2bcebaed64a4/ohos-platform-check/decodetree --a64-profile src/common/cpu/aarch64/decode/a64.profile --a64-header /workspace/scratch/2bcebaed64a4/ohos-platform-check/a64_decode.h --a64-decoder /workspace/scratch/2bcebaed64a4/ohos-platform-check/a64_decode.inc src/common/cpu/aarch64/decode/a64.decode
+exit_status=0
+
+source_sha256 8dad7af38a8b6e96513ebc4a49e23e4dda71684e7ef20dc20315acd93cbac6cd src/common/platform/thread_spawn.c
+
+[compile src/common/platform/thread_spawn.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/common/platform/thread_spawn.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_thread_spawn.o
+exit_status=0
+
+source_sha256 abb761cd815e039de2a9e0edfe7d2b9b8ec1d4030b87ddc7673b719dc6dd58dd src/common/platform/thread.c
+
+[compile src/common/platform/thread.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/common/platform/thread.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_thread.o
+exit_status=0
+
+source_sha256 a9c52e72600520335ce7b1b01d2a6a45a92b2569b1b7a7b08f91d1459aa71f52 src/common/platform/vm.c
+
+[compile src/common/platform/vm.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/common/platform/vm.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_vm.o
+exit_status=0
+
+source_sha256 63cf6a985edeec38e3a463ddd39a08c527b0e9673a5075e0ac1c1dfa714585cb src/common/platform/dl.c
+
+[compile src/common/platform/dl.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/common/platform/dl.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_dl.o
+exit_status=0
+
+source_sha256 3873f98d0c3c24f9617d04412b94b4740d994ed22e8246481dafd82b4f5ea08f src/common/memory/host.c
+
+[compile src/common/memory/host.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/common/memory/host.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_memory_host.o
+exit_status=0
+
+source_sha256 dbbc2a78b3db4afdbb559f78a5b50afc8a58b32442a5bcde9142f6c22dd28b7b src/common/cpu/recompiler/loader/code_loader.c
+
+[compile src/common/cpu/recompiler/loader/code_loader.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/common/cpu/recompiler/loader/code_loader.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_code_loader.o
+exit_status=0
+
+source_sha256 0a33aca5f56681236987ce0c502c5891db84b02678eea077b67a955d95713297 src/nx/runtime/platform/plat_sdl.c
+
+[compile src/nx/runtime/platform/plat_sdl.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/platform/plat_sdl.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_plat_sdl.o
+exit_status=0
+
+source_sha256 ab474d09ccecf2e0a23002d7afab2e39f95141f792652e21a183fac2deedba91 src/nx/runtime/platform/plat_posix.c
+
+[compile src/nx/runtime/platform/plat_posix.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/platform/plat_posix.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_plat_posix.o
+exit_status=0
+
+source_sha256 7cdab0bac72e9a6a4fbe07f84f5be578e13674bb508fd272e3543fe578c326f4 src/nx/runtime/platform/joycon2_link.c
+
+[compile src/nx/runtime/platform/joycon2_link.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/platform/joycon2_link.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_joycon2_link.o
+exit_status=0
+
+source_sha256 b7c7b423eb909c87f0cf5cbf002834f2dfdadce6332d98f05954592470d47a20 src/nx/runtime/nce/nce_host.c
+
+[compile src/nx/runtime/nce/nce_host.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/nce/nce_host.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_nce_host.o
+exit_status=0
+
+source_sha256 e76dd7dc5cff05cfb7e597b2ef362f89b5211cc113825e51bf9f0cc45dc03cf1 src/nx/runtime/driver/driver.c
+
+[compile src/nx/runtime/driver/driver.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/driver/driver.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_driver.o
+exit_status=0
+
+source_sha256 639cf73adcd2cae4d881b4518a748023de980facfeace695b8ae8141747a9251 src/nx/runtime/driver/recompile.c
+
+[compile src/nx/runtime/driver/recompile.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/driver/recompile.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_recompile.o
+exit_status=0
+
+source_sha256 59715ae62f1f57d1e36515cf59152587275a8f75be2f901632619e5cd0edb38d src/nx/runtime/entry.c
+
+[compile src/nx/runtime/entry.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/entry.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_entry.o
+exit_status=0
+
+source_sha256 04eed38884a685de6840839f4f104a8568c36542c3977b8d461926ce604a6a71 src/nx/runtime/ini.c
+
+[compile src/nx/runtime/ini.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -fPIC -std=c23 -O2 -Wall -Wextra -Werror -DSNX_WITH_RUNTIME=1 -DSNX_WITH_GUI=1 '-DSNX_TRACY_VERSION="0.15.0"' -I src -I /workspace/scratch/2bcebaed64a4/SDL-harmony/include -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -c src/nx/runtime/ini.c -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_ini.o
+exit_status=0
+
+source_sha256 31189a4eb0a13e80daa4d46a27e6d6bcf84a25bf479f0c18ebdbf1d8264cd06c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/guest_jit.c
+
+[compile with full target flags /runtime/guest_jit.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/ohos-clang -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0 -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/renderdoc_app/v1.46 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Werror=missing-prototypes -Werror=missing-variable-declarations -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_guest_jit.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/guest_jit.c
+exit_status=0
+
+source_sha256 cc55c231ad339b7b1cba7a0200e8a71ea3ca560dbff8f472f91906e1bcc53573 /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/platform/backend/sdl3.c
+
+[compile with full target flags /platform/backend/sdl3.c]
+$ /workspace/scratch/2bcebaed64a4/tooling/ohos-clang -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot '-DSNX_TRACY_VERSION="0.15.0"' -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0 -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/renderdoc_app/v1.46 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/rnnoise/v0.1.1/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/SDL-harmony/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Werror=missing-prototypes -Werror=missing-variable-declarations -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_sdl3.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/platform/backend/sdl3.c
+exit_status=0
+
+[link real platform components with no unresolved target symbols]
+$ /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 --target=aarch64-linux-ohos --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -resource-dir=/workspace/scratch/2bcebaed64a4/tooling/ohos-clang19-resource -B/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/bin -L/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/lib/aarch64-linux-ohos -shared -fPIC -Wl,--no-undefined /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_thread_spawn.o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_thread.o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_vm.o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_dl.o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_memory_host.o -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/libsnx-platform-sdk-check.so
+exit_status=0
+component_sha256 42d61fd5319e0300992ee4e64250d68c3e413858c909871334d2995c4c10d91d
+
+[ELF identity]
+$ readelf -h /workspace/scratch/2bcebaed64a4/ohos-platform-check/libsnx-platform-sdk-check.so
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          41432 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         11
+  Size of section headers:           64 (bytes)
+  Number of section headers:         38
+  Section header string table index: 36
+exit_status=0
+
+[dynamic dependencies]
+$ readelf -d /workspace/scratch/2bcebaed64a4/ohos-platform-check/libsnx-platform-sdk-check.so
+
+Dynamic section at offset 0x53b8 contains 24 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x0000000000000007 (RELA)               0x1960
+ 0x0000000000000008 (RELASZ)             240 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffff9 (RELACOUNT)          5
+ 0x0000000000000017 (JMPREL)             0x1a50
+ 0x0000000000000002 (PLTRELSZ)           1512 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x7560
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000006 (SYMTAB)             0x2e0
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000005 (STRTAB)             0x12d4
+ 0x000000000000000a (STRSZ)              1673 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0xd90
+ 0x0000000000000004 (HASH)               0xf3c
+ 0x0000000000000019 (INIT_ARRAY)         0x73a0
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x73a8
+ 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)
+ 0x000000000000000c (INIT)               0x5f5c
+ 0x000000000000000d (FINI)               0x5f70
+ 0x0000000000000000 (NULL)               0x0
+exit_status=0
+
+[relocations]
+$ readelf -rW /workspace/scratch/2bcebaed64a4/ohos-platform-check/libsnx-platform-sdk-check.so
+
+Relocation section '.rela.dyn' at offset 0x1960 contains 10 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+00000000000073a0  0000000000000403 R_AARCH64_RELATIVE                        409c
+00000000000073a8  0000000000000403 R_AARCH64_RELATIVE                        5f40
+00000000000073b0  0000000000000403 R_AARCH64_RELATIVE                        4110
+0000000000008770  0000000000000403 R_AARCH64_RELATIVE                        8770
+0000000000008790  0000000000000403 R_AARCH64_RELATIVE                        2284
+0000000000007538  0000000100000401 R_AARCH64_GLOB_DAT     0000000000000000 __register_frame_info + 0
+0000000000007540  0000000200000401 R_AARCH64_GLOB_DAT     0000000000000000 __at_fini + 0
+0000000000007548  0000000300000401 R_AARCH64_GLOB_DAT     0000000000000000 __cxa_finalize + 0
+0000000000007550  0000000400000401 R_AARCH64_GLOB_DAT     0000000000000000 __deregister_frame_info + 0
+0000000000007558  0000002300000401 R_AARCH64_GLOB_DAT     0000000000000000 stderr + 0
+
+Relocation section '.rela.plt' at offset 0x1a50 contains 63 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000007578  0000000100000402 R_AARCH64_JUMP_SLOT    0000000000000000 __register_frame_info + 0
+0000000000007580  0000000200000402 R_AARCH64_JUMP_SLOT    0000000000000000 __at_fini + 0
+0000000000007588  0000000300000402 R_AARCH64_JUMP_SLOT    0000000000000000 __cxa_finalize + 0
+0000000000007590  0000000400000402 R_AARCH64_JUMP_SLOT    0000000000000000 __deregister_frame_info + 0
+0000000000007598  0000000500000402 R_AARCH64_JUMP_SLOT    0000000000000000 malloc + 0
+00000000000075a0  0000000600000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_attr_init + 0
+00000000000075a8  0000000700000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_attr_setdetachstate + 0
+00000000000075b0  0000000800000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_attr_setstacksize + 0
+00000000000075b8  0000000900000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_create + 0
+00000000000075c0  0000000a00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_attr_destroy + 0
+00000000000075c8  0000000b00000402 R_AARCH64_JUMP_SLOT    0000000000000000 free + 0
+00000000000075d0  0000000c00000402 R_AARCH64_JUMP_SLOT    0000000000000000 __errno_location + 0
+00000000000075d8  0000000d00000402 R_AARCH64_JUMP_SLOT    0000000000000000 sigaltstack + 0
+00000000000075e0  0000000e00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_exit + 0
+00000000000075e8  0000000f00000402 R_AARCH64_JUMP_SLOT    0000000000000000 sched_setscheduler + 0
+00000000000075f0  0000005500000402 R_AARCH64_JUMP_SLOT    0000000000005c88 __emutls_get_address + 0
+00000000000075f8  0000001000000402 R_AARCH64_JUMP_SLOT    0000000000000000 vsnprintf + 0
+0000000000007600  0000006e00000402 R_AARCH64_JUMP_SLOT    0000000000004540 pm_wait_note + 0
+0000000000007608  0000001100000402 R_AARCH64_JUMP_SLOT    0000000000000000 syscall + 0
+0000000000007610  0000001200000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_once + 0
+0000000000007618  0000001300000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_setspecific + 0
+0000000000007620  0000001400000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_mutex_init + 0
+0000000000007628  0000001500000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_mutex_destroy + 0
+0000000000007630  0000001600000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_mutex_trylock + 0
+0000000000007638  0000001700000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_mutex_lock + 0
+0000000000007640  0000001800000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_mutex_unlock + 0
+0000000000007648  0000001900000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_condattr_init + 0
+0000000000007650  0000001a00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_condattr_setclock + 0
+0000000000007658  0000001b00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_cond_init + 0
+0000000000007660  0000001c00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_condattr_destroy + 0
+0000000000007668  0000001d00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_cond_signal + 0
+0000000000007670  0000001e00000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_cond_broadcast + 0
+0000000000007678  0000001f00000402 R_AARCH64_JUMP_SLOT    0000000000000000 clock_gettime + 0
+0000000000007680  0000002000000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_cond_timedwait + 0
+0000000000007688  0000002100000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_cond_wait + 0
+0000000000007690  0000002200000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_key_create + 0
+0000000000007698  0000002400000402 R_AARCH64_JUMP_SLOT    0000000000000000 strerror + 0
+00000000000076a0  0000002500000402 R_AARCH64_JUMP_SLOT    0000000000000000 fprintf + 0
+00000000000076a8  0000003a00000402 R_AARCH64_JUMP_SLOT    00000000000052e4 plat_mem_page + 0
+00000000000076b0  0000002600000402 R_AARCH64_JUMP_SLOT    0000000000000000 sysconf + 0
+00000000000076b8  0000003e00000402 R_AARCH64_JUMP_SLOT    0000000000005308 plat_mem_reserve + 0
+00000000000076c0  0000002700000402 R_AARCH64_JUMP_SLOT    0000000000000000 mmap + 0
+00000000000076c8  0000002800000402 R_AARCH64_JUMP_SLOT    0000000000000000 munmap + 0
+00000000000076d0  0000003b00000402 R_AARCH64_JUMP_SLOT    0000000000005438 plat_mem_commit + 0
+00000000000076d8  0000003f00000402 R_AARCH64_JUMP_SLOT    00000000000054a4 plat_mem_decommit + 0
+00000000000076e0  0000005400000402 R_AARCH64_JUMP_SLOT    00000000000054dc plat_mem_protect + 0
+00000000000076e8  0000002900000402 R_AARCH64_JUMP_SLOT    0000000000000000 mprotect + 0
+00000000000076f0  0000004300000402 R_AARCH64_JUMP_SLOT    00000000000054fc plat_mem_release + 0
+00000000000076f8  0000002a00000402 R_AARCH64_JUMP_SLOT    0000000000000000 dlopen + 0
+0000000000007700  0000002b00000402 R_AARCH64_JUMP_SLOT    0000000000000000 dlerror + 0
+0000000000007708  0000002c00000402 R_AARCH64_JUMP_SLOT    0000000000000000 snprintf + 0
+0000000000007710  0000002d00000402 R_AARCH64_JUMP_SLOT    0000000000000000 dlsym + 0
+0000000000007718  0000002e00000402 R_AARCH64_JUMP_SLOT    0000000000000000 dlclose + 0
+0000000000007720  0000002f00000402 R_AARCH64_JUMP_SLOT    0000000000000000 dl_iterate_phdr + 0
+0000000000007728  0000003000000402 R_AARCH64_JUMP_SLOT    0000000000000000 madvise + 0
+0000000000007730  0000003100000402 R_AARCH64_JUMP_SLOT    0000000000000000 ftruncate + 0
+0000000000007738  0000003200000402 R_AARCH64_JUMP_SLOT    0000000000000000 close + 0
+0000000000007740  0000003300000402 R_AARCH64_JUMP_SLOT    0000000000000000 memcpy + 0
+0000000000007748  0000003400000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_getspecific + 0
+0000000000007750  0000003500000402 R_AARCH64_JUMP_SLOT    0000000000000000 realloc + 0
+0000000000007758  0000003600000402 R_AARCH64_JUMP_SLOT    0000000000000000 memset + 0
+0000000000007760  0000003700000402 R_AARCH64_JUMP_SLOT    0000000000000000 abort + 0
+0000000000007768  0000003800000402 R_AARCH64_JUMP_SLOT    0000000000000000 pthread_key_delete + 0
+exit_status=0
+TEXTREL present: False
+TPREL relocation present: False
+
+Diagnostic path review:
+- AOT loading uses the actual system dlopen. Final failure includes the full module path and the original dlerror; fallback attempts report their own errors to stderr.
+- JIT loader refusal contains mmap/memfd errno or membarrier registration/publication error. Failed publication never returns code to callers.
+- guest_jit logs a start refusal, and its first unresolved code miss preserves the concrete loader failure. Per-batch JIT failures log guest PC and compilation error.
+- OHOS uses the mobile cache opt key 0, matching Android/iOS. The current native backend has no LLVM optimization levels; this does not assert an O0 code-generation requirement.
+- NCE is disabled because no OHOS NCE TLS bridge exists. Standard AOT/JIT helpers use the real native backend. No initial-exec TLS is compiled from nce_host.c.
+
+RESULT: PASS: all 16 source objects and the five-component strict target link succeeded.
+
+Supplemental startup/lifecycle review and new diagnostics verification
+
+source_sha256 de190971eda98da9d619425f6578e46e974a78e76dc76ea7554734c695cdbdb6 /workspace/scratch/2bcebaed64a4/ScarletNX/src/common/utilities/common.c
+$ /workspace/scratch/2bcebaed64a4/tooling/ohos-clang -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot '-DSNX_CPU_INCLUDE="/workspace/scratch/2bcebaed64a4/ScarletNX/src/common/cpu/aarch64"' '-DSNX_HOST_COMPILER="/workspace/scratch/2bcebaed64a4/tooling/ohos-clang"' '-DSNX_SOURCE_INCLUDE="/workspace/scratch/2bcebaed64a4/ScarletNX/src"' -D_CRT_SECURE_NO_WARNINGS -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/libdeflate/v1.26 -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/cgltf/v1.15 -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_common_utilities.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/common/utilities/common.c
+exit_status=0
+
+source_sha256 ef3ff0d9fb4d554d44ac96fbcbc5c0f2c7145edb61361a1b339d46ae93cb2c6b /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/platform/log.c
+$ /workspace/scratch/2bcebaed64a4/tooling/ohos-clang -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot '-DSNX_TRACY_VERSION="0.15.0"' -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0 -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/renderdoc_app/v1.46 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/rnnoise/v0.1.1/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/SDL-harmony/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Werror=missing-prototypes -Werror=missing-variable-declarations -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_runtime_log.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/platform/log.c
+exit_status=0
+
+source_sha256 c3d80cdcf79acb89fce418e5d1199eeb6809a00b86722f8a202faba9c1dfbf6e /workspace/scratch/2bcebaed64a4/ScarletNX/src/multicall/main.c
+$ /workspace/scratch/2bcebaed64a4/tooling/ohos-clang -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DSNX_MULTICALL_GUI -DSNX_MULTICALL_SWITCH -DVK_NO_PROTOTYPES -Dscarletnx_EXPORTS -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0 -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/renderdoc_app/v1.46 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/svcgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/hookgen/snx_hle -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/snx_hle-swipc -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/hookgen/snx_gpu -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/xxhash/v0.8.4 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/SDL-harmony/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Wall -Wextra -Werror=missing-prototypes -Werror=missing-variable-declarations -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_multicall_main.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/multicall/main.c
+exit_status=0
+
+source_sha256 9d3f1a3c4ec3e98f8efb1657c02836d3b8d9cf7f6ffb69a0f04fdb930d23e19c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/entry.c
+$ /workspace/scratch/2bcebaed64a4/tooling/ohos-clang -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DSNX_WITH_GUI -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0 -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/renderdoc_app/v1.46 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/svcgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/hookgen/snx_hle -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/snx_hle-swipc -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/nx/hookgen/snx_gpu -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/xxhash/v0.8.4 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/include-revision -isystem /workspace/scratch/2bcebaed64a4/SDL-harmony/include -isystem /workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/miniz/3.1.2 -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Werror=missing-prototypes -Werror=missing-variable-declarations -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_entry.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/entry.c
+exit_status=0
+
+Compiled multicall entry symbol:
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .text.SDL_main
+     8: 0000000000000000   268 FUNC    GLOBAL DEFAULT    3 SDL_main
+Supplemental result: PASS: 4 target objects, including latest entry.c, and GLOBAL DEFAULT SDL_main.
+
+OHOS log-privacy/runtime-path hook verification (2026-11-28)
+
+Source: src/nx/runtime/driver/hactool/extkeys.c
+SHA256: 168498da216daddd7ad685b1d2ed8031b8162e5d5f21af70200a5b2f162951e6
+Command: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_FILE_OFFSET_BITS=64 -D_POSIX_C_SOURCE=200112L -D_POSIX_SOURCE -D__USE_MINGW_ANSI_STDIO=1 -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -w -include /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/snx_io.h -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_privacy_extkeys.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/extkeys.c -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument
+Exit status: 0
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          15168 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         24
+  Section header string table index: 1
+
+Source: src/nx/runtime/driver/hactool/pki.c
+SHA256: 412198aafb92e271c91156e7e95df18969b5dc67bae49f0a93504e2537bc9498
+Command: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -D_BSD_SOURCE -D_DEFAULT_SOURCE -D_FILE_OFFSET_BITS=64 -D_POSIX_C_SOURCE=200112L -D_POSIX_SOURCE -D__USE_MINGW_ANSI_STDIO=1 -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -w -include /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/snx_io.h -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_privacy_pki.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/pki.c -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument
+Exit status: 0
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          70456 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         30
+  Section header string table index: 1
+
+Source: src/nx/runtime/main.c
+SHA256: ea175f0f66bc0d00da2e26649d2a5759e5bbd302e1a24da9023c0624511a1834
+Command: /workspace/scratch/2bcebaed64a4/tooling/ohos-clang --target=aarch64-linux-ohos --gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm --sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot -DSNX_WITH_GUI -DVK_NO_PROTOTYPES -I/workspace/scratch/2bcebaed64a4/ScarletNX/src -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/volk/vulkan-sdk-1.4.363.0 -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/renderdoc_app/v1.46 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64 -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/settingsgen -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/vulkan-headers/v1.4.367/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/openssl/include -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/lz4/v1.10.0/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/zstd/v1.5.7/lib -I/workspace/scratch/2bcebaed64a4/ScarletNX/.cache/cpm/yyjson/0.13.0/src -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security -D__MUSL__ -O2 -g0 -std=gnu23 -fPIC -Werror=missing-prototypes -Werror=missing-variable-declarations -pthread -Werror=atomic-implicit-seq-cst -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/ohos_privacy_main.o -c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/main.c -I /workspace/scratch/2bcebaed64a4/ohos-platform-check -Wno-unused-command-line-argument
+Exit status: 0
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          76968 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         66
+  Section header string table index: 1
+
+These are actual source objects built against the OHOS SDK. No device or game execution is claimed.
+
+Host execution of actual extkeys.c and pki.c with __OHOS__ defined (synthetic values only)
+Command: cc -std=gnu2x -O1 -ffunction-sections -fdata-sections -include stdlib.h -I /workspace/scratch/2bcebaed64a4/ScarletNX/src /workspace/scratch/2bcebaed64a4/ohos-platform-check/hactool_privacy_check.c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/extkeys.c /workspace/scratch/2bcebaed64a4/ScarletNX/src/nx/runtime/driver/hactool/pki.c -Wl,--gc-sections -D__OHOS__=1 -o /workspace/scratch/2bcebaed64a4/ohos-platform-check/hactool-privacy-ohos-host
+Unused crypto derivation functions removed by section GC, no crypto stubs supplied.
+length: PASS
+hex: PASS
+valid: PASS
+title_id: PASS
+title_value: PASS
+unknown: PASS
+duplicate: PASS
+pki: PASS
+desktop length error remains unchanged: PASS
+Invalid length/hex/title ID/title key/unknown prod key/duplicate ID never echoed synthetic key strings.
+Valid hex parsing preserved expected bytes; pki inventory kept more than 200 names but no key bytes.
+This is a host regression check of OHOS conditional logging, not a phone runtime test.
+
+Independent inspection of first successful native shared libraries
+{
+  "snapshot": "first successful native build, before final SDL patch rebuild",
+  "artifacts": [
+    {
+      "file": "build-harmony/libmain.so",
+      "bytes": 84533472,
+      "sha256": "3aabc2d52af31b1edb542b26f46929d3fb65d8d3d1c0456f7561bcebc27659b1",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libmain.so"
+      ],
+      "needed": [
+        "libhilog_ndk.z.so",
+        "libace_napi.z.so",
+        "libSDL3.so",
+        "libc++_shared.so",
+        "libc.so"
+      ],
+      "strong_imports": 743,
+      "unresolved_against_SDK_dependency_exports": [],
+      "load_align_bytes": 4096,
+      "rwx_load_segments": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_TLS_segment": false
+    },
+    {
+      "file": "build-harmony/_deps/sdl3-build/libSDL3.so",
+      "bytes": 2289424,
+      "sha256": "676b4b01f6d08ab527a17b83201644e7fcf53b89a2c0b3196b1e4a0c54ca633f",
+      "format": "ELF64 little-endian ET_DYN AArch64",
+      "soname": [
+        "libSDL3.so"
+      ],
+      "needed": [
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libdeviceinfo_ndk.z.so",
+        "librawfile.z.so",
+        "libhilog_ndk.z.so",
+        "libohcommonevent.so",
+        "libability_runtime.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohimage.so",
+        "libimage_receiver.so",
+        "libnative_image.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libpasteboard.so",
+        "libudmf.so",
+        "libc.so"
+      ],
+      "strong_imports": 353,
+      "unresolved_against_SDK_dependency_exports": [],
+      "load_align_bytes": 4096,
+      "rwx_load_segments": false,
+      "executable_stack": false,
+      "textrel": false,
+      "rpath": false,
+      "static_TLS_segment": false
+    }
+  ],
+  "required_defined_functions": [
+    "SDL_main",
+    "snx_switch_main",
+    "snx_main",
+    "snx_driver",
+    "gui_harmony_played",
+    "gui_harmony_game_log",
+    "gui_harmony_logs_export",
+    "snx_jit_service_new",
+    "snx_code_load",
+    "snx_code_publish",
+    "snx_build_module_a64"
+  ],
+  "dependency_closure_library_count": 20,
+  "emutls_provider": [
+    "libc++_shared.so"
+  ],
+  "embedded_rtlib": {
+    "bytes": 61536,
+    "format": "ELF64 little-endian ET_REL AArch64",
+    "matches_build_rtlib_object_byte_for_byte": true,
+    "sha256": "080a761a8d5e90ce21d40aef9481d4f9d716af262c49ec2e2ddfc963e0ae57a6"
+  },
+  "ABI": "snx_module_abi disassembles to mov w0,#19; ret",
+  "limitation": "Static SDK and ELF inspection only, not OS dynamic loader/JIT/game execution."
+}
+SDK llvm-readelf decodes .note.ohos.ident as OHOS NT_VERSION 1; this is not an API-level compatibility claim.
+GNU readelf warns on its 8-byte alignment; the SDK tool accepts it. No binary was altered.
+NCE thread entry disassembly calls fatal; the unsupported implementation is explicitly rejected.
+Updated SDL handoff patch exactly matched SDL-harmony git diff and passed git diff --check.

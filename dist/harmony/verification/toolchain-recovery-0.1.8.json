@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "scope": "Official public HarmonyOS Command Line Tools recovery feasibility; production sources unchanged",
+  "status": "blocked_before_download",
+  "archive_downloaded": false,
+  "archive_sha256": null,
+  "official_expected_archive_sha256": null,
+  "known_previous_sdk": "26.0.0.105",
+  "previous_clt_exact_version_confirmed": false,
+  "restored_legacy_build_note_hvigor": "6.26.4",
+  "official_compatible_tools": [
+    {"clt": "26.0.0.851", "hvigor": "6.26.8", "ohpm": "26.0.0.630", "node": "24.14.1", "sdk_release": "26.0.0", "openharmony_sdk": "26.0.0.105"},
+    {"clt": "26.0.0.865", "hvigor": "6.26.9", "ohpm": "26.0.0.630", "node": "24.14.1", "sdk_release": "26.0.0", "openharmony_sdk": "26.0.0.105"}
+  ],
+  "host": {
+    "architecture": "x86_64",
+    "java": "/usr/bin/java",
+    "java_version": "OpenJDK 21.0.13.1",
+    "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "cmake_in_path": false,
+    "unzip": "/usr/bin/unzip"
+  },
+  "checks": [
+    {"url": "https://developer.huawei.com/consumer/cn/download/", "method": "local Python urllib HEAD, timeout 15 seconds", "result": "HTTP Error 403: Forbidden"},
+    {"url": "https://developer.huawei.com/consumer/cn/download/command-line-tools-for-hmos", "method": "web open", "result": "Huawei account sign-in page; no public archive link exposed"},
+    {"method": "Search restored project text for commandline-tools-linux / developer download archive / 26.0.0.851", "result": "No official archive URL or original package hash found"},
+    {"method": "Search official Huawei documentation", "result": "Compatible versions confirmed; no unauthenticated official archive URL recovered"}
+  ],
+  "limitations": [
+    "No authenticated browser or account session was probed.",
+    "No login wall or network restriction was bypassed.",
+    "No third-party SDK mirror was used.",
+    "No replacement or synthetic SDK was created.",
+    "Historical SDK version is verified from restored evidence; exact previous CLT version is not established by those files."
+  ],
+  "official_sources": [
+    "https://developer.huawei.com/consumer/cn/download/command-line-tools-for-hmos",
+    "https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/deveco-studio-new-features-2600/",
+    "https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-2600/",
+    "https://developer.huawei.com/consumer/en/doc/HarmonyOS-Guides/ide-commandline-get/",
+    "https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-command-line-building-app"
+  ]
+}

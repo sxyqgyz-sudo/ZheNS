@@ -1,0 +1,24 @@
+ScarletNX 0.1.1 key-path regression evidence
+Scope: host execution of actual setup, container lookup and file helpers; synthetic text only.
+No device, signing, actual game or real key data was used.
+Both compiler invocations completed with exit code 0.
+
+Build command (completed): /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 -std=gnu23 -O1 -g -Isrc -I.cache/cpm/libdeflate/v1.26 -ffunction-sections -fdata-sections tests/harmony_keys.c src/common/utilities/setup.c src/common/utilities/base.c src/common/utilities/common.c src/common/platform/file_replace.c src/nx/runtime/driver/container.c -Wl,--gc-sections -D__OHOS__ -o /workspace/scratch/2bcebaed64a4/verification/key-import-fix/harmony-keys-test
+Run command: /workspace/scratch/2bcebaed64a4/verification/key-import-fix/harmony-keys-test
+Exit code: 0
+PASS 33 HarmonyOS private-key path and installer checks
+
+
+Build command (completed): /workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 -std=gnu23 -O1 -g -Isrc -I.cache/cpm/libdeflate/v1.26 -ffunction-sections -fdata-sections tests/harmony_keys.c src/common/utilities/setup.c src/common/utilities/base.c src/common/utilities/common.c src/common/platform/file_replace.c src/nx/runtime/driver/container.c -Wl,--gc-sections -o /workspace/scratch/2bcebaed64a4/verification/key-import-fix/desktop-keys-test
+Run command: /workspace/scratch/2bcebaed64a4/verification/key-import-fix/desktop-keys-test
+Exit code: 0
+PASS 31 desktop key-path compatibility checks
+
+
+Sources SHA256 (actual compiled inputs):
+db3bde8d86268bcb95cc8c36a1b762bbbc438e193635543ac0ae8a39465dd86a  tests/harmony_keys.c
+605f1ca5c7ec74538ca83ef812ca3ac2f24a0de3a8bc775d8b69eefce0c4e04d  src/common/utilities/setup.c
+31f21cc30ead2f1dfd0a5aa03563db3d4f70c0d60ea8589d673baf1ecf72a351  src/common/utilities/base.c
+de190971eda98da9d619425f6578e46e974a78e76dc76ea7554734c695cdbdb6  src/common/utilities/common.c
+f575616bc710e1055970ae7631bc418beae8713b75f99599f651df7828ba2f42  src/common/platform/file_replace.c
+23fda5c0d7793de8571f09d4672362a27d7ae3ca5c3128d355ebd31ab09fc254  src/nx/runtime/driver/container.c

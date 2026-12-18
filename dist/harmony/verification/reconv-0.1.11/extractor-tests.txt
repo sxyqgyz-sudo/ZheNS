@@ -1,0 +1,1 @@
+PASS: 9 GPU capture extraction scenarios (exact bytes, deduplication, corruption, truncation, omissions, policy text, incomplete records, context recovery, reuse)

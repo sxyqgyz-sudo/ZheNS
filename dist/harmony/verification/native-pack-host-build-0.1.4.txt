@@ -1,0 +1,28 @@
+In file included from tests/harmony_native_pack.c:7:
+tests/runtime_variants.c: In function ‘logf_’:
+tests/runtime_variants.c:229:19: warning: null format string [-Wformat-truncation=]
+  229 |     if (lvl == 1) vsnprintf(g_logs + logs, sizeof g_logs - logs, fmt, again);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/common/utilities/base.c: In function ‘snx_format’:
+src/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]
+   79 |     int n = vsnprintf(NULL, 0, fmt, ap);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/common/utilities/common.c: In function ‘snx_threads’:
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+ 2160 |                    " %*c %*d %*d %*d %*d %*d %*u %*lu %*lu %*lu %*lu %llu %llu %*ld %*ld %*ld %*ld %*ld %*ld %llu",
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/utilities/common.c:2160:20: warning: use of assignment suppression and length modifier together in gnu_scanf format [-Wformat=]
+src/common/runtime/cas128.c:28: warning: ignoring ‘#pragma clang diagnostic’ [-Wunknown-pragmas]
+   28 | #pragma clang diagnostic push
+src/common/runtime/cas128.c:29: warning: ignoring ‘#pragma clang diagnostic’ [-Wunknown-pragmas]
+   29 | #pragma clang diagnostic ignored "-Watomic-alignment"
+src/common/runtime/cas128.c:85: warning: ignoring ‘#pragma clang diagnostic’ [-Wunknown-pragmas]
+   85 | #pragma clang diagnostic pop

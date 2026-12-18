@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "source": "/workspace/scratch/2bcebaed64a4/ScarletNX",
+  "sdk_native": "/workspace/scratch/2bcebaed64a4/tooling/sdk/native",
+  "c_compiler": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+  "cxx_compiler": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang++-19",
+  "compiler_versions": [
+    "Debian clang version 19.1.7 (3+b1)",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "host_cc": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+  "frontend_headers": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/lib/llvm-19/lib/clang/19/include",
+  "sdk_resource_libraries": "/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/lib/clang/15.0.4/lib",
+  "sdk_modified": false,
+  "target": "aarch64-linux-ohos",
+  "toolchain_probe": "real OHOS ARM64 C23/C++23 shared libraries linked; not executed",
+  "runtime_built": true,
+  "configure_argv": [
+    "/workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake",
+    "-S",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX",
+    "-B",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+    "-G",
+    "Ninja",
+    "-DCMAKE_TOOLCHAIN_FILE=/workspace/scratch/2bcebaed64a4/ScarletNX/cmake/ohos.cmake",
+    "-DSNX_OHOS_SDK_NATIVE=/workspace/scratch/2bcebaed64a4/tooling/sdk/native",
+    "-DSNX_OHOS_C_COMPILER=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang",
+    "-DSNX_OHOS_CXX_COMPILER=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/harmony-toolchain/ohos-clang++",
+    "-DSNX_HOST_CC=/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19",
+    "-DOHOS_ARCH=arm64-v8a",
+    "-DOHOS_STL=c++_shared",
+    "-DSNX_LTO=OFF",
+    "-DSNX_BUILD_TESTING=OFF",
+    "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+  ],
+  "native_libraries": [
+    {
+      "file": "libmain.so",
+      "source": "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/libmain.so",
+      "sha256": "b880a4cfdf45ea3367580462a9b9bb30a22df9f7bfd4ed4e111aa9efb340d969"
+    },
+    {
+      "file": "libSDL3.so",
+      "source": "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/_deps/sdl3-build/libSDL3.so",
+      "sha256": "3c51a553360aec9f9b6c4bde73dc460f4bd9c23160980125acecc35f72a444f1"
+    },
+    {
+      "file": "libc++_shared.so",
+      "source": "/workspace/scratch/2bcebaed64a4/tooling/sdk/native/llvm/lib/aarch64-linux-ohos/libc++_shared.so",
+      "sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274"
+    }
+  ]
+}

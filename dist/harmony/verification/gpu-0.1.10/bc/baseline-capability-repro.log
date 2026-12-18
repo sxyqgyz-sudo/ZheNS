@@ -1,0 +1,17 @@
+FAIL line 161: log line 2:
+  W vulkan: BCn textures (native_bc=1, the GPU samples no BCn, ETC2 not sampled): decoded on the GPU: BC1 to RGBA8, BC2 to RGBA8, BC3 to RGBA8, BC4 to R16, BC5 to RG16, BC6H to RGBA16F, BC7 to RGBA8
+not
+  W vulkan: BCn textures (native_bc=1, the GPU samples no BCn, ETC2 not sampled): decoded on the GPU: BC1 to RGBA8, BC2 to RGBA8, BC3 to RGBA8, BC4 to R16, BC5 to RG16F, BC6H to RGBA16F, BC7 to RGBA8
+FAIL line 157: BC feature but BC7 unsupported: Vulkan format 145 conversion 0, not 151 and 26
+FAIL line 157: sampled BC7 lacks transfer destination: Vulkan format 145 conversion 0, not 151 and 26
+FAIL line 157: BC7 cannot filter linearly: Vulkan format 145 conversion 0, not 151 and 26
+FAIL line 157: ETC2 cannot filter linearly: RGBA8: Vulkan format 151 conversion 26, not 37 and 26
+FAIL line 157: ETC2 sRGB absent: preserve sRGB in RGBA8: Vulkan format 152 conversion 26, not 43 and 26
+FAIL line 363: an unavailable sRGB twin must not be listed for a valid linear image
+FAIL line 157: ETC2 image usage rejected: decode BC2: Vulkan format 151 conversion 18, not 37 and 18
+FAIL line 157: BC5 signed decoded as half when normalized RG16 has no linear filtering: Vulkan format 78 conversion 23, not 83 and 23
+FAIL line 157: BC4 negative values use filterable half pixels: Vulkan format 71 conversion 21, not 76 and 21
+FAIL line 392: no linear normalized or half target: do not create unsupported BC5 image
+FAIL line 398: no supported decoded target: decline image creation
+FAIL line 412: sRGB-only image must retain its own supported format
+13 of 92 checks failed

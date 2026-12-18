@@ -1,0 +1,13 @@
+[
+  "java",
+  "-m",
+  "jdk.jartool/sun.tools.jar.Main",
+  "--create",
+  "--file",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/app_packing_tool.jar",
+  "--manifest",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/developtools_packing_tool-b2aa3f6abcdb0f2d3a63f5220019465e412fe22a/META-INF/packing_tool/MANIFEST.MF",
+  "-C",
+  "/workspace/scratch/2bcebaed64a4/tooling/packing-tools/classes",
+  "."
+]

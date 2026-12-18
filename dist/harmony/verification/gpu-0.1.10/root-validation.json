@@ -1,0 +1,61 @@
+{
+  "harmony_log": {
+    "status": "passed",
+    "checks": 113,
+    "compiler": "host cc",
+    "flags": [
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-format-truncation",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer"
+    ],
+    "sources": [
+      "tests/harmony_log.c",
+      "src/gui/harmony_log.c"
+    ],
+    "link_flags": [
+      "-pthread",
+      "-Wl,--wrap=write",
+      "-Wl,--wrap=pread",
+      "-Wl,--wrap=openat",
+      "-Wl,--wrap=fsync"
+    ],
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "leak_sanitizer": "not run: runtime cannot use LeakSanitizer under ptrace",
+    "scope": "Host synthetic filesystem inputs, actual log-export implementation"
+  },
+  "capture_extract": {
+    "status": "passed",
+    "scenarios": 7,
+    "command": [
+      "python",
+      "tests/harmony_capture_extract.py"
+    ],
+    "scope": "Exact binary roundtrip, hash/length/truncation/context validation; not SPIR-V semantics"
+  },
+  "independent_review": {
+    "status": "completed",
+    "resolved": [
+      "sRGB BC target requires usable linear twin for TSC override",
+      "GPL referenced library state marked INCOMPLETE",
+      "truncated capture context recovery",
+      "previous snapshot open errno preservation",
+      "nonblocking FIFO rejection before regular-file check"
+    ],
+    "scope": "Changed BC/upload/progress/capture/export code; no remaining blocking finding"
+  },
+  "phone_tested": false,
+  "source_sha256": {
+    "src/gui/harmony_log.c": "b42043eeb1fbb4b7af86137062cb0f7d701e53ffbaa251136db9a6de2cdebeca",
+    "src/gui/harmony_log.h": "c0f095debedbf841ebdb43e02e88e1eb09fa863968993ba688177082659df1c9",
+    "src/nx/runtime/main.c": "56584c727b96caff6cf600ac269c24ec28ef36ee72faaed7acb62549a6312c63",
+    "tests/harmony_log.c": "71e39fdd15d684d380409a3b5ac9de15e6d7d62605ca05c94db29f7799862a2d",
+    "scripts/extract-harmony-gpu-captures.py": "8a26b6e60340775e94e88ec83161b31278dd5310f75623f7eb211217a58a9166",
+    "tests/harmony_capture_extract.py": "c80997a210a8a01ccedf48fd1bdb186a25d42110fa4b58c787b4751492c1efbd"
+  }
+}

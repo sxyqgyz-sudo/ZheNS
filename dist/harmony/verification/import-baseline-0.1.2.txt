@@ -1,0 +1,5 @@
+Command: cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc -Isrc/gui tests/harmony_import.c /workspace/scratch/2bcebaed64a4/verification/import-commit-0.1.2/harmony_import_before.c -Wl,--wrap=write,--wrap=fsync,--wrap=linkat,--wrap=renameat2 -pthread -o /workspace/scratch/2bcebaed64a4/verification/import-commit-0.1.2/import-baseline
+Compile exit: 0
+Run with ASAN_OPTIONS=detect_leaks=0 and --expect-link-permission-failure
+PASS: reproduced baseline linkat EACCES: Cannot commit the imported file: Permission denied (10 checks)
+Run exit: 0

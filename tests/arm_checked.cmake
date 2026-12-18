@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 the ScarletNX contributors
+if(CMAKE_CROSSCOMPILING OR NOT TARGET snx_ctr_cpu)
+    message(FATAL_ERROR "SNX_TEST_ARM_AOT requires a native build with SNX_BUILD_3DS=ON")
+endif()
+if(NOT SNX_BUILD_NX AND NOT SNX_BUILD_GNUABI)
+    add_subdirectory("${PROJECT_SOURCE_DIR}/src/common/cpu/arm" arm-aot-backend)
+endif()
+# snx_arm_checked(<name> <emitter> <argument>): arm_checked.c linked with the blocks' object the emitter makes, given
+# the argument, as snx-test-arm-checked-<name> and its test arm_checked_static_<name>
+function(snx_arm_checked name emitter argument)
+    set(generated "${CMAKE_CURRENT_BINARY_DIR}/arm-checked-${name}")
+    set(object "${generated}/blocks${CMAKE_C_OUTPUT_EXTENSION}")
+    file(MAKE_DIRECTORY "${generated}")
+    add_custom_command(OUTPUT "${object}" "${generated}/arm-checked-counts.inc"
+        COMMAND ${emitter} "${object}" "${generated}/arm-checked-counts.inc" ${argument}
+        DEPENDS ${emitter} arm_checked_cases.h VERBATIM)
+    set_source_files_properties("${object}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
+    add_executable(snx-test-arm-checked-${name} arm_checked.c "${object}" "${generated}/arm-checked-counts.inc")
+    snx_test_target(snx-test-arm-checked-${name} gnu23)
+    target_compile_options(snx-test-arm-checked-${name} PRIVATE -UNDEBUG)
+    target_include_directories(snx-test-arm-checked-${name} PRIVATE "${generated}")
+    target_link_libraries(snx-test-arm-checked-${name} PRIVATE snx_ctr_cpu snx_arm_rt)
+    add_test(NAME arm_checked_static_${name} COMMAND snx-test-arm-checked-${name})
+endfunction()
+# the host's native back end's blocks, with all the host registers and with few of them, so that values spill (three,
+# four of x86-64's on Windows)
+add_executable(snx-test-arm-checked-emit arm_checked_emit.c)
+snx_test_target(snx-test-arm-checked-emit gnu23)
+target_include_directories(snx-test-arm-checked-emit PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(snx-test-arm-checked-emit PRIVATE snx_recompiler_core)
+snx_arm_checked(all snx-test-arm-checked-emit 0)
+if(WIN32)
+    snx_arm_checked(spill snx-test-arm-checked-emit 4)
+else()
+    snx_arm_checked(spill snx-test-arm-checked-emit 3)
+endif()
+# Exercise the unchanged A57 entry points without configuring the NX runtime.
+if(NOT SNX_BUILD_NX AND NOT SNX_BUILD_GNUABI)
+    add_executable(snx-test-arm-decode arm_decode.c)
+    snx_test_target(snx-test-arm-decode gnu23)
+    target_link_libraries(snx-test-arm-decode PRIVATE snx_arm_decode snx_arm_rt)
+    add_test(NAME arm_decode COMMAND snx-test-arm-decode)
+    include(arm_blocks.cmake)
+endif()

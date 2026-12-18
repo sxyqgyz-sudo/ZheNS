@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "scope": "Independent in-memory ZIP/ELF identity verification; no package mutation or phone execution",
+  "release": "0.1.7",
+  "phone_execution": false,
+  "signed": false,
+  "hap": "ScarletNX-Harmony-0.1.7-arm64-unsigned.hap",
+  "bytes": 74520978,
+  "sha256": "479ff76cd5ce6e6673d88e1d7725e6f89a1b5561e5441c166686ab0c0fdf0c30",
+  "compiled_code_commit": "f5f2da5268ce1ac9228bd891123eb23481cdf3d3",
+  "libraries": [
+    {
+      "name": "libSDL3.so",
+      "original_bytes": 2289608,
+      "original_sha256": "00b73deaa82d5f19220d921b24d4db5abe5ba5c6ca6841513ae5c1c39de45f14",
+      "packed_bytes": 1908832,
+      "packed_sha256": "fc511c8f32c8577f554448928681a1a7397542814cd7eaff78f22ac24080d793",
+      "matching_allocated_sections": 26,
+      "all_allocated_metadata_and_bytes_match": true
+    },
+    {
+      "name": "libc++_shared.so",
+      "original_bytes": 1262504,
+      "original_sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "packed_bytes": 1262504,
+      "packed_sha256": "f69947af100b652e349ae51e4a4888bcc7a327db9085272d318176ef1782bf0f",
+      "matching_allocated_sections": 24,
+      "all_allocated_metadata_and_bytes_match": true
+    },
+    {
+      "name": "libmain.so",
+      "original_bytes": 84574504,
+      "original_sha256": "dab3b70899b2ad9c16286ada18df051cf8354a5a8dc058fbd72c231081ef2b04",
+      "packed_bytes": 70960048,
+      "packed_sha256": "4f0797eae6d5836a008c42b355c5b4fde825542f9d230306175150e4d7250def",
+      "matching_allocated_sections": 26,
+      "all_allocated_metadata_and_bytes_match": true
+    }
+  ],
+  "zip_crc": "PASS",
+  "unique_zip_members": true,
+  "app": {
+    "bundleName": "org.scarletnx.harmony",
+    "versionName": "0.1.7",
+    "versionCode": 10007,
+    "buildVersion": "8"
+  },
+  "arkts": {
+    "bytes": 36604,
+    "sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+    "exportLogs": true
+  },
+  "native_markers": {
+    "clean_commit": true,
+    "required_present": [
+      "backend=anonymous-wx",
+      "begin.mprotect",
+      "seal.mprotect",
+      "discard.mprotect",
+      "HarmonyOS code publish diagnostics:",
+      "identity.namespace-ambiguous",
+      "identity.duplicate-tid",
+      "identity.thread-self",
+      "/proc/thread-self/status",
+      "namespace_index=",
+      "proc_self_tid=",
+      "syscall_self_tid=",
+      "handler_entered=",
+      "handler_rejected=",
+      "queue_esrch=",
+      "pending_tid=",
+      "reject_reason=",
+      "Runtime log I/O failed:",
+      "Native file-operation diagnostics"
+    ]
+  },
+  "original_hashes_match_native_report": true,
+  "root_package_report_matches": true
+}

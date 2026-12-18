@@ -1,0 +1,99 @@
+{
+  "native_code_commit": "4731d3ec8079d9d2548816bee76758b80b0f2f91",
+  "libraries": [
+    {
+      "name": "libmain.so",
+      "bytes": 84574440,
+      "sha256": "b880a4cfdf45ea3367580462a9b9bb30a22df9f7bfd4ed4e111aa9efb340d969",
+      "elf_class": "ELF64",
+      "machine": "AArch64 (183)",
+      "type": "ET_DYN",
+      "soname": "libmain.so",
+      "needed": [
+        "libSDL3.so",
+        "libace_napi.z.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libhilog_ndk.z.so"
+      ],
+      "gnu_build_id": "f058fea32c08fb593364bf55cecea9e728d14c03",
+      "checked_exports": [
+        "SDL_main"
+      ],
+      "load_wx_segments": 0,
+      "gnu_stack_executable": false,
+      "has_symtab": true
+    },
+    {
+      "name": "libSDL3.so",
+      "bytes": 2289632,
+      "sha256": "3c51a553360aec9f9b6c4bde73dc460f4bd9c23160980125acecc35f72a444f1",
+      "elf_class": "ELF64",
+      "machine": "AArch64 (183)",
+      "type": "ET_DYN",
+      "soname": "libSDL3.so",
+      "needed": [
+        "libability_runtime.so",
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libnative_image.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohcommonevent.so",
+        "libohimage.so",
+        "libpasteboard.so",
+        "librawfile.z.so",
+        "libudmf.so"
+      ],
+      "gnu_build_id": "d036533424d4216922a920bf2fe9584cf1aababc",
+      "checked_exports": [
+        "SDL_GetVersion",
+        "SDL_Init"
+      ],
+      "load_wx_segments": 0,
+      "gnu_stack_executable": false,
+      "has_symtab": true
+    },
+    {
+      "name": "libc++_shared.so",
+      "bytes": 1262248,
+      "sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "elf_class": "ELF64",
+      "machine": "AArch64 (183)",
+      "type": "ET_DYN",
+      "soname": "libc++_shared.so",
+      "needed": [
+        "libc.so"
+      ],
+      "gnu_build_id": "cc43b88777e50c8432da0f3bf929950fcd876c58",
+      "checked_exports": [
+        "_Znwm"
+      ],
+      "load_wx_segments": 0,
+      "gnu_stack_executable": false,
+      "has_symtab": false
+    }
+  ],
+  "needed_sdk_closure": true,
+  "license_comparison": {
+    "count_old": 35,
+    "count_new": 35,
+    "added": [],
+    "removed": [],
+    "changed": {
+      "OHOS-libcxx/NOTICE": {
+        "old": "22208a1d78a9271ec1d6eaf7d21db5dda6049ed14af09d7d0f8d7787b6bffb77",
+        "new": "afedd7b02786399f7403218d34fea07ff33e7110d6467d12f17c0351516473b0"
+      }
+    },
+    "unchanged": 34
+  },
+  "device_execution": false,
+  "no_additional_stripping_by_this_build": true
+}

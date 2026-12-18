@@ -1,0 +1,1 @@
+PASS: 71 HarmonyOS log export checks (host execution, synthetic diagnostics)

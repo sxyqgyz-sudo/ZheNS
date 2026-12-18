@@ -1,0 +1,38 @@
+{
+  "release": "0.1.2",
+  "harmony_log": {
+    "checks": 71,
+    "exit_code": 0,
+    "sanitizers": "ASan + UBSan; LSan disabled for container ptrace limitation",
+    "command": "cc -std=gnu17 -Wall -Wextra -Wno-format-truncation -fsanitize=address,undefined -g -O1 -pthread -Isrc tests/harmony_log.c src/gui/harmony_log.c -Wl,--wrap=write,--wrap=pread,--wrap=openat,--wrap=fsync -o harmony_log; ASAN_OPTIONS=detect_leaks=0 ./harmony_log",
+    "output": "PASS: 71 HarmonyOS log export checks (host execution, synthetic diagnostics)\n"
+  },
+  "runtime_log": {
+    "checks": 47,
+    "failures": 0,
+    "evidence": "platform-log-host-tests-0.1.2.json"
+  },
+  "coverage": [
+    "EACCES opening a driver log is retained in bounded process memory",
+    "Unreadable source logs appear with operation and errno in export",
+    "EIO tail reads are not mislabeled as rotation",
+    "ENOSPC driver writes record metadata without attempted file contents",
+    "Manifest staging fsync failure retains previous on-disk manifest",
+    "Repeated diagnostics stay bounded and report omitted count",
+    "Original current/previous-session, source-alias, UTF-8 tail and output-ENOSPC cases remain covered",
+    "Runtime /dev/full triggers real fflush ENOSPC; one diagnostic and console fallback",
+    "Runtime ENOTDIR creation failure records operation/path/errno"
+  ],
+  "limits": [
+    "Host execution with synthetic logs, not phone execution",
+    "In-memory diagnostics are lost on process exit and capped at 8192 bytes",
+    "Known-source log export remains bounded; it does not scan keys, games or saves"
+  ],
+  "sha256": {
+    "src/gui/harmony_log.c": "d9a69fcd256d8563fbc489469d0e46f4c6257369b26e25f5aefb8fc178c7574a",
+    "src/gui/harmony_log.h": "9a0aef3b0dc32a44a31de8776dd0099ba355ab13ce2d217d1f983b5116e21a4c",
+    "src/nx/runtime/platform/log.c": "a14f66d10e28249e5d8906f3af60265a05ad4ff522a7a71db42d1dbd873400c9",
+    "tests/harmony_log.c": "95796e28075b989bbef1f098954ed54cbee111c589a0556090e293eefdf73427",
+    "tests/platform_log.c": "0331a9d26a9e9e7ac9ae086de5ec747900caa1b498e0f019ab3bbcb0e7d3e975"
+  }
+}

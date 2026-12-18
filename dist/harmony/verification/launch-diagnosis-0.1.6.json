@@ -1,0 +1,20 @@
+{
+  "input_name": "ScarletNX-20261128T231722.txt",
+  "input_sha256": "a4cf2e1caf21c2b8d24a3f29196d07ca00c776d58a12d15940299c2722b4ce3d",
+  "current_version": "0.1.5",
+  "current_native_commit": "4919e58",
+  "current_session_only": true,
+  "evidence": [
+    "HarmonyOS launch: stage=preflight.begin",
+    "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x84000, status_open_flags=0x80000, O_DIRECTORY=0x4000, O_DIRECT=0x10000",
+    "HarmonyOS launch: stage=preflight.failed; elapsed_ms=3.323; status=-1; reason=OHOS code publish probe.execute-view failed: errno=13 (Permission denied), signal=64, tid=0, acknowledged=0, Threads=0; code is not published"
+  ],
+  "confirmed_operation": "memfd MAP_SHARED RX mmap returned EACCES after writable alias success",
+  "strategy_selected_but_publication_completed": false,
+  "new_phone_execution": false,
+  "reference_repository": {
+    "url": "https://github.com/kongmuqiu/NX2Harmony",
+    "commit": "33837ad8cb2c68c9b079c8e768b97ed043889787",
+    "same_execution_model": false
+  }
+}

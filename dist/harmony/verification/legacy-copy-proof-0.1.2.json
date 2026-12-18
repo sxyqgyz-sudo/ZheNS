@@ -1,0 +1,12 @@
+[
+  {
+    "command": "/workspace/scratch/2bcebaed64a4/tooling/clang19/usr/bin/clang-19 -std=gnu23 -O1 -Isrc -I.cache/cpm/libdeflate/v1.26 -ffunction-sections -fdata-sections /workspace/scratch/2bcebaed64a4/verification/linkat-fix/legacy-copy-probe.c src/common/utilities/base.c src/common/utilities/common.c src/common/platform/file_replace.c -Wl,--gc-sections -o /workspace/scratch/2bcebaed64a4/verification/linkat-fix/legacy-copy-probe",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "/workspace/scratch/2bcebaed64a4/verification/linkat-fix/legacy-copy-probe",
+    "exit_code": 0,
+    "output": "unmodified snx_copy_file_range: rc=1, target_size=0, old_size=23\n"
+  }
+]

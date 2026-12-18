@@ -1,0 +1,59 @@
+{
+  "version": "0.1.4",
+  "commit": "56448ab",
+  "source_sha256": "53240cce1dd074f5daa0f8e7518bb671e09268f2731281ce9804590becf124f8",
+  "command": [
+    "/workspace/scratch/2bcebaed64a4/tooling/ohos-clang",
+    "--target=aarch64-linux-ohos",
+    "--gcc-toolchain=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm",
+    "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+    "-D_CRT_SECURE_NO_WARNINGS",
+    "-I/workspace/scratch/2bcebaed64a4/ScarletNX/src",
+    "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/include",
+    "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/host-tools/recompiler/sailgen",
+    "-I/workspace/scratch/2bcebaed64a4/ScarletNX/tools/sailgen/td",
+    "-I/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/src/common/decodetree/a64",
+    "-fdata-sections",
+    "-ffunction-sections",
+    "-funwind-tables",
+    "-fstack-protector-strong",
+    "-no-canonical-prefixes",
+    "-fno-addrsig",
+    "-Wa,--noexecstack",
+    "-Wformat",
+    "-Werror=format-security",
+    "-D__MUSL__",
+    "-O2",
+    "-g0",
+    "-std=gnu23",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Werror=missing-prototypes",
+    "-pthread",
+    "-std=c23",
+    "-pedantic-errors",
+    "-Werror=atomic-implicit-seq-cst",
+    "-O0",
+    "-S",
+    "-emit-llvm",
+    "-xc",
+    "-",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/arm64-flags-0.1.5-independent/legacy-backend.ll"
+  ],
+  "exit_code": 0,
+  "stderr": "",
+  "calls": {
+    "scan_threads": [
+      "%20 = call i64 @publication_syscall6(i64 noundef 56, i64 noundef -100, i64 noundef ptrtoint (ptr @.str.29 to i64), i64 noundef 589824, i64 noundef 0, i64 noundef 0, i64 noundef 0)",
+      "%53 = call i64 @publication_syscall6(i64 noundef 61, i64 noundef %50, i64 noundef %52, i64 noundef 8192, i64 noundef 0, i64 noundef 0, i64 noundef 0)",
+      "%226 = call i64 @publication_syscall6(i64 noundef 57, i64 noundef %225, i64 noundef 0, i64 noundef 0, i64 noundef 0, i64 noundef 0, i64 noundef 0)"
+    ],
+    "read_status": [
+      "%84 = call i64 @publication_syscall6(i64 noundef 56, i64 noundef -100, i64 noundef %83, i64 noundef 524288, i64 noundef 0, i64 noundef 0, i64 noundef 0)",
+      "%129 = call i64 @publication_syscall6(i64 noundef 63, i64 noundef %122, i64 noundef %126, i64 noundef %128, i64 noundef 0, i64 noundef 0, i64 noundef 0)",
+      "%163 = call i64 @publication_syscall6(i64 noundef 57, i64 noundef %162, i64 noundef 0, i64 noundef 0, i64 noundef 0, i64 noundef 0, i64 noundef 0)"
+    ]
+  }
+}

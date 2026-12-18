@@ -1,0 +1,18 @@
+{
+  "status": "ROOT_INDEPENDENT_PACKAGE_CHECK_PASSED",
+  "base_hap": "ScarletNX-Harmony-0.1.7-arm64-unsigned.hap",
+  "output_hap": "ScarletNX-Harmony-0.1.8-acl-arm64-unsigned.hap",
+  "bytes": 74521046,
+  "sha256": "7568a6416cc9eef03e503bab1ac44b009c8522b07f21c496daea665e347c69d0",
+  "entry_count": 46,
+  "payloads_identical": 44,
+  "changed_entries": [
+    "module.json",
+    "pack.info"
+  ],
+  "json_changes_limited_to_declared_permission_and_versions": true,
+  "source_code_recompiled": false,
+  "new_execution_policy_arkts_included": false,
+  "signed": false,
+  "device_tested": false
+}

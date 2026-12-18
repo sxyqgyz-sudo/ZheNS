@@ -1,0 +1,98 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=gnu11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-format-truncation",
+    "-O1",
+    "-g",
+    "-I/workspace/scratch/2bcebaed64a4/verification013/system-events/mock-headers",
+    "-I/workspace/scratch/2bcebaed64a4/ScarletNX/src",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/harmony_system_events.c",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/src/gui/harmony_log.c",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/tests/harmony_system_events.c",
+    "-pthread",
+    "-Wl,--wrap=write,--wrap=fsync,--wrap=pthread_create",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification013/system-events/harmony-system-events-test"
+  ],
+  "compile_exit": 0,
+  "source_sha256": {
+    "src/gui/harmony_system_events.c": "845091817cdaf56fd770a1e8b266c155e4d769aa11f911bf32dbf9ceb21dd29a",
+    "src/gui/harmony_log.c": "a6f80cd54f66c1ede8f6efc4fd6691f4d4347ee054d5773440f28af32a6ba672",
+    "tests/harmony_system_events.c": "5d7784d9134d7b1b750f2afa30f80d70149ee9592c3095df3010dc2aedfd3b77",
+    "src/gui/harmony_system_events.h": "43133cff062d6939f6cd9cddb0eb2e43914f7e54c4ae5539863faa537fffdb48",
+    "tests/harmony_system_events.py": "f8d409b2a25399d9b766de84761dd73f06a9a997d3e6e233a9cf886400ed0a95"
+  },
+  "limitations": "SDK event delivery mocked on host. No real OS kill, crash, device installation or callback timing verified.",
+  "scenarios": [
+    {
+      "name": "normal",
+      "records": 23,
+      "status": "HiAppEvent: receiver_pid=14; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=21; received=19; saved=19; omitted=2; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "restart",
+      "records": 46,
+      "status": "HiAppEvent: receiver_pid=18; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=21; received=19; saved=19; omitted=2; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "rotate",
+      "records": 14,
+      "status": "HiAppEvent: receiver_pid=22; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=22; received=22; saved=22; omitted=0; truncated=20; io_errors=0; last_errno=0; rotations=2; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "partial-write",
+      "records": 4,
+      "status": "HiAppEvent: receiver_pid=24; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=3; received=3; saved=2; omitted=0; truncated=0; io_errors=1; last_errno=28; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "batch",
+      "records": 68,
+      "status": "HiAppEvent: receiver_pid=26; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=2; received=65; saved=65; omitted=1; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "create-failure",
+      "records": 2,
+      "status": "HiAppEvent: receiver_pid=28; registration=complete; worker_error=0; create=-1; filters[crash,freeze,overlimit,killed]=-999,-999,-999,-999; on_receive=-999; add=-999; callbacks=0; received=0; saved=0; omitted=0; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "filter-failure",
+      "records": 3,
+      "status": "HiAppEvent: receiver_pid=30; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,-1; on_receive=0; add=0; callbacks=1; received=1; saved=1; omitted=0; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "add-failure",
+      "records": 2,
+      "status": "HiAppEvent: receiver_pid=32; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=-5; callbacks=0; received=0; saved=0; omitted=0; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "worker-pending",
+      "records": 3,
+      "status": "HiAppEvent: receiver_pid=34; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=1; received=1; saved=1; omitted=0; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "callback-busy",
+      "records": 11,
+      "status": "HiAppEvent: receiver_pid=36; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=9; received=9; saved=9; omitted=0; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "thread-failure",
+      "records": 0,
+      "status": "HiAppEvent: receiver_pid=39; registration=worker_failed; worker_error=11; create=-999; filters[crash,freeze,overlimit,killed]=-999,-999,-999,-999; on_receive=-999; add=-999; callbacks=0; received=0; saved=0; omitted=0; truncated=0; io_errors=0; last_errno=0; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "symlink",
+      "records": 0,
+      "status": "HiAppEvent: receiver_pid=40; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=1; received=1; saved=0; omitted=0; truncated=0; io_errors=3; last_errno=40; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    },
+    {
+      "name": "hardlink",
+      "records": 0,
+      "status": "HiAppEvent: receiver_pid=42; registration=complete; worker_error=0; create=0; filters[crash,freeze,overlimit,killed]=0,0,0,0; on_receive=0; add=0; callbacks=1; received=1; saved=0; omitted=0; truncated=0; io_errors=3; last_errno=22; rotations=0; -999=not_called; async_delivery; APP_KILLED_requires_API20; no_event_does_not_establish_no_fault"
+    }
+  ],
+  "passed": true
+}

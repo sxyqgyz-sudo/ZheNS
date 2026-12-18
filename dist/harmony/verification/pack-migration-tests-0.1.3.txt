@@ -1,0 +1,4 @@
+scarletnx: recompilation finished without creating /tmp/scarletnx-pack-migration-c3NqrZ/recompiled/Legacy Game/Legacy Game_code.snxobj
+scarletnx: /tmp/scarletnx-pack-migration-c3NqrZ/recompiled/Legacy Game/Legacy Game_code.so keeps no ExeFS in Legacy Game_data, and the dump it was made from, /tmp/scarletnx-pack-migration-c3NqrZ/Already imported.nsz, is not there: put it back, or make the game again from its dump (its .ini: /tmp/scarletnx-pack-migration-c3NqrZ/recompiled/Legacy Game/Legacy Game.ini)
+/tmp/scarletnx-pack-migration-c3NqrZ/recompiled/Legacy Game/Legacy Game.abi holds "0\n", and this build with the mods played now makes "19": the game is recompiled before it plays
+harmony_pack_migration: PASS 126 checks; 5 explicitly synthetic compiler calls; no game execution

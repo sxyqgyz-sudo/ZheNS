@@ -1,0 +1,24 @@
+{
+  "native_commit": "4731d3ec8079d9d2548816bee76758b80b0f2f91",
+  "input_source_archive": {
+    "name": "ScarletNX-Harmony-0.1.8-source.tar.gz",
+    "sha256": "7cf6952028db43b46cc75db9405853278f06dc1be3f376f52e44ba687752e3c4"
+  },
+  "input_log": {
+    "name": "ScarletNX-20261201T231325.txt",
+    "bytes": 27483,
+    "sha256": "c9066a90a9870d437474c90a8ef52224cfaaa6b8080ab091299a84740ff65b83"
+  },
+  "host_scenarios": 48,
+  "host_checks": 1139,
+  "independent_hap_checks": 108,
+  "native_sdk": "OpenHarmony 26.0.0.38-Beta / API26",
+  "arkts_bytecode": "reused unchanged from delivered 0.1.8-acl; not recompiled",
+  "phone_tested": false,
+  "hap": {
+    "name": "ScarletNX-Harmony-0.1.9-signal-arm64-unsigned.hap",
+    "bytes": 74521051,
+    "sha256": "b1a9ce7aa7de36d02c45d1f9306ec3c0bdfc3169bf6e0ec4bcc381b698a0c9da",
+    "signed": false
+  }
+}

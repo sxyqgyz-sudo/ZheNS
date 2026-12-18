@@ -1,0 +1,75 @@
+{
+  "sdk_root": "/workspace/scratch/2bcebaed64a4/tooling/sdk",
+  "archive_bytes": 3384355680,
+  "archive_sha256": "130a438cbcddd46a2a5b09ee9925339cddf4cca99223329b860f96a5c72f338f",
+  "sdk_content_modified": false,
+  "inputs": {
+    "native/build/cmake/ohos.toolchain.cmake": {
+      "bytes": 12631,
+      "sha256": "ed9ef39b5e32f1d9db139bf1d0dc7a6e56902848bf092f0296897063320499f8",
+      "matches_previous_019": true
+    },
+    "native/sysroot/usr/include/signal.h": {
+      "bytes": 7357,
+      "sha256": "e7898ef2098e4b1bd9a0bcd02be0bdb6a5034a393560a5a010dfc9cefd6b942a",
+      "matches_previous_019": true
+    },
+    "native/sysroot/usr/include/aarch64-linux-ohos/bits/syscall.h": {
+      "bytes": 15910,
+      "sha256": "ecc074a87945efea65a14323f0e63981f33684fe564e7e580e23330498734524",
+      "matches_previous_019": true
+    },
+    "native/llvm/lib/aarch64-linux-ohos/libc++_shared.so": {
+      "bytes": 1262248,
+      "sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "matches_previous_019": true
+    },
+    "toolchains/lib/app_packing_tool.jar": {
+      "bytes": 4313478,
+      "sha256": "fc094966ac80712fdd7fd985ccb3beb092a625d8ba0f6d59c80a0f80eb97cf2b",
+      "matches_previous_019": true
+    }
+  },
+  "native_metadata": {
+    "apiVersion": "26",
+    "displayName": "Native",
+    "meta": {
+      "metaVersion": "3.0.2"
+    },
+    "path": "native",
+    "platformVersion": "26.0.0",
+    "releaseType": "Beta",
+    "version": "26.0.0.38"
+  },
+  "toolchains_metadata": {
+    "apiVersion": "26",
+    "displayName": "Toolchains",
+    "meta": {
+      "metaVersion": "3.0.2"
+    },
+    "path": "toolchains",
+    "platformVersion": "26.0.0",
+    "releaseType": "Beta",
+    "version": "26.0.0.38"
+  },
+  "sdk_symlinks": 36,
+  "sdk_download_source": "https://github.com/openharmony-rs/ohos-sdk/releases/tag/v7.0",
+  "vendor_archive_url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public.tar.gz",
+  "vendor_download_result": "HTTP 403 for direct download; recovered exact previously verified published OpenHarmony mirror archive",
+  "expected_sha256_source": "mirror upstream .sha256 plus release asset SHA256 digests; all exact matches to 0.1.9 recovery evidence",
+  "host_tools": {
+    "clang-19": "Debian clang version 19.1.7 (3+b1)",
+    "clang++-19": "Debian clang version 19.1.7 (3+b1)",
+    "cmake": "cmake version 3.31.10",
+    "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+    "meson": "1.10.0",
+    "java": "openjdk 21.0.13.1 2026-11-17"
+  },
+  "dependencies": {
+    "pinned_records": 33,
+    "all_archive_sha512_match_cpmfile": true,
+    "project_patches_applied_by_original_CPM": true
+  },
+  "debian_clang_packages_match_previous_019": true,
+  "device_execution": false
+}

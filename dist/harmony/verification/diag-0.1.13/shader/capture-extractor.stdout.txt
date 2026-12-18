@@ -1,0 +1,1 @@
+PASS: 13 GPU capture extraction scenarios (SPIR-V and guest-byte fidelity, deduplication, corruption, truncation, omissions, policy text, incomplete records, context recovery, caps, empty ABI blobs, reuse)

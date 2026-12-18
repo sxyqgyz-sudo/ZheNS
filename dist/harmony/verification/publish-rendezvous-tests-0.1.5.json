@@ -1,0 +1,154 @@
+{
+  "scope": "Real host pthread/signals/futex/proc/dual aliases and x86-64 generated code; OHOS membarrier results injected and ARM64 ISB replaced by host fence. No device claim.",
+  "sources": {
+    "tests/harmony_publish_rendezvous.c": "1c11179d56fbe05ed005af7ab9c761adafc53e351171e9957c353b38208a59f8",
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c": "805dadadd8a9214734c884286128df7d0206eea1f5a17e1d9f0d91206cae69b8",
+    "src/common/platform/vm.c": "a9c52e72600520335ce7b1b01d2a6a45a92b2569b1b7a7b08f91d1459aa71f52",
+    "src/common/utilities/base.c": "31f21cc30ead2f1dfd0a5aa03563db3d4f70c0d60ea8589d673baf1ecf72a351"
+  },
+  "compile_command": [
+    "cc",
+    "-std=gnu2x",
+    "-O1",
+    "-g",
+    "-Isrc",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-error=format-truncation",
+    "-DSNX_OHOS_PUBLISH_TEST",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "tests/harmony_publish_rendezvous.c",
+    "src/common/cpu/recompiler/loader/code_publish_ohos.c",
+    "src/common/platform/vm.c",
+    "src/common/utilities/base.c",
+    "-Wl,--gc-sections",
+    "-Wl,--wrap=syscall,--wrap=snx_vm_flush_code,--wrap=sigaction,--wrap=mmap",
+    "-pthread",
+    "-o",
+    "/workspace/scratch/2bcebaed64a4/verification/rendezvous-0.1.5-host/rendezvous"
+  ],
+  "compile_exit": 0,
+  "compile_output": "src/common/utilities/base.c: In function ‘snx_format’:\nsrc/common/utilities/base.c:79:13: warning: null format string [-Wformat-truncation=]\n   79 |     int n = vsnprintf(NULL, 0, fmt, ap);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+  "scenarios": [
+    {
+      "name": "normal",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: normal: 19 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "blocked",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: blocked: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "task_denied",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: task_denied: 26 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "dents_error",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: dents_error: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "status_error",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: status_error: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "send_error",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: send_error: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "incomplete",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: incomplete: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "bad_count",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: bad_count: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "occupied",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nPASS: occupied: 23 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "replaced",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nPASS: replaced: 8 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "probe",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=0, complete\nPASS: probe: 6 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "sync_core",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=0, backend=SYNC_CORE, signal=0, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=SYNC_CORE, batch=1, bytes=6, synchronized_threads=0, complete\nHarmonyOS code publish: backend=SYNC_CORE, batch=2, bytes=6, synchronized_threads=0, complete\nPASS: sync_core: 19 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "sync_failure",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=0, backend=SYNC_CORE, signal=0, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=SYNC_CORE, batch=1, bytes=6, synchronized_threads=0, complete\nHarmonyOS code publish: backend=SYNC_CORE, batch=2, bytes=6, synchronized_threads=0, complete\nPASS: sync_failure: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "dents_eintr",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: dents_eintr: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "status_eintr",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: status_eintr: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "wait_error",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: wait_error: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "wake_error",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: wake_error: 25 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "late_signal",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: late_signal: 27 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "query_unavailable",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0xffffffffffffffff, query_errno=38, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: query_unavailable: 20 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "register_denied",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x79, query_errno=0, register_errno=1, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nPASS: register_denied: 20 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "churn",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=2, bytes=6, synchronized_threads=2, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=3, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=4, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=5, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=6, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=7, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=8, bytes=6, synchronized_threads=3, complete\nHarmonyOS code publish: backend=signal-rendezvous, batch=16, bytes=6, synchronized_threads=3, complete\nPASS: churn: 80 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "logical_handler",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=unavailable, signal=0, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nPASS: logical_handler: 24 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    },
+    {
+      "name": "probe_execute_denied",
+      "exit": 0,
+      "output": "HarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: QUERY mask=0x19, query_errno=0, register_errno=0, backend=signal-rendezvous, signal=64, task_open_flags=0x90000, status_open_flags=0x80000, O_DIRECTORY=0x10000, O_DIRECT=0x4000\nHarmonyOS code publish: backend=signal-rendezvous, batch=1, bytes=6, synchronized_threads=0, complete\nPASS: probe_execute_denied: 8 checks, 0 failures; host signals/futex/proc and x86 code execution, no ARM64 execution\n"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,869 @@
+{
+  "scope": "Independent direct byte inspection of final HAP, original HAP, new native binaries, staging inputs and SDK; final-comparison.json was not used as evidence. No phone execution or signing claim.",
+  "hap_path": "/workspace/scratch/2bcebaed64a4/deliverables/ScarletNX-Harmony-0.1.9-signal-arm64-unsigned.hap",
+  "passed": true,
+  "checks": [
+    {
+      "name": "final HAP size and SHA256 independently match",
+      "passed": true
+    },
+    {
+      "name": "original delivered baseline hash matches",
+      "passed": true
+    },
+    {
+      "name": "46 unique entries",
+      "passed": true
+    },
+    {
+      "name": "all ZIP CRCs pass",
+      "passed": true
+    },
+    {
+      "name": "entry names unchanged from baseline",
+      "passed": true
+    },
+    {
+      "name": "entry names exactly match staged files",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: module.json",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources.index",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: libs/arm64-v8a/libSDL3.so",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: libs/arm64-v8a/libmain.so",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: libs/arm64-v8a/libc++_shared.so",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/rnnoise/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/enet/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/lz4/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/lunasvg/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/Vulkan-Headers/LICENSES/Apache-2.0.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/Vulkan-Headers/LICENSES/MIT.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/Vulkan-Headers/LICENSE.md",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/FidelityFX-FSR2/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/MUSL-NOTICE.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/FONT-NOTICE.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/cgltf/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/OpenSSL/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/plutovg/FTL.TXT",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/plutovg/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/Noto/OFL.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/OHOS-libcxx/NOTICE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/zstd/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/hactool/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/libdeflate/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/dav1d/COPYING",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/xxhash/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/SDL3/0001-window-handoff.patch",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/SDL3/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/yyjson/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/Montserrat/OFL.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/FFmpeg/0002-h264-bigendian.patch",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/FFmpeg/0001-vp9-nvdec.patch",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/FFmpeg/COPYING.LGPLv2.1",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/FFmpeg/LICENSE.md",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/volk/LICENSE.md",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/Ryujinx/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/miniz/LICENSE",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/renderdoc_app/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/rawfile/licenses/curl/COPYING",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/base/media/app_icon.png",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: resources/base/profile/main_pages.json",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: ets/modules.abc",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: ets/sourceMaps.map",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: pack.info",
+      "passed": true
+    },
+    {
+      "name": "actual HAP payload equals input: pkgContextInfo.json",
+      "passed": true
+    },
+    {
+      "name": "exactly six intended payloads changed; forty unchanged",
+      "passed": true
+    },
+    {
+      "name": "module version 0.1.9-signal / 10010 / 11",
+      "passed": true
+    },
+    {
+      "name": "pack.info version matches",
+      "passed": true
+    },
+    {
+      "name": "bundle identity retained",
+      "passed": true
+    },
+    {
+      "name": "WC permission retained exactly",
+      "passed": true
+    },
+    {
+      "name": "no other module metadata change",
+      "passed": true
+    },
+    {
+      "name": "no other pack metadata change",
+      "passed": true
+    },
+    {
+      "name": "delivered ArkTS ABC unchanged",
+      "passed": true
+    },
+    {
+      "name": "only SDK C++ NOTICE changed among 35 license files",
+      "passed": true
+    },
+    {
+      "name": "actual HAP NOTICE matches actual SDK NOTICE",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves elf_class",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves data",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves machine",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves type",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves soname",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves needed",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves build_id",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves exports",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: strip preserves imports",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: expected SONAME and runtime exports",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: all NEEDED libraries are packaged or present in SDK",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: every SHF_ALLOC section retains bytes, file offset, address, size and alignment",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: program headers identical",
+      "passed": true
+    },
+    {
+      "name": "libmain.so: native library is stored uncompressed",
+      "passed": true
+    },
+    {
+      "name": "libmain has expected native commit without dirty suffix",
+      "passed": true
+    },
+    {
+      "name": "libmain contains new signal diagnostics",
+      "passed": true
+    },
+    {
+      "name": "native bridge and shared SDL linkage retained",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves elf_class",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves data",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves machine",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves type",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves soname",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves needed",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves build_id",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves exports",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: strip preserves imports",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: expected SONAME and runtime exports",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: all NEEDED libraries are packaged or present in SDK",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: every SHF_ALLOC section retains bytes, file offset, address, size and alignment",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: program headers identical",
+      "passed": true
+    },
+    {
+      "name": "libSDL3.so: native library is stored uncompressed",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves elf_class",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves data",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves machine",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves type",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves soname",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves needed",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves build_id",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves exports",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: strip preserves imports",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: expected SONAME and runtime exports",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: all NEEDED libraries are packaged or present in SDK",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: every SHF_ALLOC section retains bytes, file offset, address, size and alignment",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: program headers identical",
+      "passed": true
+    },
+    {
+      "name": "libc++_shared.so: native library is stored uncompressed",
+      "passed": true
+    },
+    {
+      "name": "unstripped C++ library is exactly same SDK artifact as NOTICE",
+      "passed": true
+    }
+  ],
+  "bytes": 74521051,
+  "sha256": "b1a9ce7aa7de36d02c45d1f9306ec3c0bdfc3169bf6e0ec4bcc381b698a0c9da",
+  "base_sha256": "7568a6416cc9eef03e503bab1ac44b009c8522b07f21c496daea665e347c69d0",
+  "entry_count": 46,
+  "changed_entries": [
+    "libs/arm64-v8a/libSDL3.so",
+    "libs/arm64-v8a/libc++_shared.so",
+    "libs/arm64-v8a/libmain.so",
+    "module.json",
+    "pack.info",
+    "resources/rawfile/licenses/OHOS-libcxx/NOTICE"
+  ],
+  "identical_payload_count": 40,
+  "payloads": [
+    {
+      "name": "module.json",
+      "bytes": 1512,
+      "sha256": "00fc46646015f181946d3846e5789b2736731f02107a10a85c583cabf60b8832",
+      "unchanged_from_0_1_8_acl": false,
+      "compression": 0
+    },
+    {
+      "name": "resources.index",
+      "bytes": 736,
+      "sha256": "e6e6a93ff61243d52b57ebcb16b28b53f29da8e711cd576f3fb3cc7addc68cb2",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "libs/arm64-v8a/libSDL3.so",
+      "bytes": 1908832,
+      "sha256": "4a936843aa817792ce324c1d0d28a2a1363be147f6f9dcfbf74c13f9b1ffe46f",
+      "unchanged_from_0_1_8_acl": false,
+      "compression": 0
+    },
+    {
+      "name": "libs/arm64-v8a/libmain.so",
+      "bytes": 70960304,
+      "sha256": "c868743b2a0027b6cbe3f38c9e189492494d0b6a962449388d94c89aa4c24ac6",
+      "unchanged_from_0_1_8_acl": false,
+      "compression": 0
+    },
+    {
+      "name": "libs/arm64-v8a/libc++_shared.so",
+      "bytes": 1262248,
+      "sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "unchanged_from_0_1_8_acl": false,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/rnnoise/LICENSE",
+      "bytes": 1581,
+      "sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/enet/LICENSE",
+      "bytes": 1060,
+      "sha256": "a29cd246638974da7c6edf423a0a69d4a6f7d759940b7cfa9a2bc3442ac3834c",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/lz4/LICENSE",
+      "bytes": 1311,
+      "sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/lunasvg/LICENSE",
+      "bytes": 1104,
+      "sha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSES/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSES/MIT.txt",
+      "bytes": 1084,
+      "sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Vulkan-Headers/LICENSE.md",
+      "bytes": 495,
+      "sha256": "95ad366d23fadf701d355bc45fb8b82ae2d700239471d35d41286ac3b08ff903",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FidelityFX-FSR2/LICENSE.txt",
+      "bytes": 1165,
+      "sha256": "6a12d0fdb5410839473f80b5395cf9493e8c007f76faed9f3fa41ab2f273803e",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/MUSL-NOTICE.txt",
+      "bytes": 1353,
+      "sha256": "60b921115bf08721c03abb8bf1b070d48eac48ccec1c05c6001a3a5c7cd25450",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FONT-NOTICE.txt",
+      "bytes": 6258,
+      "sha256": "93e6c7435d5a4b93350389943eeb9aab0c2044b268ff721f0c57d1a5094f353c",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/cgltf/LICENSE",
+      "bytes": 1066,
+      "sha256": "f619925f80ef862497aaf8e8155ef218fa6a2190055129523ca3df9119a9ba95",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/OpenSSL/LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/plutovg/FTL.TXT",
+      "bytes": 6718,
+      "sha256": "e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/plutovg/LICENSE",
+      "bytes": 1104,
+      "sha256": "a55d1e78eaf75779c336b4ba061e74aae56a21195d234474fb24a398935d6ce1",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Noto/OFL.txt",
+      "bytes": 4396,
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/OHOS-libcxx/NOTICE",
+      "bytes": 166564,
+      "sha256": "afedd7b02786399f7403218d34fea07ff33e7110d6467d12f17c0351516473b0",
+      "unchanged_from_0_1_8_acl": false,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/zstd/LICENSE",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/hactool/LICENSE",
+      "bytes": 739,
+      "sha256": "bde8a8c9f1fdcecaec2dd6f4733ed939a5ff2317a72126668e61ecae049eb5ab",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/libdeflate/LICENSE",
+      "bytes": 1078,
+      "sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/dav1d/COPYING",
+      "bytes": 1317,
+      "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/xxhash/LICENSE",
+      "bytes": 1389,
+      "sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/SDL3/0001-window-handoff.patch",
+      "bytes": 10071,
+      "sha256": "830b429a89dfb3d749f9e57e536916399777650384d9b3f9a45ca27f5a57f1db",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/SDL3/LICENSE.txt",
+      "bytes": 884,
+      "sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/yyjson/LICENSE",
+      "bytes": 1084,
+      "sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Montserrat/OFL.txt",
+      "bytes": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/0002-h264-bigendian.patch",
+      "bytes": 1134,
+      "sha256": "3ecfe5c09da97217943d1beada2665f28852ac854277ff9e7ea31d03285ac9c0",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/0001-vp9-nvdec.patch",
+      "bytes": 3955,
+      "sha256": "eb54010fc2aab088689a705c610bb82a1c27880a66861ab2906169938ab8d8b5",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/COPYING.LGPLv2.1",
+      "bytes": 26517,
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/FFmpeg/LICENSE.md",
+      "bytes": 4346,
+      "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/volk/LICENSE.md",
+      "bytes": 1066,
+      "sha256": "04a0693a84f19e53d281ca98bbb0c86ca77251ab13769c6168e6684feb9a1436",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/Ryujinx/LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "3e34a7cf70adef2b404c29c769cd1b3ae2a95aeca44cef278861fddc7325426d",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/miniz/LICENSE",
+      "bytes": 1184,
+      "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/renderdoc_app/LICENSE.txt",
+      "bytes": 1307,
+      "sha256": "d1d5f5c8ab2ecfc5e3267ff0393a6006f71bc8c88f0a3022745a25bc04ae2aab",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/rawfile/licenses/curl/COPYING",
+      "bytes": 1088,
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/base/media/app_icon.png",
+      "bytes": 12525,
+      "sha256": "0ace4d6faf0ed9de1e2d43d774ba1e4ca43b3e356bab4ea1f6c89c9594a46900",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "resources/base/profile/main_pages.json",
+      "bytes": 23,
+      "sha256": "93846868ae31b5507d3e0675b3a364dab27a9e2ea7edb2a39c9a2bb70846d1f6",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "ets/modules.abc",
+      "bytes": 36604,
+      "sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "ets/sourceMaps.map",
+      "bytes": 13839,
+      "sha256": "3cd6da6a3f18a8e63c04191d53c57666818b2efe5456f84b238a6882d61dee45",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    },
+    {
+      "name": "pack.info",
+      "bytes": 577,
+      "sha256": "f2143aa821eb129010336c9da2ad35bd29e7f8ab0dcaa8d6f55620f21c95f3cf",
+      "unchanged_from_0_1_8_acl": false,
+      "compression": 0
+    },
+    {
+      "name": "pkgContextInfo.json",
+      "bytes": 563,
+      "sha256": "2262806da441ae24a1d886dae6634d60756842f20cfcbf8a3ff2422de3b6f06f",
+      "unchanged_from_0_1_8_acl": true,
+      "compression": 0
+    }
+  ],
+  "abc_sha256": "d8cc82439d8fec90e3b339c1a9ed92a3be420c45b98fb0ed2bb267f8ece165d8",
+  "sdk_notice_sha256": "afedd7b02786399f7403218d34fea07ff33e7110d6467d12f17c0351516473b0",
+  "native_build_strings": [
+    "ScarletNX port/harmonyos-arm64-20261202 4731d3e, committed 2026-12-01 (clang 19.1.7, Linux arm64)",
+    "ScarletNX port/harmonyos-arm64-20261202 4731d3e (clang 19.1.7, Linux arm64)"
+  ],
+  "native_libraries": [
+    {
+      "name": "libmain.so",
+      "unstripped_bytes": 84574440,
+      "unstripped_sha256": "b880a4cfdf45ea3367580462a9b9bb30a22df9f7bfd4ed4e111aa9efb340d969",
+      "packaged_bytes": 70960304,
+      "packaged_sha256": "c868743b2a0027b6cbe3f38c9e189492494d0b6a962449388d94c89aa4c24ac6",
+      "machine": "AArch64",
+      "type": "ET_DYN",
+      "soname": "libmain.so",
+      "needed": [
+        "libSDL3.so",
+        "libace_napi.z.so",
+        "libc++_shared.so",
+        "libc.so",
+        "libhilog_ndk.z.so"
+      ],
+      "gnu_build_id": "f058fea32c08fb593364bf55cecea9e728d14c03",
+      "required_exports": [
+        "SDL_main"
+      ],
+      "export_count": 21298,
+      "allocated_section_count": 26,
+      "allocated_sections_and_program_headers_identical": true
+    },
+    {
+      "name": "libSDL3.so",
+      "unstripped_bytes": 2289632,
+      "unstripped_sha256": "3c51a553360aec9f9b6c4bde73dc460f4bd9c23160980125acecc35f72a444f1",
+      "packaged_bytes": 1908832,
+      "packaged_sha256": "4a936843aa817792ce324c1d0d28a2a1363be147f6f9dcfbf74c13f9b1ffe46f",
+      "machine": "AArch64",
+      "type": "ET_DYN",
+      "soname": "libSDL3.so",
+      "needed": [
+        "libability_runtime.so",
+        "libace_napi.z.so",
+        "libace_ndk.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_display_manager.so",
+        "libnative_image.so",
+        "libohbattery_info.so",
+        "libohcamera.so",
+        "libohcommonevent.so",
+        "libohimage.so",
+        "libpasteboard.so",
+        "librawfile.z.so",
+        "libudmf.so"
+      ],
+      "gnu_build_id": "d036533424d4216922a920bf2fe9584cf1aababc",
+      "required_exports": [
+        "SDL_GetVersion",
+        "SDL_Init"
+      ],
+      "export_count": 1330,
+      "allocated_section_count": 26,
+      "allocated_sections_and_program_headers_identical": true
+    },
+    {
+      "name": "libc++_shared.so",
+      "unstripped_bytes": 1262248,
+      "unstripped_sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "packaged_bytes": 1262248,
+      "packaged_sha256": "bff501a19fadbc9a006d7f26a9bf62137cb5ec124959d3fdb701e9278f3df274",
+      "machine": "AArch64",
+      "type": "ET_DYN",
+      "soname": "libc++_shared.so",
+      "needed": [
+        "libc.so"
+      ],
+      "gnu_build_id": "cc43b88777e50c8432da0f3bf929950fcd876c58",
+      "required_exports": [
+        "_Znwm"
+      ],
+      "export_count": 2357,
+      "allocated_section_count": 24,
+      "allocated_sections_and_program_headers_identical": true
+    }
+  ],
+  "native_commit": "4731d3ec8079d9d2548816bee76758b80b0f2f91",
+  "signed": false,
+  "phone_tested": false,
+  "arkts_recompiled": false
+}

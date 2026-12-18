@@ -1,0 +1,47 @@
+{
+  "scope": "Strict host and actual OHOS ARM64 SDK compilation of the new memory backend, not phone execution",
+  "sources": {
+    "src/common/cpu/recompiler/loader/code_memory_ohos.c": "6bb4954eb245023e03739d06f5ec4f710e8e867b104ca62485faeb1dad6c271f",
+    "src/common/cpu/recompiler/loader/code_memory_ohos.h": "ccefa78474d8c96d6864bec1f7a30a1f17acf98ab8e242dd4ea0ac1abdb0a546"
+  },
+  "compiles": [
+    {
+      "command": [
+        "cc",
+        "-std=gnu2x",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-c",
+        "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+        "-o",
+        "/workspace/scratch/2bcebaed64a4/verification/code-memory-0.1.6/host.o"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/llvm/bin/clang",
+        "--target=aarch64-linux-ohos",
+        "--sysroot=/workspace/scratch/2bcebaed64a4/tooling/command-line-tools/sdk/default/openharmony/native/sysroot",
+        "-std=gnu2x",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-c",
+        "src/common/cpu/recompiler/loader/code_memory_ohos.c",
+        "-o",
+        "/workspace/scratch/2bcebaed64a4/verification/code-memory-0.1.6/ohos-aarch64.o"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "passed": true,
+  "design": "Anonymous private reservation, mprotect-only begin/seal/discard. No MAP_FIXED replacement, mmap or munmap; no implicit zeroing."
+}

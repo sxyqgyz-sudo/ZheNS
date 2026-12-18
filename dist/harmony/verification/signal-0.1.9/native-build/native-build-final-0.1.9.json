@@ -1,0 +1,24 @@
+{
+  "native_code_commit": "4731d3ec8079d9d2548816bee76758b80b0f2f91",
+  "publisher_sha256": "66a7fee773d2865f0add40f16e9a3b3ad89b08af8b86abf5bd3de4535221ab85",
+  "command": [
+    "python3",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/scripts/build-harmony-native.py",
+    "--sdk-native",
+    "/workspace/scratch/2bcebaed64a4/tooling/sdk/native",
+    "--cmake",
+    "/workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake",
+    "--build-dir",
+    "/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony",
+    "--jobs",
+    "6"
+  ],
+  "started_utc": "2026-12-01T23:27:54.027109+00:00",
+  "native_target": "aarch64-linux-ohos",
+  "phone_execution": false,
+  "exit": 0,
+  "elapsed_seconds": 128.899,
+  "finished_utc": "2026-12-01T23:30:02.926559+00:00",
+  "tree_status_after": "",
+  "publisher_sha256_after": "66a7fee773d2865f0add40f16e9a3b3ad89b08af8b86abf5bd3de4535221ab85"
+}

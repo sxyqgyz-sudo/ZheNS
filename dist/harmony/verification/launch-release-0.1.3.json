@@ -1,0 +1,44 @@
+{
+  "release": "0.1.3",
+  "compiled_code_commit": "bb73065277491d890ae96a4cea4b81371da2761a",
+  "signed": false,
+  "phone_execution": false,
+  "hap": {
+    "hap": "ScarletNX-Harmony-0.1.3-arm64-unsigned.hap",
+    "bytes": 74501266,
+    "sha256": "5547b23ab9d9488593ed6c1b99ab90421088b85795d606b50c2762f6792647d2",
+    "status": "PASS"
+  },
+  "native_build_exit": 0,
+  "native_elf_status": "PASS",
+  "hap_tasks_executed": 34,
+  "tests": {
+    "native_pack": {
+      "checks": 69,
+      "scope": "Real native host pack/ELF execution with production OHOS NRO branch; runtime dependencies mocked; no phone claim"
+    },
+    "code_publish": {
+      "checks": 105,
+      "scope": "Real host executable mappings; OHOS/AArch64 synchronization calls injected"
+    },
+    "memory_diagnostic": {
+      "checks": 47,
+      "scope": "Bounded host status/limit reading and injected errors"
+    },
+    "legacy_migration": {
+      "checks": 126,
+      "scope": "Actual GUI/browser/driver decisions; external compiler synthesized; no real game compilation in this test"
+    }
+  },
+  "sanitizers": "ASan and UBSan; LSan disabled due to container tracing constraints",
+  "warnings": [
+    "Hvigor entry SemVer warning; declared entry package version is 0.1.3",
+    "No signingConfig found for product default"
+  ],
+  "user_log": "0.1.2 imports and game compilation verified by supplied phone log; 0.1.3 execution still needs phone validation",
+  "candidate_full_native_build": {
+    "exit_code": 0,
+    "seconds": 55.6,
+    "followed_by_clean_committed_build": true
+  }
+}

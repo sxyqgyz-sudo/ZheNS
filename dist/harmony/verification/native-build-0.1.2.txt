@@ -1,0 +1,431 @@
+[0/2] Re-checking globbed directories...
+[1/475] Performing build step for 'snx_decodetree_host'
+ninja: no work to do.
+[2/461] Performing build step for 'snx_areatexgen_host'
+ninja: no work to do.
+[3/458] Performing build step for 'snx_vkcmdgen_host'
+ninja: no work to do.
+[4/456] No install step for 'snx_decodetree_host'
+[5/456] No install step for 'snx_areatexgen_host'
+[6/456] No install step for 'snx_vkcmdgen_host'
+[7/456] Completed 'snx_vkcmdgen_host'
+[8/456] Completed 'snx_decodetree_host'
+[9/456] Completed 'snx_areatexgen_host'
+[10/456] Performing build step for 'snx_sailgen_host'
+ninja: no work to do.
+[11/438] Building C object src/common/CMakeFiles/snx_recompiler_base.dir/utilities/base.c.o
+[12/438] Building C object src/common/CMakeFiles/snx_recompiler_base.dir/cpu/aarch64/a64_decoder.c.o
+[13/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/process.c.o
+[14/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/config_file.c.o
+[15/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/common.c.o
+[16/438] Building C object src/common/CMakeFiles/snx_recompiler_base.dir/cpu/recompiler/codegen.c.o
+[17/438] Linking C static library src/common/libsnx_recompiler_base.a
+[18/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/game_ini.c.o
+[19/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/mods.c.o
+[20/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/patches.c.o
+[21/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/cheat_list.c.o
+[22/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/users.c.o
+[23/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/state_header.c.o
+[24/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/run_mark.c.o
+[25/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/gpu_driver.c.o
+[26/438] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/cli.c.o
+[27/438] Performing build step for 'snx_hookgen_host'
+ninja: no work to do.
+[28/429] No install step for 'snx_sailgen_host'
+[29/429] Performing build step for 'snx_settingsgen_host'
+ninja: no work to do.
+[30/428] No install step for 'snx_hookgen_host'
+[31/428] Completed 'snx_sailgen_host'
+[32/428] No install step for 'snx_settingsgen_host'
+[33/428] Completed 'snx_hookgen_host'
+[34/428] Performing build step for 'snx_glslc_kwgen_host'
+ninja: no work to do.
+[35/425] Building C object src/common/CMakeFiles/scarletnx-common.dir/cpu/recompiler/variants.c.o
+[36/425] Building C object src/common/CMakeFiles/scarletnx-common.dir/utilities/old_llvm_caches.c.o
+[37/425] Completed 'snx_settingsgen_host'
+[38/425] No install step for 'snx_glslc_kwgen_host'
+[39/425] Linking C static library src/common/libscarletnx-common.a
+[40/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/object/objects_pack.c.o
+[41/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_loader.c.o
+[42/425] Building C object src/common/CMakeFiles/snx_vk_common.dir/gpu/vk/vk_common.c.o
+[43/425] Building C object src/common/CMakeFiles/snx_vk_common.dir/gpu/vk/window.c.o
+[44/425] Building C object host-tools/CMakeFiles/snx_nx_module.dir/__/__/loader/module.c.o
+[45/425] Building C object host-tools/CMakeFiles/snx_nx_module.dir/__/__/loader/codegen_view.c.o
+[46/425] Building C object src/common/CMakeFiles/snx_vk_common.dir/gpu/vk/gpu_driver_load.c.o
+[47/425] Linking C static library src/common/libsnx_vk_common.a
+[48/425] Building C object host-tools/CMakeFiles/snx_nx_module.dir/__/__/loader/hook_libs.c.o
+[49/425] Building C object host-tools/CMakeFiles/snx_nx_module.dir/__/__/loader/hook_routes.c.o
+[50/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/x64/x64_codegen.c.o
+[51/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/x64/x64_cache.c.o
+[52/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/x64/x64_arm.c.o
+[53/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/loader/code_loader_coff.c.o
+[54/425] Building C object host-tools/CMakeFiles/snx_nx_module.dir/__/nce/nce_patch.c.o
+[55/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/mach/native.c.o
+[56/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/arm64/arm64_arm.c.o
+[57/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/arm64/arm64_codegen.c.o
+[58/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/rv64/rv64_arm.c.o
+[59/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/rv64/rv64_codegen.c.o
+[60/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/ppc64/ppc64_arm.c.o
+[61/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/mips64/mips64_arm.c.o
+[62/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/ppc64/ppc64_codegen.c.o
+[63/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/ppc64/ppc64be_arm.c.o
+[64/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/mips64/mips64_codegen.c.o
+[65/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/ppc64/ppc64be_codegen.c.o
+[66/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/mips64/mips64be_arm.c.o
+[67/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/s390x/s390x_arm.c.o
+[68/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/mips64/mips64be_codegen.c.o
+[69/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/s390x/s390x_codegen.c.o
+[70/425] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/native_code.c.o
+[71/425] Completed 'snx_glslc_kwgen_host'
+[72/425] Building C object CMakeFiles/snx_settings.dir/settingsgen/settings.c.o
+[73/425] Building C object CMakeFiles/snx_settings.dir/settingsgen/settings_launch.c.o
+[74/425] Building C object CMakeFiles/snx_settings.dir/settingsgen/settings_args.c.o
+[75/425] Building C object CMakeFiles/snx_settings.dir/src/nx/runtime/ini.c.o
+[76/425] cd /workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony && /workspace/scratch/2bcebaed64a4/tooling/pylibs/cmake/data/bin/cmake -DSRC=/workspace/scratch/2bcebaed64a4/ScarletNX -DOUT=/workspace/scratch/2bcebaed64a4/ScarletNX/build-harmony/generated/snx_commit.h -P /workspace/scratch/2bcebaed64a4/ScarletNX/cmake/commit.cmake
+[77/425] Linking C static library host-tools/libsnx_nx_module.a
+[78/425] Linking C static library libsnx_settings.a
+[79/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_runtime.c.o
+[80/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_game.c.o
+[81/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_display.c.o
+[82/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_graphics.c.o
+[83/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_audio.c.o
+[84/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_performance.c.o
+[85/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_vpad.c.o
+[86/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_backend.c.o
+[87/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_vpad_shown.c.o
+[88/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_gamepad.c.o
+[89/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_gamepad_map.c.o
+[90/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_gamepad_players.c.o
+[91/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_joycon2.c.o
+[92/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_hotkeys.c.o
+[93/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_network.c.o
+[94/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_nds_network.c.o
+[95/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_ctr_network.c.o
+[96/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_switch_online.c.o
+[97/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_user.c.o
+[98/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_debug.c.o
+[99/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_unattended.c.o
+[100/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_ctr_display.c.o
+[101/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_ctr_debug.c.o
+[102/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_ctr_run.c.o
+[103/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_vita_debug.c.o
+[104/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_vita_run.c.o
+[105/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_linux.c.o
+[106/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_linux_debug.c.o
+[107/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_android.c.o
+[108/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_android_debug.c.o
+[109/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_nds.c.o
+[110/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_nds_debug.c.o
+[111/425] Building C object CMakeFiles/snx_settings_runtime.dir/settingsgen/settings_vk_extensions.c.o
+[112/425] Building C object CMakeFiles/snx_build_info.dir/src/common/utilities/build_info.c.o
+[113/425] Building C object src/common/CMakeFiles/snx_setup.dir/utilities/setup.c.o
+[114/425] Building C object src/common/CMakeFiles/snx_zip.dir/utilities/zip.c.o
+[115/425] Building C object src/common/CMakeFiles/snx_vpad_consoles.dir/utilities/vpad_consoles.c.o
+[116/425] Performing build step for 'snx_uigen_host'
+ninja: no work to do.
+[117/423] Performing build step for 'snx_svcgen_host'
+ninja: no work to do.
+[118/422] Performing build step for 'snx_swipc_host'
+ninja: no work to do.
+[119/421] Linking C static library libsnx_settings_runtime.a
+[120/421] Linking C static library libsnx_build_info.a
+[121/421] Linking C static library src/common/libsnx_setup.a
+[122/421] Linking C static library src/common/libsnx_zip.a
+[123/421] Linking C static library src/common/libsnx_vpad_consoles.a
+[124/421] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_jit.dir/__/arm/exec.c.o
+[125/421] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_jit.dir/jit/jit_cache.c.o
+[126/421] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_jit.dir/jit/jit_cache_key.c.o
+[127/421] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_jit.dir/__/arm/aot.c.o
+[128/421] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_jit.dir/jit/jit_service.c.o
+[129/421] No install step for 'snx_uigen_host'
+[130/421] No install step for 'snx_svcgen_host'
+[131/421] No install step for 'snx_swipc_host'
+[132/421] Building C object src/common/CMakeFiles/snx_vpad.dir/utilities/vpad.c.o
+[133/421] Building C object src/common/CMakeFiles/snx_vpad.dir/utilities/vpad_showcase.c.o
+[134/421] Building C object src/common/CMakeFiles/snx_vpad.dir/utilities/stats.c.o
+[135/421] Completed 'snx_uigen_host'
+[136/421] Completed 'snx_svcgen_host'
+[137/421] Completed 'snx_swipc_host'
+[138/421] Building C object src/common/CMakeFiles/snx_state_file.dir/utilities/state_file.c.o
+[139/421] Linking C static library src/common/libsnx_vpad.a
+[140/421] Building C object src/common/CMakeFiles/snx_vpad_sdl.dir/utilities/vpad_sdl.c.o
+[141/421] Building C object src/common/CMakeFiles/snx_vpad_sdl.dir/utilities/hotkeys.c.o
+[142/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/aot.c.o
+[143/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/model.c.o
+[144/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/browser.c.o
+[145/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/theme.c.o
+[146/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/recent.c.o
+[147/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/editor.c.o
+[148/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/settings.c.o
+[149/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/clean.c.o
+[150/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/log.c.o
+[151/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/logzip.c.o
+[152/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/saves.c.o
+[153/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/gpu_driver.c.o
+[154/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/jdk.c.o
+[155/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/probe.c.o
+[156/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/last_run.c.o
+[157/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/title.c.o
+[158/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/bluetooth.c.o
+[159/421] Building C object src/gui/CMakeFiles/snx_gui_support.dir/process_posix.c.o
+[160/421] Linking C static library src/common/libsnx_state_file.a
+[161/421] Linking C static library src/common/libsnx_vpad_sdl.a
+[162/421] Linking C static library src/gui/libsnx_gui_support.a
+[163/421] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/la64/la64_arm.c.o
+[164/421] Building C object src/gui/CMakeFiles/scarletnx-gui.dir/harmony.c.o
+[165/421] Building C object src/gui/CMakeFiles/scarletnx-gui.dir/harmony_import.c.o
+[166/421] Building C object src/gui/CMakeFiles/scarletnx-gui.dir/harmony_log.c.o
+[167/421] Building C object src/gui/CMakeFiles/scarletnx-gui.dir/harmony_storage.c.o
+[168/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/hle.c.o
+[169/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/kernel.c.o
+[170/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/thread.c.o
+[171/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/sync.c.o
+[172/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/svc/svc.c.o
+[173/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/svc/svc_mem.c.o
+[174/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/debug.c.o
+[175/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/memory/mem.c.o
+[176/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/memory/own.c.o
+[177/421] Building C object src/nx/CMakeFiles/snx_kernel.dir/hle/kernel/ipc.c.o
+[178/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/services.c.o
+[179/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/audren.c.o
+[180/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/audren_dsp.c.o
+[181/421] Building C object src/gui/CMakeFiles/scarletnx-gui.dir/main.c.o
+[182/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/sm.c.o
+[183/421] Building C object host-tools/recompiler/CMakeFiles/snx_recompiler_core.dir/la64/la64_codegen.c.o
+[184/421] Linking C static library host-tools/recompiler/libsnx_recompiler_core.a
+[185/421] Building C object host-tools/CMakeFiles/snx_nx_descriptor.dir/__/__/loader/module_x64.c.o
+[186/421] Linking C static library host-tools/libsnx_nx_descriptor.a
+[187/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/gsv.c.o
+[188/421] Building C object host-tools/CMakeFiles/snx_nx_aot.dir/__/__/loader/module_arm.c.o
+[189/421] Linking C static library host-tools/recompiler/libsnx_recompiler_jit.a
+[190/421] Building C object host-tools/CMakeFiles/snx_nx_aot.dir/__/__/loader/module_a64.c.o
+[191/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/am.c.o
+[192/421] Building C object host-tools/CMakeFiles/snx_driver.dir/extract.c.o
+[193/421] Building C object host-tools/CMakeFiles/snx_driver.dir/game_name.c.o
+[194/421] Building C object host-tools/CMakeFiles/snx_driver.dir/driver.c.o
+[195/421] Building C object host-tools/CMakeFiles/snx_driver.dir/container.c.o
+[196/421] Building C object host-tools/CMakeFiles/snx_driver.dir/nros.c.o
+[197/421] Building C object host-tools/CMakeFiles/snx_driver.dir/pack.c.o
+[198/421] Building C object host-tools/CMakeFiles/snx_driver.dir/fabricate.c.o
+[199/421] Building C object host-tools/CMakeFiles/snx_driver.dir/toolchain.c.o
+[200/421] Building C object host-tools/CMakeFiles/snx_driver.dir/setup.c.o
+[201/421] Building C object host-tools/CMakeFiles/snx_driver.dir/recompile.c.o
+[202/421] Building C object host-tools/CMakeFiles/snx_driver.dir/mcp_amberlith.c.o
+[203/421] Building C object host-tools/CMakeFiles/snx_driver.dir/disasm.c.o
+[204/421] Building C object host-tools/CMakeFiles/snx_driver.dir/mcp_gdb.c.o
+[205/421] Building C object host-tools/CMakeFiles/snx_driver.dir/__/__/loader/match.c.o
+[206/421] Building C object host-tools/CMakeFiles/snx_driver.dir/mcp.c.o
+[207/421] Linking C static library host-tools/libsnx_nx_aot.a
+[208/421] Building C object host-tools/CMakeFiles/snx_driver.dir/__/__/loader/relocate.c.o
+[209/421] Building C object host-tools/CMakeFiles/snx_driver.dir/__/__/loader/loader.c.o
+[210/421] Linking C static library host-tools/libsnx_driver.a
+[211/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/arm.c.o
+[212/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/loader.c.o
+[213/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/rtapi.c.o
+[214/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/linker.c.o
+[215/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/hints.c.o
+[216/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/main.c.o
+[217/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/clock.c.o
+[218/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/pause.c.o
+[219/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/state_fns.c.o
+[220/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/crash.c.o
+[221/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/deprecated_env.c.o
+[222/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/startup.c.o
+[223/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/gdbstub.c.o
+[224/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/present.c.o
+[225/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/options.c.o
+[226/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/guest_jit.c.o
+[227/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/guest_stats.c.o
+[228/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/cheats.c.o
+[229/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/nce/nce.c.o
+[230/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/nce/nce_host.c.o
+[231/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/nce/nce_net.c.o
+[232/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/native_video_core.c.o
+[233/421] Building C object src/nx/CMakeFiles/snx_core.dir/runtime/state.c.o
+[234/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/native_video_decoder.c.o
+[235/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/set.c.o
+[236/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/native_video.c.o
+[237/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/users.c.o
+[238/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/audio.c.o
+[239/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/ldr.c.o
+[240/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/acc.c.o
+[241/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/dns.c.o
+[242/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/bsd.c.o
+[243/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/nifm.c.o
+[244/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/misc.c.o
+[245/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/room.c.o
+[246/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/ldn.c.o
+[247/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/network/ssl.c.o
+[248/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/hid_motion.c.o
+[249/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/hid_touch.c.o
+[250/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/vi.c.o
+[251/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/filesystem/fs.c.o
+[252/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/hid.c.o
+[253/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/module.c.o
+[254/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/module_lib.c.o
+[255/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/family.c.o
+[256/421] Building C object src/nx/CMakeFiles/snx_hle.dir/hle/services/nvdrv.c.o
+[257/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/jump.c.o
+[258/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/libc.c.o
+[259/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/sync.c.o
+[260/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/os_sync.c.o
+[261/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/alloc.c.o
+[262/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/libc_std.c.o
+[263/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/libc_fmt.c.o
+[264/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/hook.c.o
+[265/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/gs.c.o
+[266/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/diag.c.o
+[267/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/libcxx_string.c.o
+[268/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/guest_call.c.o
+[269/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/ro.c.o
+[270/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/version.c.o
+[271/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/audio_stream.c.o
+[272/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/pl.c.o
+[273/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/ngc.c.o
+[274/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/time.c.o
+[275/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/prepo.c.o
+[276/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/audio.c.o
+[277/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/fs.c.o
+[278/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/audio_renderer.c.o
+[279/421] Building C object src/nx/CMakeFiles/snx_hle.dir/snx_hle-swipc/swipc_fns.c.o
+[280/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/codec.c.o
+[281/421] Building C object src/nx/CMakeFiles/snx_video.dir/gpu/video/host1x.c.o
+[282/421] Building C object src/nx/CMakeFiles/snx_hle.dir/nn/tvmr_jpeg.c.o
+[283/421] Building C object src/nx/CMakeFiles/snx_video.dir/gpu/video/vic.c.o
+[284/421] Building C object src/nx/CMakeFiles/snx_video.dir/gpu/video/nvdec.c.o
+[285/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gpu_queue.c.o
+[286/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/guest_pools.c.o
+[287/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/guest_textures.c.o
+[288/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gpu.c.o
+[289/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/mme.c.o
+[290/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/engines.c.o
+[291/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/compute.c.o
+[292/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/fermi2d.c.o
+[293/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/dma.c.o
+[294/421] Building CXX object src/nx/CMakeFiles/snx_video.dir/gpu/video/vp9_rebuild.cpp.o
+[295/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/maxwell/maxwell3d.c.o
+[296/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/renderer.c.o
+[297/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_object.c.o
+[298/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_cmd.c.o
+[299/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_dlss.c.o
+[300/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_queue.c.o
+[301/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_trace.c.o
+[302/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_replay.c.o
+[303/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_draw.c.o
+[304/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_state.c.o
+[305/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_loader.c.o
+[306/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_copy.c.o
+[307/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_census.c.o
+[308/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/nvn/nvn_save.c.o
+[309/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_calls.c.o
+[310/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_egl.c.o
+[311/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_loader.c.o
+[312/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_program_calls.c.o
+[313/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_object_calls.c.o
+[314/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_sync_calls.c.o
+[315/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_framebuffer_calls.c.o
+[316/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_texture_calls.c.o
+[317/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_host_nx.c.o
+[318/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/shipped_pass.c.o
+[319/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gl/gl_draw.c.o
+[320/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/log.c.o
+[321/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gvk/gvk.c.o
+[322/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/plat_sdl.c.o
+[323/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/unattended.c.o
+[324/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/audio_downmix.c.o
+[325/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/backend/gamepad.c.o
+[326/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/connect.c.o
+[327/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/tracy.c.o
+[328/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/joycon2.c.o
+[329/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/backend/sdl3.c.o
+[330/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/joycon2_sdl.c.o
+[331/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/joycon2_known.c.o
+[332/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/hud.c.o
+[333/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/audio_denoise.c.o
+[334/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/ui.c.o
+[335/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/fatal_screen.c.o
+[336/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/resources.c.o
+[337/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/overlay.c.o
+[338/421] Building C object src/nx/CMakeFiles/snx_shader.dir/gpu/shader/corpus.c.o
+[339/421] Building C object src/nx/CMakeFiles/snx_platform.dir/runtime/platform/plat_posix.c.o
+[340/421] Building C object src/nx/CMakeFiles/snx_gpu.dir/gpu/gvk/gvk_api.c.o
+[341/421] Building C object src/nx/CMakeFiles/snx_shader.dir/gpu/shader/emit_memory.c.o
+[342/421] Building C object src/nx/CMakeFiles/snx_shader.dir/gpu/shader/dataflow.c.o
+[343/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/renderer.c.o
+[344/421] Building C object src/nx/CMakeFiles/snx_shader.dir/gpu/shader/spirv_translate.c.o
+[345/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/descriptors.c.o
+[346/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/device.c.o
+[347/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/descriptor_heaps.c.o
+[348/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/descriptor_objects.c.o
+[349/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/cmd.c.o
+[350/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/record.c.o
+[351/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/format.c.o
+[352/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/surface.c.o
+[353/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/texture.c.o
+[354/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/writeback.c.o
+[355/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/writelog.c.o
+[356/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/buffer.c.o
+[357/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/mirror.c.o
+[358/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pipeline_file.c.o
+[359/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pipeline.c.o
+[360/421] Building C object src/nx/CMakeFiles/snx_shader.dir/gpu/shader/sm86_translate.c.o
+[361/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/query.c.o
+[362/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/release.c.o
+[363/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/xfb.c.o
+[364/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/table.c.o
+[365/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/indirect_quads.c.o
+[366/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/display.c.o
+[367/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pending_pages.c.o
+[368/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pool_map.c.o
+[369/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pool_map_gpu.c.o
+[370/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/compute.c.o
+[371/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/checkpoints.c.o
+[372/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/image_out.c.o
+[373/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/depth_pack.c.o
+[374/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/shading_rate_table.c.o
+[375/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/shading_rate.c.o
+[376/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/upscale.c.o
+[377/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/ledger.c.o
+[378/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/memory.c.o
+[379/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/tex_report.c.o
+[380/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/resource_stats.c.o
+[381/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pagespace.c.o
+[382/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/renderdoc.c.o
+[383/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/bc7_cache.c.o
+[384/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/blocklinear.c.o
+[385/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/texconv.c.o
+[386/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/astc.c.o
+[387/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/nvdec.c.o
+[388/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/owned.c.o
+[389/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/dma.c.o
+[390/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/blit.c.o
+[391/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/msaa.c.o
+[392/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/render.c.o
+[393/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/hdr_swapchain.c.o
+[394/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/ui.c.o
+[395/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/space.c.o
+[396/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/vic.c.o
+[397/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/stamp.c.o
+[398/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/devmem.c.o
+[399/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/gpuprof.c.o
+[400/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/ftz_probe.c.o
+[401/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/hmma_pick.c.o
+[402/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pipeline_parts.c.o
+[403/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/pipeline_stats.c.o
+[404/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/shader_objects.c.o
+[405/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/cb_fold.c.o
+[406/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/cb_dynamic.c.o
+[407/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/uma.c.o
+[408/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/draw_texture_shader.c.o
+[409/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/host_program.c.o
+[410/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/tess_passthrough.c.o
+[411/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/varying_geometry.c.o
+[412/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/present_quad.c.o
+[413/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/predraw.c.o
+[414/421] Linking CXX static library src/gui/libscarletnx-gui.a
+[415/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/depth_shadow.c.o
+[416/421] Building C object src/nx/CMakeFiles/snx_switch_program.dir/runtime/entry.c.o
+[417/421] Building C object src/nx/CMakeFiles/snx_vk.dir/gpu/vk/capture.c.o
+[418/421] Linking CXX static library src/nx/libscarletnx-nx.a
+[419/421] Linking CXX static library src/nx/libsnx_switch_program.a
+[420/421] Linking CXX shared library libmain.so

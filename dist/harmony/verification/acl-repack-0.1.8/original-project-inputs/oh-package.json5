@@ -1,0 +1,8 @@
+{
+  "modelVersion": "6.1.1",
+  "name": "scarletnx-harmony",
+  "version": "0.1.7",
+  "description": "ScarletNX native HarmonyOS application",
+  "dependencies": {},
+  "devDependencies": {}
+}
